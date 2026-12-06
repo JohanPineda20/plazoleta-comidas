@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Gradle Imported" enabled="true">
+        <outputRelativeToContentRoot value="true" />
+        <option name="mapstruct.suppressGeneratorTimestamp" value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.48/6858f13541bab505384f07053c5a7b539bbfd3e3/lombok-1.18.48.jar" />
+        </processorPath>
+        <module name="ms-plazoleta-usuarios.usecase.main" />
+        <module name="ms-plazoleta-usuarios.app-service.main" />
+        <module name="ms-plazoleta-usuarios.jpa-repository.main" />
+        <module name="ms-plazoleta-usuarios.model.main" />
+        <module name="ms-plazoleta-usuarios.api-rest.main" />
+      </profile>
+      <profile name="Gradle Imported" enabled="true">
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.48/6858f13541bab505384f07053c5a7b539bbfd3e3/lombok-1.18.48.jar" />
+        </processorPath>
+        <module name="ms-plazoleta-usuarios.app-service.test" />
+        <module name="ms-plazoleta-usuarios.model.test" />
+        <module name="ms-plazoleta-usuarios.api-rest.test" />
+        <module name="ms-plazoleta-usuarios.jpa-repository.test" />
+        <module name="ms-plazoleta-usuarios.usecase.test" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="app-service.ms-plazoleta-pedidos.app-service.main" target="25" />
+      <module name="app-service.ms-plazoleta-pedidos.app-service.test" target="25" />
+      <module name="jpa-repository.ms-plazoleta-pedidos.jpa-repository.main" target="25" />
+      <module name="jpa-repository.ms-plazoleta-pedidos.jpa-repository.test" target="25" />
+      <module name="metrics.ms-plazoleta-pedidos.metrics.main" target="25" />
+      <module name="metrics.ms-plazoleta-pedidos.metrics.test" target="25" />
+      <module name="model.ms-plazoleta-pedidos.model.main" target="25" />
+      <module name="model.ms-plazoleta-pedidos.model.test" target="25" />
+      <module name="ms-plazoleta-pedidos.api-rest" target="25" />
+      <module name="ms-plazoleta-pedidos.api-rest.main" target="25" />
+      <module name="ms-plazoleta-pedidos.api-rest.test" target="25" />
+      <module name="ms-plazoleta-pedidos.app-service" target="25" />
+      <module name="ms-plazoleta-pedidos.app-service.main" target="25" />
+      <module name="ms-plazoleta-pedidos.app-service.test" target="25" />
+      <module name="ms-plazoleta-pedidos.jpa-repository" target="25" />
+      <module name="ms-plazoleta-pedidos.jpa-repository.main" target="25" />
+      <module name="ms-plazoleta-pedidos.jpa-repository.test" target="25" />
+      <module name="ms-plazoleta-pedidos.main" target="25" />
+      <module name="ms-plazoleta-pedidos.metrics" target="25" />
+      <module name="ms-plazoleta-pedidos.metrics.main" target="25" />
+      <module name="ms-plazoleta-pedidos.metrics.test" target="25" />
+      <module name="ms-plazoleta-pedidos.model" target="25" />
+      <module name="ms-plazoleta-pedidos.model.main" target="25" />
+      <module name="ms-plazoleta-pedidos.model.test" target="25" />
+      <module name="ms-plazoleta-pedidos.test" target="25" />
+      <module name="ms-plazoleta-pedidos.usecase" target="25" />
+      <module name="ms-plazoleta-pedidos.usecase.main" target="25" />
+      <module name="ms-plazoleta-pedidos.usecase.test" target="25" />
+      <module name="ms-plazoleta-usuarios.ms-plazoleta-pedidos.main" target="25" />
+      <module name="ms-plazoleta-usuarios.ms-plazoleta-pedidos.test" target="25" />
+      <module name="usecase.ms-plazoleta-pedidos.usecase.main" target="25" />
+      <module name="usecase.ms-plazoleta-pedidos.usecase.test" target="25" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="app-service.ms-plazoleta-pedidos.app-service.main" options="-Amapstruct.suppressGeneratorTimestamp=true -parameters" />
+      <module name="app-service.ms-plazoleta-pedidos.app-service.test" options="-parameters" />
+      <module name="jpa-repository.ms-plazoleta-pedidos.jpa-repository.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="metrics.ms-plazoleta-pedidos.metrics.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="model.ms-plazoleta-pedidos.model.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="ms-plazoleta-pedidos.api-rest.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="ms-plazoleta-pedidos.app-service" options="-parameters" />
+      <module name="ms-plazoleta-pedidos.app-service.main" options="-Amapstruct.suppressGeneratorTimestamp=true -parameters" />
+      <module name="ms-plazoleta-pedidos.app-service.test" options="-parameters" />
+      <module name="ms-plazoleta-pedidos.jpa-repository.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="ms-plazoleta-pedidos.metrics.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="ms-plazoleta-pedidos.model.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="ms-plazoleta-pedidos.usecase.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="ms-plazoleta-usuarios.api-rest.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="ms-plazoleta-usuarios.app-service" options="-parameters" />
+      <module name="ms-plazoleta-usuarios.app-service.main" options="-Amapstruct.suppressGeneratorTimestamp=true -parameters" />
+      <module name="ms-plazoleta-usuarios.app-service.test" options="-parameters" />
+      <module name="ms-plazoleta-usuarios.jpa-repository.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="ms-plazoleta-usuarios.model.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="ms-plazoleta-usuarios.usecase.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="usecase.ms-plazoleta-pedidos.usecase.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+    </option>
+  </component>
+</project>
