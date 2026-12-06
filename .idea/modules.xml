@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/infrastructure/entry-points/api-rest/ms-plazoleta-usuarios.api-rest.main.iml" filepath="$PROJECT_DIR$/.idea/modules/infrastructure/entry-points/api-rest/ms-plazoleta-usuarios.api-rest.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/infrastructure/entry-points/api-rest/ms-plazoleta-usuarios.api-rest.test.iml" filepath="$PROJECT_DIR$/.idea/modules/infrastructure/entry-points/api-rest/ms-plazoleta-usuarios.api-rest.test.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/applications/app-service/ms-plazoleta-usuarios.app-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/applications/app-service/ms-plazoleta-usuarios.app-service.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/applications/app-service/ms-plazoleta-usuarios.app-service.test.iml" filepath="$PROJECT_DIR$/.idea/modules/applications/app-service/ms-plazoleta-usuarios.app-service.test.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/infrastructure/driven-adapters/jpa-repository/ms-plazoleta-usuarios.jpa-repository.main.iml" filepath="$PROJECT_DIR$/.idea/modules/infrastructure/driven-adapters/jpa-repository/ms-plazoleta-usuarios.jpa-repository.main.iml" />

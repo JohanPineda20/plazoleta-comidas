@@ -1,6 +1,6 @@
 package co.com.plazoleta.api;
 
-import co.com.plazoleta.api.dto.ApiResponse;
+import co.com.plazoleta.api.dto.HttpResponse;
 import co.com.plazoleta.model.enums.MensajesEnum;
 import co.com.plazoleta.model.excepciones.ConflictoException;
 import org.springframework.http.HttpStatus;
@@ -18,17 +18,17 @@ public class ManejadorGlobalExcepciones {
 
     @ExceptionHandler(ConflictoException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
-    public ApiResponse<Void> manejarConflicto(ConflictoException e) {
-        return ApiResponse.error(e.getMensajesEnum());
+    public HttpResponse<Void> manejarConflicto(ConflictoException e) {
+        return HttpResponse.error(e.getMensajesEnum());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.UNPROCESSABLE_CONTENT)
-    public ApiResponse<Void> manejarArgumentosNoValidos(MethodArgumentNotValidException e) {
+    public HttpResponse<Void> manejarCamposInvalidos(MethodArgumentNotValidException e) {
         List<String> campos = new ArrayList<>();
         for (FieldError campo : e.getBindingResult().getFieldErrors()) {
             campos.add(campo.getDefaultMessage());
         }
-        return ApiResponse.error(MensajesEnum.CAMPOS_INVALIDOS, campos);
+        return HttpResponse.error(MensajesEnum.CAMPOS_INVALIDOS, campos);
     }
 }

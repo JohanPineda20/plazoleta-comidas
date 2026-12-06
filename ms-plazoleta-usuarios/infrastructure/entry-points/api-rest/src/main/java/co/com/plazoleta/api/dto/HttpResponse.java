@@ -6,27 +6,27 @@ import lombok.Builder;
 import java.util.List;
 
 @Builder
-public record ApiResponse<T>(
+public record HttpResponse<T>(
         T datos,
         String codigo,
         String descripcion,
         List<String> campos
 ) {
 
-    public static <T> ApiResponse<T> exitoso(T datos) {
-        return ApiResponse.<T>builder()
+    public static <T> HttpResponse<T> exitoso(T datos) {
+        return HttpResponse.<T>builder()
                 .datos(datos)
                 .build();
     }
 
-    public static <T> ApiResponse<T> error(MensajesEnum mensajesEnum) {
-        return ApiResponse.<T>builder()
+    public static <T> HttpResponse<T> error(MensajesEnum mensajesEnum) {
+        return HttpResponse.<T>builder()
                 .codigo(mensajesEnum.name())
                 .descripcion(mensajesEnum.getMensaje())
                 .build();
     }
-    public static <T> ApiResponse<T> error(MensajesEnum mensajesEnum, List<String> campos) {
-        return ApiResponse.<T>builder()
+    public static <T> HttpResponse<T> error(MensajesEnum mensajesEnum, List<String> campos) {
+        return HttpResponse.<T>builder()
                 .codigo(mensajesEnum.name())
                 .descripcion(mensajesEnum.getMensaje())
                 .campos(campos)
