@@ -26,16 +26,14 @@ public class Usuario {
     private String correo;
     private Rol rol;
 
-    public static Usuario crearUsuarioDesdeComando(UsuarioCommand usuarioCommand) {
-        return Usuario.builder()
-                .nombre(usuarioCommand.getNombre().trim())
-                .apellido(usuarioCommand.getApellido().trim())
-                .documentoIdentidad(usuarioCommand.getDocumentoIdentidad())
-                .celular(usuarioCommand.getCelular())
-                .fechaNacimiento(usuarioCommand.getFechaNacimiento())
-                .correo(usuarioCommand.getCorreo().trim().toLowerCase())
-                .rol(Rol.crearRoleDesdeEnum(RolEnum.PROPIETARIO))
-                .build();
+    public Usuario (UsuarioCommand usuarioCommand) {
+        this.nombre = usuarioCommand.getNombre().trim();
+        this.apellido = usuarioCommand.getApellido().trim();
+        this.documentoIdentidad = usuarioCommand.getDocumentoIdentidad();
+        this.celular = usuarioCommand.getCelular();
+        this.fechaNacimiento = usuarioCommand.getFechaNacimiento();
+        this.correo = usuarioCommand.getCorreo().trim().toLowerCase();
+        this.rol = new Rol(RolEnum.PROPIETARIO);
     }
 
     public boolean esMayorDeEdad() {

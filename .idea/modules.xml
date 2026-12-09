@@ -2,6 +2,16 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/infrastructure/entry-points/api-rest/ms-plazoleta-restaurantes.api-rest.main.iml" filepath="$PROJECT_DIR$/.idea/modules/infrastructure/entry-points/api-rest/ms-plazoleta-restaurantes.api-rest.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/infrastructure/entry-points/api-rest/ms-plazoleta-restaurantes.api-rest.test.iml" filepath="$PROJECT_DIR$/.idea/modules/infrastructure/entry-points/api-rest/ms-plazoleta-restaurantes.api-rest.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/applications/app-service/ms-plazoleta-restaurantes.app-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/applications/app-service/ms-plazoleta-restaurantes.app-service.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/applications/app-service/ms-plazoleta-restaurantes.app-service.test.iml" filepath="$PROJECT_DIR$/.idea/modules/applications/app-service/ms-plazoleta-restaurantes.app-service.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/infrastructure/driven-adapters/jpa-repository/ms-plazoleta-restaurantes.jpa-repository.main.iml" filepath="$PROJECT_DIR$/.idea/modules/infrastructure/driven-adapters/jpa-repository/ms-plazoleta-restaurantes.jpa-repository.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/infrastructure/driven-adapters/jpa-repository/ms-plazoleta-restaurantes.jpa-repository.test.iml" filepath="$PROJECT_DIR$/.idea/modules/infrastructure/driven-adapters/jpa-repository/ms-plazoleta-restaurantes.jpa-repository.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/domain/model/ms-plazoleta-restaurantes.model.main.iml" filepath="$PROJECT_DIR$/.idea/modules/domain/model/ms-plazoleta-restaurantes.model.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/infrastructure/driven-adapters/rest-consumer/ms-plazoleta-restaurantes.rest-consumer.main.iml" filepath="$PROJECT_DIR$/.idea/modules/infrastructure/driven-adapters/rest-consumer/ms-plazoleta-restaurantes.rest-consumer.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/domain/usecase/ms-plazoleta-restaurantes.usecase.main.iml" filepath="$PROJECT_DIR$/.idea/modules/domain/usecase/ms-plazoleta-restaurantes.usecase.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/domain/usecase/ms-plazoleta-restaurantes.usecase.test.iml" filepath="$PROJECT_DIR$/.idea/modules/domain/usecase/ms-plazoleta-restaurantes.usecase.test.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/infrastructure/entry-points/api-rest/ms-plazoleta-usuarios.api-rest.main.iml" filepath="$PROJECT_DIR$/.idea/modules/infrastructure/entry-points/api-rest/ms-plazoleta-usuarios.api-rest.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/infrastructure/entry-points/api-rest/ms-plazoleta-usuarios.api-rest.test.iml" filepath="$PROJECT_DIR$/.idea/modules/infrastructure/entry-points/api-rest/ms-plazoleta-usuarios.api-rest.test.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/applications/app-service/ms-plazoleta-usuarios.app-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/applications/app-service/ms-plazoleta-usuarios.app-service.main.iml" />

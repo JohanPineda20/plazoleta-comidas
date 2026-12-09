@@ -19,13 +19,13 @@ public class OpenApiConfig {
         contact.setUrl("https://dev.com");
 
         Info info = new Info();
-        info.setTitle("API Usuarios - Plazoleta Comidas ");
+        info.setTitle("API Usuarios - Plazoleta Comidas");
         info.version("v1.0.0");
         info.contact(contact);
         info.description(DESCRIPCION);
 
         Server local = new Server();
-        local.url("http://localhost:8080/plazoleta-usuarios/v1");
+        local.url("http://localhost:8080/plazoleta-usuarios");
         local.setDescription("Url del servidor en ambiente local");
 
         return new OpenAPI()

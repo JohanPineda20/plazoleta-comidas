@@ -1,0 +1,70 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /plazoleta-restaurantes
+spring:
+  application:
+    name: ms-plazoleta-restaurantes
+  devtools:
+    add-properties: false
+  jackson:
+    default-property-inclusion: non_null
+  datasource:
+    url: ${DATASOURCE_URL}
+    username: ${DATASOURCE_USERNAME}
+    password: ${DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  health:
+    circuitbreakers:
+      enabled: true
+cors:
+  allowed-origins: http://localhost:4200,http://localhost:8080
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui
+api:
+  plazoleta-usuarios:
+    url: http://localhost:8080/plazoleta-usuarios
+resilience4j:
+  circuitbreaker:
+    circuitBreakerAspectOrder: 1
+    instances:
+      obtenerUsuarioPorId:
+        register-health-indicator: true
+        minimum-number-of-calls: 10
+        sliding-window-size: 10
+        sliding-window-type: COUNT_BASED
+        failure-rate-threshold: 50
+        slow-call-rate-threshold: 50
+        slow-call-duration-threshold: 2s
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        record-exceptions:
+          - co.com.plazoleta.model.excepciones.ServicioExternoReintentableException
+  retry:
+    retryAspectOrder: 2
+    instances:
+      obtenerUsuarioPorId:
+        max-attempts: 3
+        wait-duration: 300ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2.0
+        enable-randomized-wait: true
+        randomized-wait-factor: 0.5
+        retry-exceptions:
+          - co.com.plazoleta.model.excepciones.ServicioExternoReintentableException

@@ -33,8 +33,8 @@ class CrearUsuarioUseCaseTest {
     private CrearUsuarioUseCase crearUsuarioUseCase;
 
     @Test
-    void crearUserUseCase_usuarioCreadoConExito() {
-        var userId = 1L;
+    void crearUsuario_usuarioCreadoConExito() {
+        var usuarioId = 1L;
         var claveCodificada = "e3b0c4493a49852b855";
         var usuarioCommand = UsuarioCommand.builder()
                 .nombre("Juan")
@@ -45,14 +45,14 @@ class CrearUsuarioUseCaseTest {
                 .correo("juan.perez@example.com")
                 .clave("admin123")
                 .build();
-        var usuario = Usuario.builder().
-                id(userId).
-                nombre(usuarioCommand.getNombre()).
-                documentoIdentidad(usuarioCommand.getDocumentoIdentidad()).
-                fechaNacimiento(usuarioCommand.getFechaNacimiento()).
-                correo(usuarioCommand.getCorreo()).
-                rol(new Rol(RolEnum.PROPIETARIO.getId(), RolEnum.PROPIETARIO.getNombre())).
-                build();
+        var usuario = Usuario.builder()
+                .id(usuarioId)
+                .nombre(usuarioCommand.getNombre())
+                .documentoIdentidad(usuarioCommand.getDocumentoIdentidad())
+                .fechaNacimiento(usuarioCommand.getFechaNacimiento())
+                .correo(usuarioCommand.getCorreo())
+                .rol(new Rol(RolEnum.PROPIETARIO))
+                .build();
 
         when(codificadorClavePort.codificar(usuarioCommand.getClave())).thenReturn(claveCodificada);
         when(usuarioRepository.guardarUsuario(any(), eq(claveCodificada))).thenReturn(usuario);
@@ -66,7 +66,7 @@ class CrearUsuarioUseCaseTest {
     }
 
     @Test
-    void crearUserUseCase_deberiaArrojarConflictoException_cuandoUsuarioEsMenorDeEdad() {
+    void crearUsuario_debeArrojarConflictoException_cuandoUsuarioEsMenorDeEdad() {
         var usuarioCommand = UsuarioCommand.builder()
                 .nombre("Juan")
                 .apellido("Perez")
@@ -85,7 +85,7 @@ class CrearUsuarioUseCaseTest {
     }
 
     @Test
-    void crearUserUseCase_deberiaArrojarConflictoException_cuandoUsuarioYaExiste() {
+    void crearUsuario_debeArrojarConflictoException_cuandoUsuarioYaExiste() {
         var claveCodificada = "e3b0c4493a49852b855";
         var usuarioCommand = UsuarioCommand.builder()
                 .nombre("Juan")

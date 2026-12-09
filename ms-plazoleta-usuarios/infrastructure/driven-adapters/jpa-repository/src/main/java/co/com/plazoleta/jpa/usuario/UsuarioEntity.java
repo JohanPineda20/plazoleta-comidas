@@ -31,7 +31,7 @@ public class UsuarioEntity {
     @Column(nullable = false, unique = true, length = 15)
     private String documentoIdentidad;
 
-    @Column(nullable = false, length = 15)
+    @Column(nullable = false, length = 13)
     private String celular;
 
     @Column(nullable = false)
@@ -56,5 +56,18 @@ public class UsuarioEntity {
         this.correo = usuario.getCorreo();
         this.clave = claveCodificada;
         this.rol = new RolEntity(usuario.getRol());
+    }
+
+    public Usuario convertirADominio() {
+        return Usuario.builder()
+                .id(this.id)
+                .nombre(this.nombre)
+                .apellido(this.apellido)
+                .documentoIdentidad(this.documentoIdentidad)
+                .celular(this.celular)
+                .fechaNacimiento(this.fechaNacimiento)
+                .correo(this.correo)
+                .rol(this.rol.convertirADominio())
+                .build();
     }
 }
