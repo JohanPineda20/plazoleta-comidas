@@ -2,7 +2,6 @@ package co.com.plazoleta.jpa.usuario;
 
 import co.com.plazoleta.model.enums.MensajesEnum;
 import co.com.plazoleta.model.excepciones.ConflictoException;
-import co.com.plazoleta.model.rol.Rol;
 import co.com.plazoleta.model.usuario.Usuario;
 import co.com.plazoleta.model.usuario.gateways.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
