@@ -28,6 +28,27 @@ public class UsuarioController {
     private final ObtenerUsuarioPorIdUseCase obtenerUsuarioPorIdUseCase;
     private final CrearUsuarioUseCase crearUsuarioUseCase;
 
+    @Operation(
+            summary = "Obtener un usuario por su ID",
+            description = "Recupera la información de un usuario por su ID.",
+            operationId = "obtenerUsuarioPorId"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Usuario encontrado exitosamente",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = UsuarioResponse.class)
+            )
+    )
+    @ApiResponse(
+            responseCode = "404",
+            description = "Usuario no encontrado",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
     @GetMapping("/{id}")
     public ResponseEntity<HttpResponse<UsuarioResponse>> obtenerUsuarioPorId(@PathVariable("id") Long id) {
         Usuario usuario = obtenerUsuarioPorIdUseCase.execute(id);
@@ -45,7 +66,7 @@ public class UsuarioController {
             description = "Usuario creado exitosamente",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = Usuario.class)
+                    schema = @Schema(implementation = UsuarioResponse.class)
             )
     )
     @ApiResponse(
