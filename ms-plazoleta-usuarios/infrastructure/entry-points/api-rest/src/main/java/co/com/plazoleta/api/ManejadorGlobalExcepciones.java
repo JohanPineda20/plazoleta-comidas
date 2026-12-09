@@ -3,6 +3,7 @@ package co.com.plazoleta.api;
 import co.com.plazoleta.api.dto.HttpResponse;
 import co.com.plazoleta.model.enums.MensajesEnum;
 import co.com.plazoleta.model.excepciones.ConflictoException;
+import co.com.plazoleta.model.excepciones.NoEncontradoException;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -19,6 +20,12 @@ public class ManejadorGlobalExcepciones {
     @ExceptionHandler(ConflictoException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public HttpResponse<Void> manejarConflicto(ConflictoException e) {
+        return HttpResponse.error(e.getMensajesEnum());
+    }
+
+    @ExceptionHandler(NoEncontradoException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public HttpResponse<Void> manejarNoEncontrado(NoEncontradoException e) {
         return HttpResponse.error(e.getMensajesEnum());
     }
 

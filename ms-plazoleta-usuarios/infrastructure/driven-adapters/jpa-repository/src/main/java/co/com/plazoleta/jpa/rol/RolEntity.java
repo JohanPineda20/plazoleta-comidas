@@ -23,5 +23,10 @@ public class RolEntity {
 
     public RolEntity(Rol rol) {
         this.id = rol.getId();
+        this.nombre = rol.getNombre();
+    }
+
+    public Rol convertirADominio() {
+        return new Rol(this.id, this.nombre);
     }
 }

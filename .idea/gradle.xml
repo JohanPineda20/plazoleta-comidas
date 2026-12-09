@@ -4,6 +4,20 @@
   <component name="GradleSettings">
     <option name="linkedExternalProjectsSettings">
       <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/ms-plazoleta-restaurantes" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/ms-plazoleta-restaurantes" />
+            <option value="$PROJECT_DIR$/ms-plazoleta-restaurantes/applications/app-service" />
+            <option value="$PROJECT_DIR$/ms-plazoleta-restaurantes/domain/model" />
+            <option value="$PROJECT_DIR$/ms-plazoleta-restaurantes/domain/usecase" />
+            <option value="$PROJECT_DIR$/ms-plazoleta-restaurantes/infrastructure/driven-adapters/jpa-repository" />
+            <option value="$PROJECT_DIR$/ms-plazoleta-restaurantes/infrastructure/driven-adapters/rest-consumer" />
+            <option value="$PROJECT_DIR$/ms-plazoleta-restaurantes/infrastructure/entry-points/api-rest" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
         <option name="externalProjectPath" value="$PROJECT_DIR$/ms-plazoleta-usuarios" />
         <option name="modules">
           <set>

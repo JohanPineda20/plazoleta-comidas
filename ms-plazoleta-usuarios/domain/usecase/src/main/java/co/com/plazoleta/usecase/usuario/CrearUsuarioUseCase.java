@@ -16,15 +16,12 @@ public class CrearUsuarioUseCase {
 
     public Usuario execute(UsuarioCommand usuarioCommand) {
 
-        var usuario = Usuario.crearUsuarioDesdeComando(usuarioCommand);
+        var usuario = new Usuario(usuarioCommand);
 
         if (!usuario.esMayorDeEdad()) {
             throw new ConflictoException(MensajesEnum.MAYOR_EDAD);
         }
 
-        return usuarioRepository.guardarUsuario(
-                usuario,
-                codificadorClavePort.codificar(usuarioCommand.getClave())
-        );
+        return usuarioRepository.guardarUsuario(usuario, codificadorClavePort.codificar(usuarioCommand.getClave()));
     }
 }

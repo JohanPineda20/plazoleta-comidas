@@ -8,22 +8,24 @@
         <processorPath useClasspath="false">
           <entry name="$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.48/6858f13541bab505384f07053c5a7b539bbfd3e3/lombok-1.18.48.jar" />
         </processorPath>
-        <module name="ms-plazoleta-usuarios.usecase.main" />
-        <module name="ms-plazoleta-usuarios.app-service.main" />
-        <module name="ms-plazoleta-usuarios.jpa-repository.main" />
-        <module name="ms-plazoleta-usuarios.model.main" />
-        <module name="ms-plazoleta-usuarios.api-rest.main" />
+        <module name="ms-plazoleta-restaurantes.app-service.main" />
+        <module name="ms-plazoleta-restaurantes.api-rest.main" />
+        <module name="ms-plazoleta-restaurantes.jpa-repository.main" />
+        <module name="ms-plazoleta-restaurantes.model.main" />
+        <module name="ms-plazoleta-restaurantes.rest-consumer.main" />
+        <module name="ms-plazoleta-restaurantes.usecase.main" />
       </profile>
       <profile name="Gradle Imported" enabled="true">
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
           <entry name="$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.48/6858f13541bab505384f07053c5a7b539bbfd3e3/lombok-1.18.48.jar" />
         </processorPath>
-        <module name="ms-plazoleta-usuarios.app-service.test" />
-        <module name="ms-plazoleta-usuarios.model.test" />
-        <module name="ms-plazoleta-usuarios.api-rest.test" />
-        <module name="ms-plazoleta-usuarios.jpa-repository.test" />
-        <module name="ms-plazoleta-usuarios.usecase.test" />
+        <module name="ms-plazoleta-restaurantes.api-rest.test" />
+        <module name="ms-plazoleta-restaurantes.jpa-repository.test" />
+        <module name="ms-plazoleta-restaurantes.model.test" />
+        <module name="ms-plazoleta-restaurantes.usecase.test" />
+        <module name="ms-plazoleta-restaurantes.app-service.test" />
+        <module name="ms-plazoleta-restaurantes.rest-consumer.test" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
@@ -76,6 +78,14 @@
       <module name="ms-plazoleta-pedidos.metrics.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
       <module name="ms-plazoleta-pedidos.model.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
       <module name="ms-plazoleta-pedidos.usecase.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="ms-plazoleta-restaurantes.api-rest.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="ms-plazoleta-restaurantes.app-service" options="-parameters" />
+      <module name="ms-plazoleta-restaurantes.app-service.main" options="-Amapstruct.suppressGeneratorTimestamp=true -parameters" />
+      <module name="ms-plazoleta-restaurantes.app-service.test" options="-parameters" />
+      <module name="ms-plazoleta-restaurantes.jpa-repository.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="ms-plazoleta-restaurantes.model.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="ms-plazoleta-restaurantes.rest-consumer.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
+      <module name="ms-plazoleta-restaurantes.usecase.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
       <module name="ms-plazoleta-usuarios.api-rest.main" options="-Amapstruct.suppressGeneratorTimestamp=true" />
       <module name="ms-plazoleta-usuarios.app-service" options="-parameters" />
       <module name="ms-plazoleta-usuarios.app-service.main" options="-Amapstruct.suppressGeneratorTimestamp=true -parameters" />

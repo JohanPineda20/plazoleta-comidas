@@ -2,8 +2,10 @@ package co.com.plazoleta.api;
 
 import co.com.plazoleta.api.dto.HttpResponse;
 import co.com.plazoleta.api.dto.UsuarioRequest;
+import co.com.plazoleta.api.dto.UsuarioResponse;
 import co.com.plazoleta.model.usuario.Usuario;
 import co.com.plazoleta.usecase.usuario.CrearUsuarioUseCase;
+import co.com.plazoleta.usecase.usuario.ObtenerUsuarioPorIdUseCase;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -13,10 +15,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 
@@ -26,7 +25,15 @@ import java.net.URI;
 @RequiredArgsConstructor
 public class UsuarioController {
 
+    private final ObtenerUsuarioPorIdUseCase obtenerUsuarioPorIdUseCase;
     private final CrearUsuarioUseCase crearUsuarioUseCase;
+
+    @GetMapping("/{id}")
+    public ResponseEntity<HttpResponse<UsuarioResponse>> obtenerUsuarioPorId(@PathVariable("id") Long id) {
+        Usuario usuario = obtenerUsuarioPorIdUseCase.execute(id);
+        return ResponseEntity.ok()
+                .body(HttpResponse.exitoso(new UsuarioResponse(usuario)));
+    }
 
     @Operation(
             summary = "Crear un nuevo usuario",
@@ -58,9 +65,9 @@ public class UsuarioController {
             )
     )
     @PostMapping
-    public ResponseEntity<HttpResponse<Usuario>> crearUsuario(@RequestBody @Valid UsuarioRequest usuarioRequest) {
+    public ResponseEntity<HttpResponse<UsuarioResponse>> crearUsuario(@RequestBody @Valid UsuarioRequest usuarioRequest) {
         Usuario usuario = crearUsuarioUseCase.execute(usuarioRequest.mapearACommand());
         return ResponseEntity.created(URI.create("/usuarios/" + usuario.getId()))
-                .body(HttpResponse.exitoso(usuario));
+                .body(HttpResponse.exitoso(new UsuarioResponse(usuario)));
     }
 }

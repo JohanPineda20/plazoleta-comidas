@@ -9,6 +9,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 @RequiredArgsConstructor
 public class UsuarioRepositoryAdapter implements UsuarioRepository {
@@ -25,18 +27,12 @@ public class UsuarioRepositoryAdapter implements UsuarioRepository {
             throw new ConflictoException(MensajesEnum.USUARIO_YA_EXISTE);
         }
 
-        return Usuario.builder()
-                .id(usuarioEntity.getId())
-                .nombre(usuarioEntity.getNombre())
-                .apellido(usuarioEntity.getApellido())
-                .documentoIdentidad(usuarioEntity.getDocumentoIdentidad())
-                .celular(usuarioEntity.getCelular())
-                .fechaNacimiento(usuarioEntity.getFechaNacimiento())
-                .correo(usuarioEntity.getCorreo())
-                .rol(Rol.builder()
-                        .id(usuarioEntity.getRol().getId())
-                        .nombre(usuarioEntity.getRol().getNombre())
-                        .build())
-                .build();
+        return usuarioEntity.convertirADominio();
+    }
+
+    @Override
+    public Optional<Usuario> obtenerUsuarioPorId(Long id) {
+        return usuarioJpaRepository.findById(id)
+                .map(UsuarioEntity::convertirADominio);
     }
 }
