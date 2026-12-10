@@ -27,6 +27,6 @@ public class RolEntity {
     }
 
     public Rol convertirADominio() {
-        return new Rol(this.id, this.nombre);
+        return new Rol(id, nombre);
     }
 }

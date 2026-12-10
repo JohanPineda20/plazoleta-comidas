@@ -1,11 +1,11 @@
-package co.com.plazoleta.api.dto;
+package co.com.plazoleta.api.dto.request;
 
 import co.com.plazoleta.model.usuario.UsuarioCommand;
 import jakarta.validation.constraints.*;
 
 import java.time.LocalDate;
 
-public record UsuarioRequest(
+public record CrearUsuarioRequest(
 
         @NotBlank(message = "El nombre es obligatorio")
         @Size(min = 2, max = 50, message = "El nombre debe tener entre 2 y 50 caracteres")

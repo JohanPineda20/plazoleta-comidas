@@ -1,4 +1,4 @@
-package co.com.plazoleta.api.dto;
+package co.com.plazoleta.api.dto.response;
 
 import co.com.plazoleta.model.rol.Rol;
 import co.com.plazoleta.model.usuario.Usuario;
@@ -19,7 +19,7 @@ public class UsuarioResponse {
     private String celular;
     private LocalDate fechaNacimiento;
     private String correo;
-    private Rol rol;
+    private RolResponse rol;
 
     public UsuarioResponse(Usuario usuario) {
         this.id = usuario.getId();
@@ -29,6 +29,17 @@ public class UsuarioResponse {
         this.celular = usuario.getCelular();
         this.fechaNacimiento = usuario.getFechaNacimiento();
         this.correo = usuario.getCorreo();
-        this.rol = usuario.getRol();
+        this.rol = new RolResponse(usuario.getRol());
+    }
+
+    @Getter
+    public static class RolResponse {
+        private Long id;
+        private String nombre;
+
+        public RolResponse(Rol rol) {
+            this.id = rol.getId();
+            this.nombre = rol.getNombre();
+        }
     }
 }

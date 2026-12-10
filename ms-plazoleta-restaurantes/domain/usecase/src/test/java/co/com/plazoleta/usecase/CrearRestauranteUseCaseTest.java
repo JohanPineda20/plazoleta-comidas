@@ -5,11 +5,11 @@ import co.com.plazoleta.model.enums.RolEnum;
 import co.com.plazoleta.model.excepciones.ConflictoException;
 import co.com.plazoleta.model.excepciones.NoEncontradoException;
 import co.com.plazoleta.model.restaurante.Restaurante;
-import co.com.plazoleta.model.restaurante.RestauranteCommand;
-import co.com.plazoleta.model.restaurante.gateways.RestauranteRepository;
+import co.com.plazoleta.model.restaurante.RestauranteDetalle;
 import co.com.plazoleta.model.usuario.Usuario;
 import co.com.plazoleta.model.usuario.gateways.UsuarioGateway;
 import co.com.plazoleta.usecase.restaurante.CrearRestauranteUseCase;
+import co.com.plazoleta.usecase.restaurante.PersistirRestauranteUseCase;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,76 +27,76 @@ import static org.mockito.Mockito.*;
 class CrearRestauranteUseCaseTest {
 
     @Mock
-    private RestauranteRepository restauranteRepository;
+    private UsuarioGateway usuarioGateway;
 
     @Mock
-    private UsuarioGateway usuarioGateway;
+    private PersistirRestauranteUseCase persistirRestauranteUseCase;
 
     @InjectMocks
     private CrearRestauranteUseCase crearRestauranteUseCase;
 
-    private RestauranteCommand restauranteCommand;
-    private final Long usuarioId = 1L;
+    private Restaurante restaurante;
+    private final Long propietarioId = 1L;
 
     @BeforeEach
     void setUp() {
-        restauranteCommand = RestauranteCommand.builder()
+        restaurante = Restaurante.builder()
                 .nombre("Restaurante Prueba")
                 .nit("900123456")
                 .direccion("Calle 10 # 20-30")
                 .telefono("3001234567")
                 .urlLogo("https://logo.com/restaurante.png")
-                .usuarioId(usuarioId)
+                .propietarioId(propietarioId)
                 .build();
     }
 
     @Test
     void crearRestaurante_usuarioCreadoConExito_cuandoUsuarioEsPropietario() {
         Usuario usuario = Usuario.builder()
-                .id(usuarioId)
+                .id(propietarioId)
                 .rolId(RolEnum.PROPIETARIO.getId())
                 .build();
-        when(usuarioGateway.obtenerUsuarioPorId(usuarioId)).thenReturn(Optional.of(usuario));
-        when(restauranteRepository.guardarRestaurante(any(Restaurante.class)))
+        when(usuarioGateway.obtenerUsuarioPorId(propietarioId)).thenReturn(Optional.of(usuario));
+        when(persistirRestauranteUseCase.execute(any(Restaurante.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        Restaurante restaurante = crearRestauranteUseCase.execute(restauranteCommand);
+        RestauranteDetalle restauranteCreado = crearRestauranteUseCase.execute(restaurante);
 
-        assertNotNull(restaurante);
-        assertEquals(usuarioId, restaurante.getPropietario().getId());
-        verify(usuarioGateway).obtenerUsuarioPorId(usuarioId);
-        verify(restauranteRepository).guardarRestaurante(any(Restaurante.class));
+        assertNotNull(restauranteCreado);
+        assertEquals(propietarioId, restauranteCreado.getPropietario().getId());
+        verify(usuarioGateway).obtenerUsuarioPorId(propietarioId);
+        verify(persistirRestauranteUseCase).execute(any(Restaurante.class));
     }
 
     @Test
     void crearRestaurante_debeLanzarNoEncontradoException_cuandoUsuarioNoExiste() {
-        when(usuarioGateway.obtenerUsuarioPorId(usuarioId))
+        when(usuarioGateway.obtenerUsuarioPorId(propietarioId))
                 .thenReturn(Optional.empty());
 
         NoEncontradoException exception = assertThrows(
                 NoEncontradoException.class,
-                () -> crearRestauranteUseCase.execute(restauranteCommand)
+                () -> crearRestauranteUseCase.execute(restaurante)
         );
 
         assertEquals(MensajesEnum.USUARIO_NO_ENCONTRADO, exception.getMensajesEnum());
-        verify(usuarioGateway).obtenerUsuarioPorId(usuarioId);
-        verifyNoInteractions(restauranteRepository);
+        verify(usuarioGateway).obtenerUsuarioPorId(propietarioId);
+        verifyNoInteractions(persistirRestauranteUseCase);
     }
 
     @Test
     void crearRestaurante_debeLanzarConflictoException_cuandoUsuarioNoEsPropietario() {
         Usuario usuario = Usuario.builder()
-                .id(usuarioId)
+                .id(propietarioId)
                 .build();
-        when(usuarioGateway.obtenerUsuarioPorId(usuarioId)).thenReturn(Optional.of(usuario));
+        when(usuarioGateway.obtenerUsuarioPorId(propietarioId)).thenReturn(Optional.of(usuario));
 
         ConflictoException exception = assertThrows(
                 ConflictoException.class,
-                () -> crearRestauranteUseCase.execute(restauranteCommand)
+                () -> crearRestauranteUseCase.execute(restaurante)
         );
 
         assertEquals(MensajesEnum.USUARIO_NO_ES_PROPIETARIO, exception.getMensajesEnum());
-        verify(usuarioGateway).obtenerUsuarioPorId(usuarioId);
-        verifyNoInteractions(restauranteRepository);
+        verify(usuarioGateway).obtenerUsuarioPorId(propietarioId);
+        verifyNoInteractions(persistirRestauranteUseCase);
     }
 }

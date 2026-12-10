@@ -1,7 +1,14 @@
 package co.com.plazoleta.api;
 
-import co.com.plazoleta.api.dto.*;
+import co.com.plazoleta.api.dto.request.CrearPlatoRequest;
+import co.com.plazoleta.api.dto.request.CrearRestauranteRequest;
+import co.com.plazoleta.api.dto.response.HttpResponse;
+import co.com.plazoleta.api.dto.response.PlatoResponse;
+import co.com.plazoleta.api.dto.response.RestauranteResponse;
+import co.com.plazoleta.model.plato.PlatoDetalle;
 import co.com.plazoleta.model.restaurante.Restaurante;
+import co.com.plazoleta.model.restaurante.RestauranteDetalle;
+import co.com.plazoleta.usecase.plato.CrearPlatoUseCase;
 import co.com.plazoleta.usecase.restaurante.CrearRestauranteUseCase;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -23,6 +30,7 @@ import java.net.URI;
 public class RestauranteController {
 
     private final CrearRestauranteUseCase crearRestauranteUseCase;
+    private final CrearPlatoUseCase crearPlatoUseCase;
 
     @Operation(
             summary = "Crear un nuevo Restaurante",
@@ -62,9 +70,17 @@ public class RestauranteController {
             )
     )
     @PostMapping
-    public ResponseEntity<HttpResponse<RestauranteResponse>> crearRestaurante(@RequestBody @Valid RestauranteRequest restauranteRequest) {
-        Restaurante restaurante = crearRestauranteUseCase.execute(restauranteRequest.mapearACommand());
+    public ResponseEntity<HttpResponse<RestauranteResponse>> crearRestaurante(@RequestBody @Valid CrearRestauranteRequest crearRestauranteRequest) {
+        RestauranteDetalle restaurante = crearRestauranteUseCase.execute(crearRestauranteRequest.mapearACommand());
         return ResponseEntity.created(URI.create("/restaurantes/" + restaurante.getId()))
                 .body(HttpResponse.exitoso(new RestauranteResponse(restaurante)));
+    }
+
+    @PostMapping("/{id}/platos")
+    public ResponseEntity<HttpResponse<PlatoResponse>> crearPlato(@PathVariable("id") Long id,
+                                                                  @RequestBody @Valid CrearPlatoRequest crearPlatoRequest) {
+        PlatoDetalle plato = crearPlatoUseCase.execute(crearPlatoRequest.mapearADominio(id));
+        return ResponseEntity.created(URI.create("/restaurantes/" + id + "/platos/" + plato.getId()))
+                .body(HttpResponse.exitoso(new PlatoResponse(plato)));
     }
 }

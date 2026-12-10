@@ -1,6 +1,6 @@
 package co.com.plazoleta.api;
 
-import co.com.plazoleta.api.dto.HttpResponse;
+import co.com.plazoleta.api.dto.response.HttpResponse;
 import co.com.plazoleta.model.enums.MensajesEnum;
 import co.com.plazoleta.model.excepciones.ConflictoException;
 import co.com.plazoleta.model.excepciones.NoEncontradoException;

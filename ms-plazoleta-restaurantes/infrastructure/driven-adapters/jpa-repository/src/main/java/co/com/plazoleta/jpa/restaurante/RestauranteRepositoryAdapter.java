@@ -8,6 +8,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 @RequiredArgsConstructor
 public class RestauranteRepositoryAdapter implements RestauranteRepository {
@@ -16,17 +18,22 @@ public class RestauranteRepositoryAdapter implements RestauranteRepository {
 
     @Override
     public Restaurante guardarRestaurante(Restaurante restaurante) {
-
-        RestauranteEntity restauranteEntity;
         try {
-            restauranteEntity = restauranteJpaRepository.save(new RestauranteEntity(restaurante));
+            RestauranteEntity restauranteEntity = restauranteJpaRepository.saveAndFlush(new RestauranteEntity(restaurante));
+            return restauranteEntity.convertirADominio();
         } catch (DataIntegrityViolationException _) {
-            if (restauranteJpaRepository.existsByPropietarioId(restaurante.getPropietario().getId())) {
-                throw new ConflictoException(MensajesEnum.PROPIETARIO_YA_TIENE_RESTAURANTE);
-            }
             throw new ConflictoException(MensajesEnum.RESTAURANTE_YA_EXISTE);
         }
+    }
 
-        return restauranteEntity.convertirADominio(restaurante.getPropietario());
+    @Override
+    public Optional<Restaurante> obtenerRestaurantePorId(Long id) {
+        return restauranteJpaRepository.findById(id)
+                .map(RestauranteEntity::convertirADominio);
+    }
+
+    @Override
+    public boolean existeRestaurantePorPropietarioId(Long propietarioId) {
+        return restauranteJpaRepository.existsByPropietarioId(propietarioId);
     }
 }

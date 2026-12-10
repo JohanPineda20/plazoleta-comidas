@@ -46,10 +46,10 @@ public class RestauranteEntity {
         this.direccion = restaurante.getDireccion();
         this.telefono = restaurante.getTelefono();
         this.urlLogo = restaurante.getUrlLogo();
-        this.propietarioId = restaurante.getPropietario().getId();
+        this.propietarioId = restaurante.getPropietarioId();
     }
 
-    public Restaurante convertirADominio(Usuario propietario) {
+    public Restaurante convertirADominio() {
         return Restaurante.builder()
                 .id(id)
                 .nombre(nombre)
@@ -57,7 +57,7 @@ public class RestauranteEntity {
                 .direccion(direccion)
                 .telefono(telefono)
                 .urlLogo(urlLogo)
-                .propietario(propietario)
+                .propietarioId(propietarioId)
                 .build();
     }
 }

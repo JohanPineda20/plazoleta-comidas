@@ -1,9 +1,9 @@
-package co.com.plazoleta.api.dto;
+package co.com.plazoleta.api.dto.request;
 
-import co.com.plazoleta.model.restaurante.RestauranteCommand;
+import co.com.plazoleta.model.restaurante.Restaurante;
 import jakarta.validation.constraints.*;
 
-public record RestauranteRequest(
+public record CrearRestauranteRequest(
 
         @NotBlank(message = "El nombre es obligatorio")
         @Size(min = 2, max = 100, message = "El nombre debe tener entre 2 y 100 caracteres")
@@ -38,14 +38,14 @@ public record RestauranteRequest(
         Long usuarioId
 ) {
 
-    public RestauranteCommand mapearACommand() {
-        return RestauranteCommand.builder()
+    public Restaurante mapearACommand() {
+        return Restaurante.builder()
                 .nombre(nombre)
                 .nit(nit)
                 .direccion(direccion)
                 .telefono(telefono)
                 .urlLogo(urlLogo)
-                .usuarioId(usuarioId)
+                .propietarioId(usuarioId)
                 .build();
     }
 }

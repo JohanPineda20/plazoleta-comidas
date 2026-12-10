@@ -1,6 +1,10 @@
-INSERT INTO categorias (id, nombre)
-VALUES (1, 'Entradas'),
-       (2, 'Fuertes'),
-       (3, 'Postres'),
-       (4, 'Bebidas');
+INSERT INTO categorias (id, nombre, descripcion)
+VALUES (1, 'Entradas', 'Platos que se sirven al inicio de la comida'),
+       (2, 'Fuertes', 'Platos principales que contienen una proteina'),
+       (3, 'Postres', 'Dulces que se sirven al final de la comida'),
+       (4, 'Bebidas', 'Liquidos que se consumen durante la comida');
 ALTER SEQUENCE public.categorias_id_seq RESTART 5;
+
+CREATE UNIQUE INDEX uk_plato_nombre_categoria_restaurante_activo
+ON platos (LOWER(nombre), categoria_id, restaurante_id)
+WHERE activo = TRUE;
