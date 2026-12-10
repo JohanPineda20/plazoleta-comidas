@@ -6,7 +6,6 @@ import co.com.plazoleta.api.dto.response.HttpResponse;
 import co.com.plazoleta.api.dto.response.PlatoResponse;
 import co.com.plazoleta.api.dto.response.RestauranteResponse;
 import co.com.plazoleta.model.plato.PlatoDetalle;
-import co.com.plazoleta.model.restaurante.Restaurante;
 import co.com.plazoleta.model.restaurante.RestauranteDetalle;
 import co.com.plazoleta.usecase.plato.CrearPlatoUseCase;
 import co.com.plazoleta.usecase.restaurante.CrearRestauranteUseCase;
@@ -76,6 +75,43 @@ public class RestauranteController {
                 .body(HttpResponse.exitoso(new RestauranteResponse(restaurante)));
     }
 
+    @Operation(
+            summary = "Crear un nuevo Plato",
+            description = "Crea platos asociados a un restaurante existente en el sistema validando que el restaurante pertenezca al propietario que está creando el plato.",
+            operationId = "crearPlato"
+    )
+    @ApiResponse(
+            responseCode = "201",
+            description = "Plato creado exitosamente",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = PlatoResponse.class)
+            )
+    )
+    @ApiResponse(
+            responseCode = "404",
+            description = "Categoria o restaurante no encontrado",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
+    @ApiResponse(
+            responseCode = "409",
+            description = "Plato ya se encuentra registrado en el restaurante",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
+    @ApiResponse(
+            responseCode = "422",
+            description = "Campos inválidos en la solicitud",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
     @PostMapping("/{id}/platos")
     public ResponseEntity<HttpResponse<PlatoResponse>> crearPlato(@PathVariable("id") Long id,
                                                                   @RequestBody @Valid CrearPlatoRequest crearPlatoRequest) {
