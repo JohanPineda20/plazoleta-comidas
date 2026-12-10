@@ -18,15 +18,12 @@ public class UsuarioRepositoryAdapter implements UsuarioRepository {
 
     @Override
     public Usuario guardarUsuario(Usuario usuario, String claveCodificada) {
-
-        UsuarioEntity usuarioEntity;
         try {
-            usuarioEntity = usuarioJpaRepository.save(new UsuarioEntity(usuario, claveCodificada));
+            UsuarioEntity usuarioEntity = usuarioJpaRepository.saveAndFlush(new UsuarioEntity(usuario, claveCodificada));
+            return usuarioEntity.convertirADominio();
         } catch (DataIntegrityViolationException _) {
             throw new ConflictoException(MensajesEnum.USUARIO_YA_EXISTE);
         }
-
-        return usuarioEntity.convertirADominio();
     }
 
     @Override

@@ -1,12 +1,10 @@
 package co.com.plazoleta.usecase.usuario;
 
 import co.com.plazoleta.model.enums.MensajesEnum;
-import co.com.plazoleta.model.excepciones.ConflictoException;
 import co.com.plazoleta.model.excepciones.NoEncontradoException;
 import co.com.plazoleta.model.rol.Rol;
 import co.com.plazoleta.model.rol.RolEnum;
 import co.com.plazoleta.model.usuario.Usuario;
-import co.com.plazoleta.model.usuario.UsuarioCommand;
 import co.com.plazoleta.model.usuario.gateways.UsuarioRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

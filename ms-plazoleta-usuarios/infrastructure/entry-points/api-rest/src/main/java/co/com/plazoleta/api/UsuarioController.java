@@ -1,8 +1,8 @@
 package co.com.plazoleta.api;
 
-import co.com.plazoleta.api.dto.HttpResponse;
-import co.com.plazoleta.api.dto.UsuarioRequest;
-import co.com.plazoleta.api.dto.UsuarioResponse;
+import co.com.plazoleta.api.dto.response.HttpResponse;
+import co.com.plazoleta.api.dto.request.CrearUsuarioRequest;
+import co.com.plazoleta.api.dto.response.UsuarioResponse;
 import co.com.plazoleta.model.usuario.Usuario;
 import co.com.plazoleta.usecase.usuario.CrearUsuarioUseCase;
 import co.com.plazoleta.usecase.usuario.ObtenerUsuarioPorIdUseCase;
@@ -86,8 +86,8 @@ public class UsuarioController {
             )
     )
     @PostMapping
-    public ResponseEntity<HttpResponse<UsuarioResponse>> crearUsuario(@RequestBody @Valid UsuarioRequest usuarioRequest) {
-        Usuario usuario = crearUsuarioUseCase.execute(usuarioRequest.mapearACommand());
+    public ResponseEntity<HttpResponse<UsuarioResponse>> crearUsuario(@RequestBody @Valid CrearUsuarioRequest crearUsuarioRequest) {
+        Usuario usuario = crearUsuarioUseCase.execute(crearUsuarioRequest.mapearACommand());
         return ResponseEntity.created(URI.create("/usuarios/" + usuario.getId()))
                 .body(HttpResponse.exitoso(new UsuarioResponse(usuario)));
     }

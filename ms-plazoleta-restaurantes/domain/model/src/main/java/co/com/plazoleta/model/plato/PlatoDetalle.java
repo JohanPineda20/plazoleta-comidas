@@ -1,0 +1,58 @@
+package co.com.plazoleta.model.plato;
+
+import co.com.plazoleta.model.categoria.Categoria;
+import co.com.plazoleta.model.restaurante.Restaurante;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+
+import java.math.BigDecimal;
+
+@Getter
+@AllArgsConstructor
+@Builder
+public class PlatoDetalle {
+    private Long id;
+    private String nombre;
+    private BigDecimal precio;
+    private String descripcion;
+    private String urlImagen;
+    private Categoria categoria;
+    private RestauranteInfo restaurante;
+
+    public PlatoDetalle(Plato plato, Categoria categoria, Restaurante restaurante) {
+        this.id = plato.getId();
+        this.nombre = plato.getNombre();
+        this.descripcion = plato.getDescripcion();
+        this.urlImagen = plato.getUrlImagen();
+        this.precio = plato.getPrecio();
+        this.categoria = categoria;
+        this.restaurante = new RestauranteInfo(restaurante);
+    }
+
+    @Getter
+    public static class RestauranteInfo {
+        private Long id;
+        private String nombre;
+        private String telefono;
+        private PropietarioInfo propietario;
+
+        public RestauranteInfo(Restaurante restaurante) {
+            this.id = restaurante.getId();
+            this.nombre = restaurante.getNombre();
+            this.telefono = restaurante.getTelefono();
+            this.propietario = new PropietarioInfo(restaurante);
+        }
+    }
+
+    @Getter
+    public static class PropietarioInfo {
+        private Long id;
+        private String nombre;
+        private String correo;
+
+        public PropietarioInfo (Restaurante restaurante) {
+            this.id = restaurante.getPropietarioId();
+        }
+    }
+}

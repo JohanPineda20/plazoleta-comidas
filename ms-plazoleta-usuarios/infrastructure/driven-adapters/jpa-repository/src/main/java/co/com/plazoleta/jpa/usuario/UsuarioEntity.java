@@ -60,14 +60,14 @@ public class UsuarioEntity {
 
     public Usuario convertirADominio() {
         return Usuario.builder()
-                .id(this.id)
-                .nombre(this.nombre)
-                .apellido(this.apellido)
-                .documentoIdentidad(this.documentoIdentidad)
-                .celular(this.celular)
-                .fechaNacimiento(this.fechaNacimiento)
-                .correo(this.correo)
-                .rol(this.rol.convertirADominio())
+                .id(id)
+                .nombre(nombre)
+                .apellido(apellido)
+                .documentoIdentidad(documentoIdentidad)
+                .celular(celular)
+                .fechaNacimiento(fechaNacimiento)
+                .correo(correo)
+                .rol(rol.convertirADominio())
                 .build();
     }
 }
