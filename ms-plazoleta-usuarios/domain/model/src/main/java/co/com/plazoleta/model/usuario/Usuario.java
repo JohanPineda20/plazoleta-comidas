@@ -1,5 +1,7 @@
 package co.com.plazoleta.model.usuario;
 
+import co.com.plazoleta.model.enums.MensajesEnum;
+import co.com.plazoleta.model.excepciones.ConflictoException;
 import co.com.plazoleta.model.rol.Rol;
 import co.com.plazoleta.model.rol.RolEnum;
 import lombok.Builder;
@@ -34,10 +36,13 @@ public class Usuario {
         this.fechaNacimiento = usuarioCommand.getFechaNacimiento();
         this.correo = usuarioCommand.getCorreo().trim().toLowerCase();
         this.rol = new Rol(RolEnum.PROPIETARIO);
+        this.validarEdad();
     }
 
-    public boolean esMayorDeEdad() {
+    private void validarEdad() {
         int age = Period.between(fechaNacimiento, LocalDate.now()).getYears();
-        return age >= 18;
+        if (age < 18) {
+            throw new ConflictoException(MensajesEnum.MAYOR_EDAD);
+        }
     }
 }
