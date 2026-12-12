@@ -21,6 +21,8 @@ public enum MensajesEnum {
 
     //PLATOS
     PLATO_YA_EXISTE("El plato ya se encuentra registrado"),
+    PLATO_NO_ENCONTRADO("El plato no se encuentra registrado"),
+    PLATO_YA_FUE_ACTUALIZADO("El plato ya fue actualizado por otro usuario, intente nuevamente"),
 
     //CATEGORIAS
     CATEGORIA_NO_ENCONTRADA("La categoría no se encuentra registrada"),
