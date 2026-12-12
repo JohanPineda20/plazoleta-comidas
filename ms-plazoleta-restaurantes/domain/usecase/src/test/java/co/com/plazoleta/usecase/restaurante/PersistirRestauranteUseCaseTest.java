@@ -1,10 +1,9 @@
-package co.com.plazoleta.usecase;
+package co.com.plazoleta.usecase.restaurante;
 
 import co.com.plazoleta.model.enums.MensajesEnum;
 import co.com.plazoleta.model.excepciones.ConflictoException;
 import co.com.plazoleta.model.restaurante.Restaurante;
 import co.com.plazoleta.model.restaurante.gateways.RestauranteRepository;
-import co.com.plazoleta.usecase.restaurante.PersistirRestauranteUseCase;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

@@ -38,6 +38,9 @@ public class PlatoEntity {
     @Column(nullable = false)
     private Boolean activo;
 
+    @Version
+    private Long version;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(nullable = false, updatable = false)
     private CategoriaEntity categoria;
