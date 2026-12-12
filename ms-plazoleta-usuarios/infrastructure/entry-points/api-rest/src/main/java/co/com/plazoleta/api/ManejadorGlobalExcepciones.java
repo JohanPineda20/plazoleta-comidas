@@ -5,11 +5,13 @@ import co.com.plazoleta.model.enums.MensajesEnum;
 import co.com.plazoleta.model.excepciones.ConflictoException;
 import co.com.plazoleta.model.excepciones.NoEncontradoException;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.security.access.AccessDeniedException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,6 +29,12 @@ public class ManejadorGlobalExcepciones {
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public HttpResponse<Void> manejarNoEncontrado(NoEncontradoException e) {
         return HttpResponse.error(e.getMensajesEnum());
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public HttpResponse<Void> manejarAutenticacion(AuthenticationException e) {
+        return HttpResponse.error(MensajesEnum.CREDENCIALES_INVALIDAS);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

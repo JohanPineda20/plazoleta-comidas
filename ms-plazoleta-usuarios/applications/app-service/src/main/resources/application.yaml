@@ -18,6 +18,9 @@ spring:
     hibernate:
       ddl-auto: none
     show-sql: true
+jwt:
+  secret-key: VfosHbT9z3nikPe56UUfKL9Y6mF2oOui09j4GCY0AYs=
+  expiration-time: 1h
 management:
   endpoints:
     web:

@@ -27,8 +27,14 @@ public class UsuarioRepositoryAdapter implements UsuarioRepository {
     }
 
     @Override
-    public Optional<Usuario> obtenerUsuarioPorId(Long id) {
-        return usuarioJpaRepository.findById(id)
+    public Optional<Usuario> obtenerUsuarioConRolPorId(Long id) {
+        return usuarioJpaRepository.obtenerUsuarioConRolPorIdOCorreo(id, null)
+                .map(UsuarioEntity::convertirADominio);
+    }
+
+    @Override
+    public Optional<Usuario> obtenerUsuarioConRolPorCorreo(String correo) {
+        return usuarioJpaRepository.obtenerUsuarioConRolPorIdOCorreo(null, correo)
                 .map(UsuarioEntity::convertirADominio);
     }
 }

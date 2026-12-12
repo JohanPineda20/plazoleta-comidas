@@ -26,6 +26,7 @@ public class Usuario {
     private String celular;
     private LocalDate fechaNacimiento;
     private String correo;
+    private String clave;
     private Rol rol;
 
     public Usuario (UsuarioCommand usuarioCommand) {

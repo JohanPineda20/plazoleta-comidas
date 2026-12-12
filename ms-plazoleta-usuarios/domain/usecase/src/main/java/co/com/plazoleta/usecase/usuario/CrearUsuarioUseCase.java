@@ -1,10 +1,8 @@
 package co.com.plazoleta.usecase.usuario;
 
-import co.com.plazoleta.model.enums.MensajesEnum;
-import co.com.plazoleta.model.excepciones.ConflictoException;
 import co.com.plazoleta.model.usuario.Usuario;
 import co.com.plazoleta.model.usuario.UsuarioCommand;
-import co.com.plazoleta.model.usuario.gateways.CodificadorClavePort;
+import co.com.plazoleta.model.usuario.gateways.CodificadorClaveGateway;
 import co.com.plazoleta.model.usuario.gateways.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 
@@ -12,10 +10,10 @@ import lombok.RequiredArgsConstructor;
 public class CrearUsuarioUseCase {
 
     private final UsuarioRepository usuarioRepository;
-    private final CodificadorClavePort codificadorClavePort;
+    private final CodificadorClaveGateway codificadorClaveGateway;
 
     public Usuario execute(UsuarioCommand usuarioCommand) {
         var usuario = new Usuario(usuarioCommand);
-        return usuarioRepository.guardarUsuario(usuario, codificadorClavePort.codificar(usuarioCommand.getClave()));
+        return usuarioRepository.guardarUsuario(usuario, codificadorClaveGateway.codificar(usuarioCommand.getClave()));
     }
 }

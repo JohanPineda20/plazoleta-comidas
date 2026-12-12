@@ -1,5 +1,5 @@
 package co.com.plazoleta.model.usuario.gateways;
 
-public interface CodificadorClavePort {
+public interface CodificadorClaveGateway {
     String codificar(String clave);
 }

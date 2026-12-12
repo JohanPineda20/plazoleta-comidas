@@ -13,4 +13,13 @@ public enum RolEnum {
 
     private final Long id;
     private final String nombre;
+
+    public static RolEnum buscarPorNombre(String nombre) {
+        for (RolEnum rol : values()) {
+            if (rol.nombre.equalsIgnoreCase(nombre)) {
+                return rol;
+            }
+        }
+        return null;
+    }
 }
