@@ -29,7 +29,7 @@ class ObtenerUsuarioPorIdUseCaseTest {
     private ObtenerUsuarioPorIdUseCase obtenerUsuarioPorIdUseCase;
 
     @Test
-    void obtenerUsuarioPorId_usuarioObtenidoConExito() {
+    void obtenerUsuarioConRolPorId_usuarioObtenidoConExito() {
         var userId = 1L;
         var usuarioEsperado = Usuario.builder()
                 .id(userId)
@@ -40,25 +40,25 @@ class ObtenerUsuarioPorIdUseCaseTest {
                 .rol(new Rol(RolEnum.PROPIETARIO))
                 .build();
 
-        when(usuarioRepository.obtenerUsuarioPorId(userId)).thenReturn(Optional.of(usuarioEsperado));
+        when(usuarioRepository.obtenerUsuarioConRolPorId(userId)).thenReturn(Optional.of(usuarioEsperado));
 
         var usuario = obtenerUsuarioPorIdUseCase.execute(userId);
 
         assertEquals(usuarioEsperado.getId(), usuario.getId());
         assertEquals(usuarioEsperado.getRol().getId(), usuario.getRol().getId());
-        verify(usuarioRepository).obtenerUsuarioPorId(userId);
+        verify(usuarioRepository).obtenerUsuarioConRolPorId(userId);
     }
 
 
     @Test
-    void obtenerUsuarioPorId_debeArrojarNoEncontradoException_cuandoOptionalEsVacio() {
+    void obtenerUsuarioConRolPorId_debeArrojarNoEncontradoException_cuandoOptionalEsVacio() {
         var userId = 1L;
 
-        when(usuarioRepository.obtenerUsuarioPorId(userId)).thenReturn(Optional.empty());
+        when(usuarioRepository.obtenerUsuarioConRolPorId(userId)).thenReturn(Optional.empty());
 
         NoEncontradoException e = assertThrows(NoEncontradoException.class, () -> obtenerUsuarioPorIdUseCase.execute(userId));
 
         assertEquals(MensajesEnum.USUARIO_NO_ENCONTRADO, e.getMensajesEnum());
-        verify(usuarioRepository).obtenerUsuarioPorId(userId);
+        verify(usuarioRepository).obtenerUsuarioConRolPorId(userId);
     }
 }

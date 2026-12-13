@@ -6,7 +6,7 @@ import co.com.plazoleta.model.rol.Rol;
 import co.com.plazoleta.model.rol.RolEnum;
 import co.com.plazoleta.model.usuario.Usuario;
 import co.com.plazoleta.model.usuario.UsuarioCommand;
-import co.com.plazoleta.model.usuario.gateways.CodificadorClavePort;
+import co.com.plazoleta.model.usuario.gateways.CodificadorClaveGateway;
 import co.com.plazoleta.model.usuario.gateways.UsuarioRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,7 +27,7 @@ class CrearUsuarioUseCaseTest {
     private UsuarioRepository usuarioRepository;
 
     @Mock
-    private CodificadorClavePort codificadorClavePort;
+    private CodificadorClaveGateway codificadorClaveGateway;
 
     @InjectMocks
     private CrearUsuarioUseCase crearUsuarioUseCase;
@@ -54,14 +54,14 @@ class CrearUsuarioUseCaseTest {
                 .rol(new Rol(RolEnum.PROPIETARIO))
                 .build();
 
-        when(codificadorClavePort.codificar(usuarioCommand.getClave())).thenReturn(claveCodificada);
+        when(codificadorClaveGateway.codificar(usuarioCommand.getClave())).thenReturn(claveCodificada);
         when(usuarioRepository.guardarUsuario(any(), eq(claveCodificada))).thenReturn(usuario);
 
         var usuarioCreado = crearUsuarioUseCase.execute(usuarioCommand);
 
         assertEquals(usuario.getId(), usuarioCreado.getId());
         assertEquals(usuario.getRol().getId(), usuarioCreado.getRol().getId());
-        verify(codificadorClavePort).codificar(usuarioCommand.getClave());
+        verify(codificadorClaveGateway).codificar(usuarioCommand.getClave());
         verify(usuarioRepository).guardarUsuario(any(), eq(claveCodificada));
     }
 
@@ -81,7 +81,7 @@ class CrearUsuarioUseCaseTest {
 
         assertEquals(MensajesEnum.MAYOR_EDAD, ex.getMensajesEnum());
         verifyNoInteractions(usuarioRepository);
-        verifyNoInteractions(codificadorClavePort);
+        verifyNoInteractions(codificadorClaveGateway);
     }
 
     @Test
@@ -97,13 +97,13 @@ class CrearUsuarioUseCaseTest {
                 .clave("admin123")
                 .build();
 
-        when(codificadorClavePort.codificar(usuarioCommand.getClave())).thenReturn(claveCodificada);
+        when(codificadorClaveGateway.codificar(usuarioCommand.getClave())).thenReturn(claveCodificada);
         when(usuarioRepository.guardarUsuario(any(), eq(claveCodificada))).thenThrow(new ConflictoException(MensajesEnum.USUARIO_YA_EXISTE));
 
         ConflictoException ex = assertThrows(ConflictoException.class, () -> crearUsuarioUseCase.execute(usuarioCommand));
 
         assertEquals(MensajesEnum.USUARIO_YA_EXISTE, ex.getMensajesEnum());
-        verify(codificadorClavePort).codificar(usuarioCommand.getClave());
+        verify(codificadorClaveGateway).codificar(usuarioCommand.getClave());
         verify(usuarioRepository).guardarUsuario(any(), eq(claveCodificada));
     }
 }

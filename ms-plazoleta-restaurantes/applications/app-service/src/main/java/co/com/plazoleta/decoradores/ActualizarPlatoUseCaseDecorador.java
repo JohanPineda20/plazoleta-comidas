@@ -1,6 +1,7 @@
 package co.com.plazoleta.decoradores;
 
 import co.com.plazoleta.model.plato.gateways.PlatoRepository;
+import co.com.plazoleta.model.usuario.gateways.AutenticadorGateway;
 import co.com.plazoleta.usecase.plato.ActualizarPlatoUseCase;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
@@ -13,8 +14,8 @@ import java.math.BigDecimal;
 public class ActualizarPlatoUseCaseDecorador extends ActualizarPlatoUseCase {
 
 
-    public ActualizarPlatoUseCaseDecorador(PlatoRepository platoRepository) {
-        super(platoRepository);
+    public ActualizarPlatoUseCaseDecorador(PlatoRepository platoRepository, AutenticadorGateway autenticadorGateway) {
+        super(platoRepository, autenticadorGateway);
     }
 
     @Transactional

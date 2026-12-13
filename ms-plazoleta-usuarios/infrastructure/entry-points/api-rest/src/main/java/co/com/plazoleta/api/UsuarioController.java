@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -42,6 +43,14 @@ public class UsuarioController {
             )
     )
     @ApiResponse(
+            responseCode = "401",
+            description = "Necesita autenticación para acceder a este recurso",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
+    @ApiResponse(
             responseCode = "404",
             description = "Usuario no encontrado",
             content = @Content(
@@ -56,6 +65,7 @@ public class UsuarioController {
                 .body(HttpResponse.exitoso(new UsuarioResponse(usuario)));
     }
 
+    @SecurityRequirements
     @Operation(
             summary = "Crear un nuevo usuario",
             description = "Crea usuarios de tipo Propietario con su correo y clave validando que sean mayores de edad y que no existan previamente en el sistema.",

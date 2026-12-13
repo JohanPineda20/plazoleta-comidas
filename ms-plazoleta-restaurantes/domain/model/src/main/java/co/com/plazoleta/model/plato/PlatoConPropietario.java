@@ -1,11 +1,15 @@
 package co.com.plazoleta.model.plato;
 
+import co.com.plazoleta.model.enums.MensajesEnum;
+import co.com.plazoleta.model.excepciones.AutorizacionException;
+import co.com.plazoleta.model.usuario.UsuarioAutenticado;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 @Getter
 @Setter
@@ -37,5 +41,11 @@ public class PlatoConPropietario {
         }
 
         return hayCambios;
+    }
+
+    public void validarPropietario(UsuarioAutenticado usuarioAutenticado) {
+        if (!Objects.equals(usuarioAutenticado.getId(), propietarioId)) {
+            throw new AutorizacionException(MensajesEnum.ACCESO_DENEGADO);
+        }
     }
 }

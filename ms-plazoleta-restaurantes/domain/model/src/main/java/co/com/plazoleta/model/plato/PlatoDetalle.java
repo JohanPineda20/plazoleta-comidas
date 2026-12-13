@@ -2,6 +2,7 @@ package co.com.plazoleta.model.plato;
 
 import co.com.plazoleta.model.categoria.Categoria;
 import co.com.plazoleta.model.restaurante.Restaurante;
+import co.com.plazoleta.model.usuario.UsuarioAutenticado;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -20,14 +21,14 @@ public class PlatoDetalle {
     private Categoria categoria;
     private RestauranteInfo restaurante;
 
-    public PlatoDetalle(Plato plato, Categoria categoria, Restaurante restaurante) {
+    public PlatoDetalle(Plato plato, Categoria categoria, Restaurante restaurante, UsuarioAutenticado usuarioAutenticado) {
         this.id = plato.getId();
         this.nombre = plato.getNombre();
         this.descripcion = plato.getDescripcion();
         this.urlImagen = plato.getUrlImagen();
         this.precio = plato.getPrecio();
         this.categoria = categoria;
-        this.restaurante = new RestauranteInfo(restaurante);
+        this.restaurante = new RestauranteInfo(restaurante, usuarioAutenticado);
     }
 
     @Getter
@@ -37,11 +38,11 @@ public class PlatoDetalle {
         private String telefono;
         private PropietarioInfo propietario;
 
-        public RestauranteInfo(Restaurante restaurante) {
+        public RestauranteInfo(Restaurante restaurante, UsuarioAutenticado usuarioAutenticado) {
             this.id = restaurante.getId();
             this.nombre = restaurante.getNombre();
             this.telefono = restaurante.getTelefono();
-            this.propietario = new PropietarioInfo(restaurante);
+            this.propietario = new PropietarioInfo(restaurante, usuarioAutenticado);
         }
     }
 
@@ -51,8 +52,9 @@ public class PlatoDetalle {
         private String nombre;
         private String correo;
 
-        public PropietarioInfo (Restaurante restaurante) {
+        public PropietarioInfo (Restaurante restaurante, UsuarioAutenticado usuarioAutenticado) {
             this.id = restaurante.getPropietarioId();
+            this.correo = usuarioAutenticado.getCorreo();
         }
     }
 }

@@ -2,12 +2,14 @@ package co.com.plazoleta.api;
 
 import co.com.plazoleta.api.dto.response.HttpResponse;
 import co.com.plazoleta.model.enums.MensajesEnum;
+import co.com.plazoleta.model.excepciones.AutorizacionException;
 import co.com.plazoleta.model.excepciones.ConflictoException;
 import co.com.plazoleta.model.excepciones.NoEncontradoException;
 import co.com.plazoleta.model.excepciones.ServicioExternoException;
 import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -43,6 +45,12 @@ public class ManejadorGlobalExcepciones {
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
     public HttpResponse<Void> manejarCircuitBreakerAbierto(CallNotPermittedException e) {
         return HttpResponse.error(MensajesEnum.ERROR_SERVICIO_EXTERNO, Collections.singletonList(e.getCausingCircuitBreakerName()));
+    }
+
+    @ExceptionHandler({AccessDeniedException.class, AutorizacionException.class})
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public HttpResponse<Void> manejarAccesoDenegado(RuntimeException e) {
+        return HttpResponse.error(MensajesEnum.ACCESO_DENEGADO);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

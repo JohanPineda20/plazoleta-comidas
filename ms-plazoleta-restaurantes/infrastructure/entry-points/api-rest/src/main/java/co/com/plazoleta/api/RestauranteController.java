@@ -18,6 +18,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
@@ -45,6 +46,22 @@ public class RestauranteController {
             )
     )
     @ApiResponse(
+            responseCode = "401",
+            description = "Necesita autenticación para acceder a este recurso",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
+    @ApiResponse(
+            responseCode = "403",
+            description = "Necesita permisos de administrador para crear un restaurante",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
+    @ApiResponse(
             responseCode = "404",
             description = "Usuario no encontrado",
             content = @Content(
@@ -54,7 +71,7 @@ public class RestauranteController {
     )
     @ApiResponse(
             responseCode = "409",
-            description = "Usuario debe ser propietario o ya tiene un restaurante registrado",
+            description = "El usuario debe ser propietario o ya tiene un restaurante registrado",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
                     schema = @Schema(implementation = HttpResponse.class)
@@ -68,6 +85,7 @@ public class RestauranteController {
                     schema = @Schema(implementation = HttpResponse.class)
             )
     )
+    @PreAuthorize("hasAuthority('Administrador')")
     @PostMapping
     public ResponseEntity<HttpResponse<RestauranteResponse>> crearRestaurante(@RequestBody @Valid CrearRestauranteRequest crearRestauranteRequest) {
         RestauranteDetalle restaurante = crearRestauranteUseCase.execute(crearRestauranteRequest.mapearACommand());
@@ -89,6 +107,22 @@ public class RestauranteController {
             )
     )
     @ApiResponse(
+            responseCode = "401",
+            description = "Necesita autenticación para acceder a este recurso",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
+    @ApiResponse(
+            responseCode = "403",
+            description = "Necesita ser propietario del restaurante para crear un plato",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
+    @ApiResponse(
             responseCode = "404",
             description = "Categoria o restaurante no encontrado",
             content = @Content(
@@ -98,7 +132,7 @@ public class RestauranteController {
     )
     @ApiResponse(
             responseCode = "409",
-            description = "Plato ya se encuentra registrado en el restaurante",
+            description = "Ya existe un plato con el mismo nombre y categoria en el restaurante",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
                     schema = @Schema(implementation = HttpResponse.class)
@@ -112,6 +146,7 @@ public class RestauranteController {
                     schema = @Schema(implementation = HttpResponse.class)
             )
     )
+    @PreAuthorize("hasAuthority('Propietario')")
     @PostMapping("/{id}/platos")
     public ResponseEntity<HttpResponse<PlatoResponse>> crearPlato(@PathVariable("id") Long id,
                                                                   @RequestBody @Valid CrearPlatoRequest crearPlatoRequest) {

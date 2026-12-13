@@ -72,21 +72,21 @@ class UsuarioRepositoryAdapterTest {
     }
 
     @Test
-    void obtenerUsuarioPorId_obtenerCorrectamente() {
+    void obtenerUsuarioConRolPorId_obtenerCorrectamente() {
         when(repository.findById(usuarioId))
                 .thenReturn(Optional.of(new UsuarioEntity(usuario, "e3b0c4493a49852b855")));
 
-        Optional<Usuario> usuarioObtenido = adapter.obtenerUsuarioPorId(usuarioId);
+        Optional<Usuario> usuarioObtenido = adapter.obtenerUsuarioConRolPorId(usuarioId);
 
         assertEquals(usuario.getNombre(), usuarioObtenido.get().getNombre());
         verify(repository).findById(usuarioId);
     }
 
     @Test
-    void obtenerUsuarioPorId_obtenerVacio_cuandoUsuarioNoExiste() {
+    void obtenerUsuarioConRolPorId_obtenerVacio_cuandoUsuarioNoExiste() {
         when(repository.findById(usuarioId)).thenReturn(Optional.empty());
 
-        Optional<Usuario> usuarioObtenido = adapter.obtenerUsuarioPorId(usuarioId);
+        Optional<Usuario> usuarioObtenido = adapter.obtenerUsuarioConRolPorId(usuarioId);
 
         assertEquals(Optional.empty(), usuarioObtenido);
         verify(repository).findById(usuarioId);

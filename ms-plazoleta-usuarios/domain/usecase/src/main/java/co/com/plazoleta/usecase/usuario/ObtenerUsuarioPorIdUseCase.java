@@ -12,7 +12,7 @@ public class ObtenerUsuarioPorIdUseCase {
     private final UsuarioRepository usuarioRepository;
 
     public Usuario execute(Long id) {
-        return usuarioRepository.obtenerUsuarioPorId(id)
+        return usuarioRepository.obtenerUsuarioConRolPorId(id)
                 .orElseThrow(() -> new NoEncontradoException(MensajesEnum.USUARIO_NO_ENCONTRADO));
     }
 }
