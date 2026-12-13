@@ -6,9 +6,9 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class IniciarSesionUseCase {
 
-    private final AutenticadorGateway authenticatorPort;
+    private final AutenticadorGateway autenticadorGateway;
 
     public String execute(String correo, String clave) {
-        return authenticatorPort.generarSesion(correo.trim().toLowerCase(), clave);
+        return autenticadorGateway.generarSesion(correo.trim().toLowerCase(), clave);
     }
 }

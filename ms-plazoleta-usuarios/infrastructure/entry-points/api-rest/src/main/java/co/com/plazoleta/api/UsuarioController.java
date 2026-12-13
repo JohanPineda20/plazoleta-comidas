@@ -15,7 +15,6 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
@@ -43,6 +42,14 @@ public class UsuarioController {
             )
     )
     @ApiResponse(
+            responseCode = "401",
+            description = "Necesita autenticación para acceder a este recurso",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
+    @ApiResponse(
             responseCode = "404",
             description = "Usuario no encontrado",
             content = @Content(
@@ -60,7 +67,8 @@ public class UsuarioController {
     @Operation(
             summary = "Crear un nuevo usuario",
             description = "Crea usuarios de tipo Propietario con su correo y clave validando que sean mayores de edad y que no existan previamente en el sistema.",
-            operationId = "crearUsuario"
+            operationId = "crearUsuario",
+            security = {}
     )
     @ApiResponse(
             responseCode = "201",
