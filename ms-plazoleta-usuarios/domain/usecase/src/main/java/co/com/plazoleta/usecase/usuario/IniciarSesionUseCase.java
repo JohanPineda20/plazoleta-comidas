@@ -9,6 +9,6 @@ public class IniciarSesionUseCase {
     private final AutenticadorGateway authenticatorPort;
 
     public String execute(String correo, String clave) {
-        return authenticatorPort.generarSesion(correo, clave);
+        return authenticatorPort.generarSesion(correo.trim().toLowerCase(), clave);
     }
 }

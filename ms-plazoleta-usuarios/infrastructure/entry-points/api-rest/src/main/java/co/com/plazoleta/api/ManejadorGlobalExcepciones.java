@@ -37,6 +37,12 @@ public class ManejadorGlobalExcepciones {
         return HttpResponse.error(MensajesEnum.CREDENCIALES_INVALIDAS);
     }
 
+    @ExceptionHandler(AccessDeniedException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public HttpResponse<Void> manejarAccesoDenegado(AccessDeniedException e) {
+        return HttpResponse.error(MensajesEnum.ACCESO_DENEGADO);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.UNPROCESSABLE_CONTENT)
     public HttpResponse<Void> manejarCamposInvalidos(MethodArgumentNotValidException e) {

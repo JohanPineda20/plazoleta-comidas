@@ -44,21 +44,30 @@ public class JwtService {
                 .compact();
     }
 
-    public UsuarioAutenticado extraerUsuarioAutenticado(String token) {
+    public boolean esTokenValido(String token) {
         try {
-            Claims claims = Jwts.parser()
-                    .verifyWith(claveSecreta)
-                    .build()
-                    .parseSignedClaims(token)
-                    .getPayload();
-
-            Long id = claims.get("id", Long.class);
-            String correo = claims.getSubject();
-            String rol = claims.get("rol", String.class);
-
-            return new UsuarioAutenticado(id, correo, RolEnum.buscarPorNombre(rol));
+            extraerClaims(token);
+            return true;
         } catch (JwtException | IllegalArgumentException _) {
-            throw new AutenticacionException(MensajesEnum.AUTENTICACION_FALLIDA);
+            return false;
         }
+    }
+
+    public UsuarioAutenticado extraerUsuarioAutenticado(String token) {
+        Claims claims = extraerClaims(token);
+
+        Long id = claims.get("id", Long.class);
+        String correo = claims.getSubject();
+        String rol = claims.get("rol", String.class);
+
+        return new UsuarioAutenticado(id, correo, RolEnum.buscarPorNombre(rol));
+    }
+
+    private Claims extraerClaims(String token) {
+        return Jwts.parser()
+                .verifyWith(claveSecreta)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
     }
 }

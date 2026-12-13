@@ -67,6 +67,7 @@ public class UsuarioEntity {
                 .celular(celular)
                 .fechaNacimiento(fechaNacimiento)
                 .correo(correo)
+                .clave(clave)
                 .rol(rol.convertirADominio())
                 .build();
     }
