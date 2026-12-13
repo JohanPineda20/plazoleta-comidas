@@ -4,11 +4,11 @@ import co.com.plazoleta.model.enums.MensajesEnum;
 import lombok.Getter;
 
 @Getter
-public class AutenticacionException extends RuntimeException {
+public class AutorizacionException extends RuntimeException {
 
     private final MensajesEnum mensajesEnum;
 
-    public AutenticacionException(MensajesEnum mensajesEnum) {
+    public AutorizacionException(MensajesEnum mensajesEnum) {
         super(mensajesEnum.getMensaje());
         this.mensajesEnum = mensajesEnum;
     }

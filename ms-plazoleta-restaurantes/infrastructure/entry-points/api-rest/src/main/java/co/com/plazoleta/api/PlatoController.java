@@ -13,6 +13,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Platos", description = "Operaciones relacionadas con la gestión de platos")
@@ -33,6 +34,22 @@ public class PlatoController {
             description = "Plato modificado exitosamente sin contenido en la respuesta"
     )
     @ApiResponse(
+            responseCode = "401",
+            description = "Necesita autenticación para acceder a este recurso",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
+    @ApiResponse(
+            responseCode = "403",
+            description = "Necesita ser propietario del restaurante para modificar un plato",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
+    @ApiResponse(
             responseCode = "404",
             description = "Plato no encontrado",
             content = @Content(
@@ -42,7 +59,7 @@ public class PlatoController {
     )
     @ApiResponse(
             responseCode = "409",
-            description = "Plato fue modificado concurrentemente",
+            description = "El plato ya ha sido modificado por otro usuario",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
                     schema = @Schema(implementation = HttpResponse.class)
@@ -56,6 +73,7 @@ public class PlatoController {
                     schema = @Schema(implementation = HttpResponse.class)
             )
     )
+    @PreAuthorize("hasAuthority('Propietario')")
     @PatchMapping("/{id}")
     public ResponseEntity<Void> modificarPlato(@PathVariable("id") Long id,
                                                @RequestBody @Valid ActualizarPlatoRequest actualizarPlatoRequest) {

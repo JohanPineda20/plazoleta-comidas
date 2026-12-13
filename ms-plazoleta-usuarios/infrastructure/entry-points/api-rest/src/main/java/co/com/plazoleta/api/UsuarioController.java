@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -64,11 +65,11 @@ public class UsuarioController {
                 .body(HttpResponse.exitoso(new UsuarioResponse(usuario)));
     }
 
+    @SecurityRequirements
     @Operation(
             summary = "Crear un nuevo usuario",
             description = "Crea usuarios de tipo Propietario con su correo y clave validando que sean mayores de edad y que no existan previamente en el sistema.",
-            operationId = "crearUsuario",
-            security = {}
+            operationId = "crearUsuario"
     )
     @ApiResponse(
             responseCode = "201",

@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -25,11 +26,11 @@ public class AuthController {
 
     private final IniciarSesionUseCase iniciarSesionUseCase;
 
+    @SecurityRequirements
     @Operation(
             summary = "Iniciar sesión",
             description = "Inicia sesión con un correo y clave válidos",
-            operationId = "iniciarSesion",
-            security = {}
+            operationId = "iniciarSesion"
     )
     @ApiResponse(
             responseCode = "200",

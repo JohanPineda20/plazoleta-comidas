@@ -1,5 +1,7 @@
 package co.com.plazoleta.api.security;
 
+import co.com.plazoleta.api.dto.response.HttpResponse;
+import co.com.plazoleta.model.enums.MensajesEnum;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -11,7 +13,6 @@ import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
-import java.util.Collections;
 
 @Component
 @RequiredArgsConstructor
@@ -21,11 +22,11 @@ public class AutenticacionEntryPoint implements AuthenticationEntryPoint {
 
     @Override
     public void commence(@NonNull HttpServletRequest request, HttpServletResponse response,
-                         AuthenticationException authException) throws IOException {
+                         @NonNull AuthenticationException authException) throws IOException {
 
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-        response.getWriter().write(objectMapper.writeValueAsString(Collections.singletonMap("message",authException.getMessage())));
+        response.getWriter().write(objectMapper.writeValueAsString(HttpResponse.error(MensajesEnum.AUTENTICACION_FALLIDA)));
         response.getWriter().flush();
     }
 }

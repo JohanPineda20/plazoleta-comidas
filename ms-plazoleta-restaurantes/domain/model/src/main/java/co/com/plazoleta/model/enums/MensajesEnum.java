@@ -9,6 +9,8 @@ public enum MensajesEnum {
 
     CAMPOS_INVALIDOS("Los campos ingresados son inválidos"),
     ERROR_SERVICIO_EXTERNO("Servicio no disponible temporalmente"),
+    AUTENTICACION_FALLIDA("El token es inválido"),
+    ACCESO_DENEGADO("No tiene permisos para acceder a este recurso"),
 
     // USUARIOS
     USUARIO_NO_ENCONTRADO("El usuario no se encuentra registrado"),

@@ -43,7 +43,7 @@ public class AutenticacionFilter extends OncePerRequestFilter {
             UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
                     usuarioAutenticado,
                     null,
-                    List.of(new SimpleGrantedAuthority(usuarioAutenticado.getRol().name()))
+                    List.of(new SimpleGrantedAuthority(usuarioAutenticado.getRol().getNombre()))
             );
             auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
