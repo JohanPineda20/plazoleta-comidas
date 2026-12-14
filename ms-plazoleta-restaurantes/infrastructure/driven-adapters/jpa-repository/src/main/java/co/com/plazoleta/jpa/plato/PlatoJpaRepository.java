@@ -9,11 +9,10 @@ import java.util.Optional;
 public interface PlatoJpaRepository extends JpaRepository<PlatoEntity, Long> {
 
     @Query("""
-           SELECT p AS plato, r.propietarioId
+           SELECT p AS plato, r.propietarioId AS propietarioId
            FROM PlatoEntity p
            JOIN p.restaurante r
            WHERE p.id = :platoId
-           AND p.activo = true
            """)
     Optional<PlatoConPropietarioProjection> obtenerPlatoConPropietarioById(@Param("platoId") Long platoId);
 }

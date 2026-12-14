@@ -2,8 +2,8 @@ package co.com.plazoleta.api;
 
 import co.com.plazoleta.api.dto.request.ActualizarPlatoRequest;
 import co.com.plazoleta.api.dto.response.HttpResponse;
-import co.com.plazoleta.api.dto.response.PlatoResponse;
 import co.com.plazoleta.usecase.plato.ActualizarPlatoUseCase;
+import co.com.plazoleta.usecase.plato.CambiarEstadoPlatoUseCase;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -23,6 +23,7 @@ import org.springframework.web.bind.annotation.*;
 public class PlatoController {
 
     private final ActualizarPlatoUseCase actualizarPlatoUseCase;
+    private final CambiarEstadoPlatoUseCase cambiarEstadoPlatoUseCase;
 
     @Operation(
             summary = "Modificar un plato existente",
@@ -78,6 +79,12 @@ public class PlatoController {
     public ResponseEntity<Void> modificarPlato(@PathVariable("id") Long id,
                                                @RequestBody @Valid ActualizarPlatoRequest actualizarPlatoRequest) {
         actualizarPlatoUseCase.execute(id, actualizarPlatoRequest.descripcion(), actualizarPlatoRequest.precio());
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/{id}/estado")
+    public ResponseEntity<Void> cambiarEstadoPlato(@PathVariable("id") Long id) {
+        cambiarEstadoPlatoUseCase.execute(id);
         return ResponseEntity.noContent().build();
     }
 }
