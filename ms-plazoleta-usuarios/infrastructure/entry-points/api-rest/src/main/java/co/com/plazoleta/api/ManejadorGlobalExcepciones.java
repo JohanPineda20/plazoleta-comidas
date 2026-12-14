@@ -2,9 +2,13 @@ package co.com.plazoleta.api;
 
 import co.com.plazoleta.api.dto.response.HttpResponse;
 import co.com.plazoleta.model.enums.MensajesEnum;
+import co.com.plazoleta.model.excepciones.AutorizacionException;
 import co.com.plazoleta.model.excepciones.ConflictoException;
 import co.com.plazoleta.model.excepciones.NoEncontradoException;
+import co.com.plazoleta.model.excepciones.ServicioExternoException;
+import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -14,6 +18,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.security.access.AccessDeniedException;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @RestControllerAdvice
@@ -31,15 +36,27 @@ public class ManejadorGlobalExcepciones {
         return HttpResponse.error(e.getMensajesEnum());
     }
 
+    @ExceptionHandler(ServicioExternoException.class)
+    public ResponseEntity<HttpResponse<Void>> manejarServicioExterno(ServicioExternoException e) {
+        return ResponseEntity.status(e.getEstado())
+                .body(HttpResponse.error(e.getCodigo(), e.getDescripcion(), e.getCampos()));
+    }
+
+    @ExceptionHandler(CallNotPermittedException.class)
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    public HttpResponse<Void> manejarCircuitBreakerAbierto(CallNotPermittedException e) {
+        return HttpResponse.error(MensajesEnum.ERROR_SERVICIO_EXTERNO, Collections.singletonList(e.getCausingCircuitBreakerName()));
+    }
+
     @ExceptionHandler(AuthenticationException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public HttpResponse<Void> manejarAutenticacion(AuthenticationException e) {
         return HttpResponse.error(MensajesEnum.CREDENCIALES_INVALIDAS);
     }
 
-    @ExceptionHandler(AccessDeniedException.class)
+    @ExceptionHandler({AccessDeniedException.class, AutorizacionException.class})
     @ResponseStatus(HttpStatus.FORBIDDEN)
-    public HttpResponse<Void> manejarAccesoDenegado(AccessDeniedException e) {
+    public HttpResponse<Void> manejarAccesoDenegado(RuntimeException e) {
         return HttpResponse.error(MensajesEnum.ACCESO_DENEGADO);
     }
 

@@ -1,6 +1,8 @@
 INSERT INTO roles (id, nombre)
 VALUES (1, 'Administrador'),
-       (2, 'Propietario');
+       (2, 'Propietario'),
+       (3, 'Empleado'),
+       (4, 'Cliente');
 ALTER SEQUENCE public.roles_id_seq RESTART 3;
 
 INSERT INTO usuarios (nombre, apellido, documento_identidad, celular, fecha_nacimiento, correo, clave, rol_id)

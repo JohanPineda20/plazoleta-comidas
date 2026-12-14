@@ -80,6 +80,14 @@ public class UsuarioController {
             )
     )
     @ApiResponse(
+            responseCode = "403",
+            description = "Necesita permisos para crear un usuario propietario y empleado. ",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
+    @ApiResponse(
             responseCode = "409",
             description = "Usuario debe ser mayor de edad o ya existe en el sistema",
             content = @Content(

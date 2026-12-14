@@ -38,7 +38,7 @@ public class RestauranteEntity {
     private String urlLogo;
 
     @Column(nullable = false, unique = true, updatable = false)
-    Long propietarioId;
+    private Long propietarioId;
 
     public RestauranteEntity(Restaurante restaurante) {
         this.nombre = restaurante.getNombre();

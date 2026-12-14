@@ -40,7 +40,10 @@ public record CrearUsuarioRequest(
 
         @NotBlank(message = "La clave es obligatoria")
         @Size(min = 8, max = 100, message = "La clave debe tener al menos 8 caracteres y máximo 100")
-        String clave
+        String clave,
+
+        @Positive(message = "El ID del restaurante debe ser un número positivo")
+        Long restauranteId
 ) {
 
     public UsuarioCommand mapearACommand() {
@@ -52,6 +55,7 @@ public record CrearUsuarioRequest(
                 .fechaNacimiento(fechaNacimiento)
                 .correo(correo)
                 .clave(clave)
+                .restauranteId(restauranteId)
                 .build();
     }
 }

@@ -1,6 +1,7 @@
 package co.com.plazoleta.model.usuario;
 
 import co.com.plazoleta.model.enums.MensajesEnum;
+import co.com.plazoleta.model.excepciones.AutorizacionException;
 import co.com.plazoleta.model.excepciones.ConflictoException;
 import co.com.plazoleta.model.rol.Rol;
 import co.com.plazoleta.model.rol.RolEnum;
@@ -29,15 +30,48 @@ public class Usuario {
     private String clave;
     private Rol rol;
 
-    public Usuario (UsuarioCommand usuarioCommand) {
+    public Usuario (UsuarioCommand usuarioCommand, UsuarioAutenticado usuarioAutenticado) {
         this.nombre = usuarioCommand.getNombre().trim();
         this.apellido = usuarioCommand.getApellido().trim();
         this.documentoIdentidad = usuarioCommand.getDocumentoIdentidad();
         this.celular = usuarioCommand.getCelular();
         this.fechaNacimiento = usuarioCommand.getFechaNacimiento();
         this.correo = usuarioCommand.getCorreo().trim().toLowerCase();
-        this.rol = new Rol(RolEnum.PROPIETARIO);
-        this.validarEdad();
+        validarRol(usuarioAutenticado, usuarioCommand.getRestauranteId());
+        validarEdad();
+    }
+
+    public boolean tieneRol(RolEnum rolEnum) {
+        return rolEnum != null && this.rol != null && this.rol.getId().equals(rolEnum.getId());
+    }
+
+    private void validarRol(UsuarioAutenticado usuarioAutenticado, Long restauranteId) {
+        RolEnum rolEnum = usuarioAutenticado != null ? usuarioAutenticado.getRol() : null;
+
+        this.rol = switch (rolEnum) {
+            case ADMINISTRADOR -> {
+                if (restauranteId != null) {
+                    throw new AutorizacionException(MensajesEnum.ACCESO_DENEGADO);
+                }
+                yield new Rol(RolEnum.PROPIETARIO);
+            }
+
+            case PROPIETARIO -> {
+                if (restauranteId == null) {
+                    throw new ConflictoException(MensajesEnum.RESTAURANTE_ID_OBLIGATORIO);
+                }
+                yield new Rol(RolEnum.EMPLEADO);
+            }
+
+            case null -> {
+                if (restauranteId != null) {
+                    throw new AutorizacionException(MensajesEnum.ACCESO_DENEGADO);
+                }
+                yield new Rol(RolEnum.CLIENTE);
+            }
+
+            default -> throw new AutorizacionException(MensajesEnum.ACCESO_DENEGADO);
+        };
     }
 
     private void validarEdad() {

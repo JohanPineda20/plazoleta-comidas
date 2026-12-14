@@ -17,4 +17,5 @@ public class UsuarioCommand {
     private LocalDate fechaNacimiento;
     private String correo;
     private String clave;
+    private Long restauranteId;
 }

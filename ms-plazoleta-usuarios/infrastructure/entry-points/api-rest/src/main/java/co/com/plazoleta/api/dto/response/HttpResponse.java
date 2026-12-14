@@ -19,6 +19,14 @@ public record HttpResponse<T>(
                 .build();
     }
 
+    public static <T> HttpResponse<T> error(String codigo, String descripcion, List<String> campos) {
+        return HttpResponse.<T>builder()
+                .codigo(codigo)
+                .descripcion(descripcion)
+                .campos(campos)
+                .build();
+    }
+
     public static <T> HttpResponse<T> error(MensajesEnum mensajesEnum) {
         return HttpResponse.<T>builder()
                 .codigo(mensajesEnum.name())

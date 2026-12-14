@@ -10,4 +10,5 @@ public class UsuarioAutenticado {
     private Long id;
     private String correo;
     private RolEnum rol;
+    private String token;
 }

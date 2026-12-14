@@ -6,6 +6,7 @@ import co.com.plazoleta.model.restaurante.Restaurante;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -23,9 +24,13 @@ class RestauranteRepositoryAdapterTest {
     @Mock
     private RestauranteJpaRepository restauranteJpaRepository;
 
+    @Mock
+    private RestauranteEmpleadoJpaRepository restauranteEmpleadoJpaRepository;
+
     @InjectMocks
     private RestauranteRepositoryAdapter restauranteRepositoryAdapter;
 
+    private RestauranteEntity restauranteEntity;
     private Restaurante restaurante;
     private final Long propietarioId = 1L;
 
@@ -100,5 +105,40 @@ class RestauranteRepositoryAdapterTest {
 
         assertTrue(existe);
         verify(restauranteJpaRepository).existsByPropietarioId(propietarioId);
+    }
+
+    @Test
+    void crearEmpleadoEnRestaurante_debeGuardarRelacionCorrectamente() {
+        Long restauranteId = 1L;
+        Long empleadoId = 2L;
+        when(restauranteJpaRepository.getReferenceById(restauranteId)).thenReturn(restauranteEntity);
+
+        restauranteRepositoryAdapter.crearEmpleadoEnRestaurante(restauranteId, empleadoId);
+
+        ArgumentCaptor<RestauranteEmpleadoEntity> captor = ArgumentCaptor.forClass(RestauranteEmpleadoEntity.class);
+        verify(restauranteEmpleadoJpaRepository).save(captor.capture());
+        RestauranteEmpleadoEntity entity = captor.getValue();
+        verify(restauranteJpaRepository).getReferenceById(restauranteId);
+        assertEquals(empleadoId, entity.getEmpleadoId());
+        assertSame(restauranteEntity, entity.getRestaurante());
+    }
+
+    @Test
+    void crearEmpleadoEnRestaurante_debeLanzarExcepcion_cuandoFallaLaPersistencia() {
+        Long restauranteId = 1L;
+        Long empleadoId = 2L;
+        var excepcion = new RuntimeException("Error al guardar");
+
+        when(restauranteJpaRepository.getReferenceById(restauranteId)).thenReturn(restauranteEntity);
+        when(restauranteEmpleadoJpaRepository.save(any(RestauranteEmpleadoEntity.class))).thenThrow(excepcion);
+
+        var excepcionLanzada = assertThrows(
+                RuntimeException.class,
+                () -> restauranteRepositoryAdapter.crearEmpleadoEnRestaurante(restauranteId, empleadoId)
+        );
+
+        assertSame(excepcion, excepcionLanzada);
+        verify(restauranteJpaRepository).getReferenceById(restauranteId);
+        verify(restauranteEmpleadoJpaRepository).save(any(RestauranteEmpleadoEntity.class));
     }
 }
