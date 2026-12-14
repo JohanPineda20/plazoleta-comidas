@@ -48,8 +48,6 @@ public class RestConsumer implements UsuarioGateway {
             return Optional.ofNullable(response)
                     .map(HttpResponse::datos)
                     .map(UsuarioResponse::convertirADominio);
-        } catch (CallNotPermittedException _) {
-            throw new ServicioExternoException(HttpStatus.SERVICE_UNAVAILABLE.value(), MensajesEnum.ERROR_SERVICIO_EXTERNO);
         } catch (ResourceAccessException _) {
             throw ServicioExternoReintentableException.reintentableBuilder()
                     .estado(HttpStatus.SERVICE_UNAVAILABLE.value())

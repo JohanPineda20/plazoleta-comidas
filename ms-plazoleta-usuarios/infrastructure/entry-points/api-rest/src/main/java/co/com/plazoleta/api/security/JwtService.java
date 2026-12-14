@@ -58,7 +58,7 @@ public class JwtService {
         String correo = claims.getSubject();
         String rol = claims.get("rol", String.class);
 
-        return new UsuarioAutenticado(id, correo, RolEnum.buscarPorNombre(rol));
+        return new UsuarioAutenticado(id, correo, RolEnum.buscarPorNombre(rol), token);
     }
 
     private Claims extraerClaims(String token) {

@@ -1,5 +1,6 @@
 package co.com.plazoleta.api;
 
+import co.com.plazoleta.api.dto.request.CrearEmpleadoRequest;
 import co.com.plazoleta.api.dto.request.CrearPlatoRequest;
 import co.com.plazoleta.api.dto.request.CrearRestauranteRequest;
 import co.com.plazoleta.api.dto.response.HttpResponse;
@@ -8,7 +9,9 @@ import co.com.plazoleta.api.dto.response.RestauranteResponse;
 import co.com.plazoleta.model.plato.PlatoDetalle;
 import co.com.plazoleta.model.restaurante.RestauranteDetalle;
 import co.com.plazoleta.usecase.plato.CrearPlatoUseCase;
+import co.com.plazoleta.usecase.restaurante.CrearEmpleadoUseCase;
 import co.com.plazoleta.usecase.restaurante.CrearRestauranteUseCase;
+import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -31,6 +34,7 @@ public class RestauranteController {
 
     private final CrearRestauranteUseCase crearRestauranteUseCase;
     private final CrearPlatoUseCase crearPlatoUseCase;
+    private final CrearEmpleadoUseCase crearEmpleadoUseCase;
 
     @Operation(
             summary = "Crear un nuevo Restaurante",
@@ -153,5 +157,16 @@ public class RestauranteController {
         PlatoDetalle plato = crearPlatoUseCase.execute(crearPlatoRequest.mapearADominio(id));
         return ResponseEntity.created(URI.create("/restaurantes/" + id + "/platos/" + plato.getId()))
                 .body(HttpResponse.exitoso(new PlatoResponse(plato)));
+    }
+
+    @Hidden
+    @PreAuthorize("hasAuthority('Propietario')")
+    @PostMapping("/{id}/empleados")
+    public ResponseEntity<Void> crearEmpleado(@PathVariable("id") Long id,
+                                              @RequestBody @Valid CrearEmpleadoRequest crearEmpleadoRequest) {
+        Long empleadoId = crearEmpleadoRequest.empleadoId();
+        crearEmpleadoUseCase.execute(id, empleadoId);
+        return ResponseEntity.created(URI.create("/restaurantes/" + id + "/empleados/" + empleadoId))
+                .build();
     }
 }

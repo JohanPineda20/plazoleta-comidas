@@ -7,6 +7,8 @@ import co.com.plazoleta.model.usuario.gateways.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -36,5 +38,11 @@ public class UsuarioRepositoryAdapter implements UsuarioRepository {
     public Optional<Usuario> obtenerUsuarioConRolPorCorreo(String correo) {
         return usuarioJpaRepository.obtenerUsuarioConRolPorIdOCorreo(null, correo)
                 .map(UsuarioEntity::convertirADominio);
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    @Override
+    public void eliminarUsuarioPorId(Long id) {
+        usuarioJpaRepository.deleteById(id);
     }
 }

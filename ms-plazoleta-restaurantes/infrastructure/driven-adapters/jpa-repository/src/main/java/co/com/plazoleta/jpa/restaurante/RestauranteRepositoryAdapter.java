@@ -15,6 +15,7 @@ import java.util.Optional;
 public class RestauranteRepositoryAdapter implements RestauranteRepository {
 
     private final RestauranteJpaRepository restauranteJpaRepository;
+    private final RestauranteEmpleadoJpaRepository restauranteEmpleadoJpaRepository;
 
     @Override
     public Restaurante guardarRestaurante(Restaurante restaurante) {
@@ -35,5 +36,14 @@ public class RestauranteRepositoryAdapter implements RestauranteRepository {
     @Override
     public boolean existeRestaurantePorPropietarioId(Long propietarioId) {
         return restauranteJpaRepository.existsByPropietarioId(propietarioId);
+    }
+
+    @Override
+    public void crearEmpleadoEnRestaurante(Long restauranteId, Long empleadoId) {
+        RestauranteEmpleadoEntity restauranteEmpleadoEntity = new RestauranteEmpleadoEntity(
+                empleadoId,
+                restauranteJpaRepository.getReferenceById(restauranteId)
+        );
+        restauranteEmpleadoJpaRepository.save(restauranteEmpleadoEntity);
     }
 }
