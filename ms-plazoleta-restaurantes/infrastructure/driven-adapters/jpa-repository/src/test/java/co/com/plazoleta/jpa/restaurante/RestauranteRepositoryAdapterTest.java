@@ -124,7 +124,7 @@ class RestauranteRepositoryAdapterTest {
     }
 
     @Test
-    void crearEmpleadoEnRestaurante_debelanzarConflicto_cuandoEmpleadoYaExiste() {
+    void crearEmpleadoEnRestaurante_debeLanzarConflicto_cuandoEmpleadoYaExiste() {
         Long restauranteId = 1L;
         Long empleadoId = 2L;
 
