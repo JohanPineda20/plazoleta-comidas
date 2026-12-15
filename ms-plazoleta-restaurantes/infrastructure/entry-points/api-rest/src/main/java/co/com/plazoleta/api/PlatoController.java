@@ -123,6 +123,7 @@ public class PlatoController {
                     schema = @Schema(implementation = HttpResponse.class)
             )
     )
+    @PreAuthorize("hasAuthority('Propietario')")
     @PatchMapping("/{id}/estado")
     public ResponseEntity<Void> cambiarEstadoPlato(@PathVariable("id") Long id) {
         cambiarEstadoPlatoUseCase.execute(id);

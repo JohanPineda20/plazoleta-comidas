@@ -2,9 +2,10 @@ package co.com.plazoleta.usecase.plato;
 
 
 import co.com.plazoleta.model.excepciones.NoEncontradoException;
-import co.com.plazoleta.model.plato.Plato;
 import co.com.plazoleta.model.plato.PlatoConPropietario;
 import co.com.plazoleta.model.plato.gateways.PlatoRepository;
+import co.com.plazoleta.model.usuario.UsuarioAutenticado;
+import co.com.plazoleta.model.usuario.gateways.AutenticadorGateway;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -25,10 +26,13 @@ class ActualizarPlatoUseCaseTest {
     @Mock
     private PlatoRepository platoRepository;
 
+    @Mock
+    private AutenticadorGateway autenticadorGateway;
+
     @InjectMocks
     private ActualizarPlatoUseCase actualizarPlatoUseCase;
 
-    private Long platoId = 1L;
+    private Long id = 1L;
     private String descripcion = "Descripción actual";
     private BigDecimal precio = new BigDecimal("20000");
     private PlatoConPropietario plato;
@@ -36,32 +40,35 @@ class ActualizarPlatoUseCaseTest {
     @BeforeEach
     void setUp() {
         plato = new PlatoConPropietario();
-        plato.setId(platoId);
+        plato.setId(id);
         plato.setDescripcion("Descripción anterior");
         plato.setPrecio(new BigDecimal("20000"));
+        plato.setPropietarioId(id);
     }
 
     @Test
     void actualizarPlato_platoActualizadoCorrectamente() {
-        when(platoRepository.obtenerPlatoConPropietarioPorId(platoId))
+        var usuarioAutenticado = crearUsuarioAutenticado();
+        when(platoRepository.obtenerPlatoConPropietarioPorId(id))
                 .thenReturn(Optional.of(plato));
+        when(autenticadorGateway.obtenerUsuarioAutenticado()).thenReturn(usuarioAutenticado);
 
-        actualizarPlatoUseCase.execute(platoId, descripcion, precio);
+        actualizarPlatoUseCase.execute(id, descripcion, precio);
 
         assertEquals(descripcion, plato.getDescripcion());
         assertEquals(precio, plato.getPrecio());
-        verify(platoRepository).obtenerPlatoConPropietarioPorId(platoId);
+        verify(platoRepository).obtenerPlatoConPropietarioPorId(id);
         verify(platoRepository).actualizarPlato(plato);
     }
 
     @Test
     void actualizarPlato_lanzaNoEncontradoException_CuandoPlatoNoExiste() {
-        when(platoRepository.obtenerPlatoConPropietarioPorId(platoId))
+        when(platoRepository.obtenerPlatoConPropietarioPorId(id))
                 .thenReturn(Optional.empty());
 
         assertThrows(
                 NoEncontradoException.class,
-                () -> actualizarPlatoUseCase.execute(platoId, descripcion, precio)
+                () -> actualizarPlatoUseCase.execute(id, descripcion, precio)
         );
 
         verify(platoRepository, never()).actualizarPlato(any());
@@ -69,16 +76,20 @@ class ActualizarPlatoUseCaseTest {
 
     @Test
     void actualizarPlato_sinCambios_noActualizaRepositorio() {
-        Plato plato1 = new Plato();
-        plato1.setId(platoId);
         plato.setDescripcion(descripcion);
         plato.setPrecio(precio);
+        var usuarioAutenticado = crearUsuarioAutenticado();
 
-        when(platoRepository.obtenerPlatoConPropietarioPorId(platoId))
+        when(platoRepository.obtenerPlatoConPropietarioPorId(id))
                 .thenReturn(Optional.of(plato));
+        when(autenticadorGateway.obtenerUsuarioAutenticado()).thenReturn(usuarioAutenticado);
 
-        actualizarPlatoUseCase.execute(platoId, descripcion, precio);
+        actualizarPlatoUseCase.execute(id, descripcion, precio);
 
         verify(platoRepository, never()).actualizarPlato(any());
+    }
+
+    private UsuarioAutenticado crearUsuarioAutenticado() {
+        return new UsuarioAutenticado(id, null, null, null);
     }
 }

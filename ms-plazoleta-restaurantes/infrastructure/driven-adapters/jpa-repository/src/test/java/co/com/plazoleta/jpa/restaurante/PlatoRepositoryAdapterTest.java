@@ -45,11 +45,7 @@ class PlatoRepositoryAdapterTest {
 
     @Test
     void guardarPlato_platoGuardadoConExito() {
-        var plato = new Plato();
-        plato.setNombre("Prueba Plato");
-        plato.setCategoriaId(id);
-        plato.setRestauranteId(id);
-        plato.setActivo(true);
+        var plato = crearPlato();
 
         when(categoriaJpaRepository.getReferenceById(id))
                 .thenReturn(new CategoriaEntity());
@@ -74,9 +70,7 @@ class PlatoRepositoryAdapterTest {
 
     @Test
     void guardarPlato_debeArrojarConflictoException_cuandoPlatoYaExiste() {
-        var plato = new Plato();
-        plato.setCategoriaId(id);
-        plato.setRestauranteId(id);
+        var plato = crearPlato();
 
         when(categoriaJpaRepository.getReferenceById(id))
                 .thenReturn(new CategoriaEntity());
@@ -95,7 +89,7 @@ class PlatoRepositoryAdapterTest {
     }
 
     @Test
-    void obtenerPlatoConPropietarioPorId_cuandoExiste_retornaPlato() {
+    void obtenerPlatoConPropietarioPorId_retornaPlato_cuandoExiste() {
         PlatoConPropietarioProjection projection = mock(PlatoConPropietarioProjection.class);
         PlatoConPropietario plato = new PlatoConPropietario();
 
@@ -114,7 +108,7 @@ class PlatoRepositoryAdapterTest {
     }
 
     @Test
-    void obtenerPlatoConPropietarioPorId_cuandoNoExiste_retornaOptionalVacio() {
+    void obtenerPlatoConPropietarioPorId_retornaOptionalVacio_cuandoNoExiste() {
         when(platoJpaRepository.obtenerPlatoConPropietarioById(id))
                 .thenReturn(Optional.empty());
 
@@ -126,16 +120,9 @@ class PlatoRepositoryAdapterTest {
     }
 
     @Test
-    void actualizarPlato_cuandoExiste_actualizaCorrectamente() {
-        PlatoConPropietario plato = new PlatoConPropietario();
-        plato.setId(id);
-        plato.setDescripcion("Nueva descripción");
-        plato.setPrecio(new BigDecimal("25000.00"));
-
-        PlatoEntity platoEntity = new PlatoEntity();
-        platoEntity.setId(id);
-        platoEntity.setDescripcion("Descripción anterior");
-        platoEntity.setPrecio(new BigDecimal("15000.00"));
+    void actualizarPlato_actualizaCorrectamente_cuandoExiste() {
+        PlatoConPropietario plato = crearPlatoConPropietario();
+        PlatoEntity platoEntity = crearPlatoEntity();
 
         when(platoJpaRepository.findById(id))
                 .thenReturn(Optional.of(platoEntity));
@@ -144,18 +131,16 @@ class PlatoRepositoryAdapterTest {
 
         assertDoesNotThrow(() -> platoRepositoryAdapter.actualizarPlato(plato));
 
-        assertEquals("Nueva descripción", platoEntity.getDescripcion());
-        assertEquals(new BigDecimal("25000.00"), platoEntity.getPrecio());
+        assertEquals("Descripción del plato", platoEntity.getDescripcion());
+        assertEquals(new BigDecimal("15000.00"), platoEntity.getPrecio());
 
         verify(platoJpaRepository).findById(id);
         verify(platoJpaRepository).saveAndFlush(platoEntity);
     }
 
     @Test
-    void actualizarPlato_cuandoNoExiste_lanzaNoEncontradoException() {
-
-        PlatoConPropietario plato = new PlatoConPropietario();
-        plato.setId(id);
+    void actualizarPlato_lanzaNoEncontradoException_cuandoNoExiste() {
+        PlatoConPropietario plato = crearPlatoConPropietario();
 
         when(platoJpaRepository.findById(id))
                 .thenReturn(Optional.empty());
@@ -170,23 +155,64 @@ class PlatoRepositoryAdapterTest {
     }
 
     @Test
-    void actualizarPlato_cuandoExisteConflictoOptimista_lanzaConflictoException() {
-        PlatoConPropietario plato = new PlatoConPropietario();
-        plato.setId(id);
-        plato.setDescripcion("Nueva descripción");
-        plato.setPrecio(new BigDecimal("25000.00"));
-        PlatoEntity platoEntity = new PlatoEntity();
-        platoEntity.setId(id);
+    void actualizarPlato_lanzaConflictoException_cuandoExisteConflictoOptimista() {
+        PlatoConPropietario plato = crearPlatoConPropietario();
+        PlatoEntity platoEntity = crearPlatoEntity();
 
         when(platoJpaRepository.findById(id)).thenReturn(Optional.of(platoEntity));
         when(platoJpaRepository.saveAndFlush(platoEntity)).thenThrow(ObjectOptimisticLockingFailureException.class);
 
-        assertThrows(
+        ConflictoException conflictoException = assertThrows(
                 ConflictoException.class,
                 () -> platoRepositoryAdapter.actualizarPlato(plato)
         );
 
+        assertEquals(MensajesEnum.PLATO_YA_FUE_ACTUALIZADO, conflictoException.getMensajesEnum());
         verify(platoJpaRepository).findById(id);
         verify(platoJpaRepository).saveAndFlush(platoEntity);
+    }
+
+    @Test
+    void actualizarPlato_lanzaConflictoException_cuandoPlatoYaExiste() {
+        PlatoConPropietario plato = crearPlatoConPropietario();
+        PlatoEntity platoEntity = crearPlatoEntity();
+
+        when(platoJpaRepository.findById(id)).thenReturn(Optional.of(platoEntity));
+        when(platoJpaRepository.saveAndFlush(platoEntity)).thenThrow(DataIntegrityViolationException.class);
+
+        ConflictoException conflictoException = assertThrows(
+                ConflictoException.class,
+                () -> platoRepositoryAdapter.actualizarPlato(plato)
+        );
+
+        assertEquals(MensajesEnum.PLATO_YA_EXISTE, conflictoException.getMensajesEnum());
+        verify(platoJpaRepository).findById(id);
+        verify(platoJpaRepository).saveAndFlush(platoEntity);
+    }
+
+    private Plato crearPlato() {
+        Plato plato = new Plato();
+        plato.setId(id);
+        plato.setNombre("Prueba Plato");
+        plato.setCategoriaId(id);
+        plato.setRestauranteId(id);
+        plato.setActivo(true);
+        return plato;
+    }
+
+    private PlatoConPropietario crearPlatoConPropietario() {
+        PlatoConPropietario plato = new PlatoConPropietario();
+        plato.setId(id);
+        plato.setDescripcion("Descripción del plato");
+        plato.setPrecio(new BigDecimal("15000.00"));
+        plato.setPropietarioId(1L);
+        plato.setActivo(true);
+        return plato;
+    }
+
+    private PlatoEntity crearPlatoEntity() {
+        PlatoEntity platoEntity = new PlatoEntity();
+        platoEntity.setId(id);
+        return platoEntity;
     }
 }
