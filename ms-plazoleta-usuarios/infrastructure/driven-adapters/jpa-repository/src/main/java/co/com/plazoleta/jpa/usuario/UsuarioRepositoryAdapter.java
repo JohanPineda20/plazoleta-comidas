@@ -40,7 +40,6 @@ public class UsuarioRepositoryAdapter implements UsuarioRepository {
                 .map(UsuarioEntity::convertirADominio);
     }
 
-    @Transactional(propagation = Propagation.REQUIRES_NEW)
     @Override
     public void eliminarUsuarioPorId(Long id) {
         usuarioJpaRepository.deleteById(id);

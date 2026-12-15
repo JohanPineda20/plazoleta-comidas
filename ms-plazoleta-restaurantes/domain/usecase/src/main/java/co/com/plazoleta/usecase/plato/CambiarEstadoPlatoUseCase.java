@@ -4,9 +4,8 @@ import co.com.plazoleta.model.enums.MensajesEnum;
 import co.com.plazoleta.model.excepciones.NoEncontradoException;
 import co.com.plazoleta.model.plato.gateways.PlatoRepository;
 import co.com.plazoleta.model.usuario.gateways.AutenticadorGateway;
-import lombok.RequiredArgsConstructor;
 
-import java.math.BigDecimal;
+import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 public class CambiarEstadoPlatoUseCase {

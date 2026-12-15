@@ -40,10 +40,14 @@ public class RestauranteRepositoryAdapter implements RestauranteRepository {
 
     @Override
     public void crearEmpleadoEnRestaurante(Long restauranteId, Long empleadoId) {
-        RestauranteEmpleadoEntity restauranteEmpleadoEntity = new RestauranteEmpleadoEntity(
-                empleadoId,
-                restauranteJpaRepository.getReferenceById(restauranteId)
-        );
-        restauranteEmpleadoJpaRepository.save(restauranteEmpleadoEntity);
+        try {
+            RestauranteEmpleadoEntity restauranteEmpleadoEntity = new RestauranteEmpleadoEntity(
+                    empleadoId,
+                    restauranteJpaRepository.getReferenceById(restauranteId)
+            );
+            restauranteEmpleadoJpaRepository.save(restauranteEmpleadoEntity);
+        } catch (DataIntegrityViolationException _) {
+            throw new ConflictoException(MensajesEnum.EMPLEADO_YA_EXISTE);
+        }
     }
 }
