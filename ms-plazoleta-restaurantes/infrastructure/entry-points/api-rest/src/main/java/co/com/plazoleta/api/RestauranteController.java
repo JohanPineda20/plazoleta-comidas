@@ -6,11 +6,14 @@ import co.com.plazoleta.api.dto.request.CrearRestauranteRequest;
 import co.com.plazoleta.api.dto.response.HttpResponse;
 import co.com.plazoleta.api.dto.response.PlatoResponse;
 import co.com.plazoleta.api.dto.response.RestauranteResponse;
+import co.com.plazoleta.model.paginacion.Pagina;
 import co.com.plazoleta.model.plato.PlatoDetalle;
 import co.com.plazoleta.model.restaurante.RestauranteDetalle;
+import co.com.plazoleta.model.restaurante.RestauranteListado;
 import co.com.plazoleta.usecase.plato.CrearPlatoUseCase;
 import co.com.plazoleta.usecase.restaurante.CrearEmpleadoUseCase;
 import co.com.plazoleta.usecase.restaurante.CrearRestauranteUseCase;
+import co.com.plazoleta.usecase.restaurante.ListarRestaurantesUseCase;
 import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -35,6 +38,17 @@ public class RestauranteController {
     private final CrearRestauranteUseCase crearRestauranteUseCase;
     private final CrearPlatoUseCase crearPlatoUseCase;
     private final CrearEmpleadoUseCase crearEmpleadoUseCase;
+    private final ListarRestaurantesUseCase listarRestaurantesUseCase;
+
+
+    @GetMapping
+    public ResponseEntity<HttpResponse<Pagina<RestauranteResponse>>> listarRestaurantes(@RequestParam(name = "pagina", defaultValue = "0") int pagina,
+                                                                                        @RequestParam(name = "tamano", defaultValue = "20") int tamano) {
+        Pagina<RestauranteListado> paginaRestaurantes = listarRestaurantesUseCase.execute(pagina, tamano);
+        return ResponseEntity.ok().body(
+                HttpResponse.exitoso(paginaRestaurantes.mapear(RestauranteResponse::new))
+        );
+    }
 
     @Operation(
             summary = "Crear un nuevo Restaurante",

@@ -2,12 +2,19 @@ package co.com.plazoleta.jpa.restaurante;
 
 import co.com.plazoleta.model.enums.MensajesEnum;
 import co.com.plazoleta.model.excepciones.ConflictoException;
+import co.com.plazoleta.model.paginacion.Pagina;
 import co.com.plazoleta.model.restaurante.Restaurante;
+import co.com.plazoleta.model.restaurante.RestauranteListado;
 import co.com.plazoleta.model.restaurante.gateways.RestauranteRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -49,5 +56,22 @@ public class RestauranteRepositoryAdapter implements RestauranteRepository {
         } catch (DataIntegrityViolationException _) {
             throw new ConflictoException(MensajesEnum.EMPLEADO_YA_EXISTE);
         }
+    }
+
+    @Override
+    public Pagina<RestauranteListado> obtenerRestauranteListadoPaginado(int pagina, int tamano) {
+        Pageable pageable = PageRequest.of(pagina, tamano, Sort.Direction.ASC, "nombre");
+        Page<RestauranteListadoProjection> restauranteListadoPaginado = restauranteJpaRepository.findAllBy(pageable);
+        List<RestauranteListado> restauranteListado = restauranteListadoPaginado.getContent()
+                .stream()
+                .map(RestauranteListadoProjection::convertirADominio)
+                .toList();
+        return new Pagina<>(
+                restauranteListado,
+                restauranteListadoPaginado.getNumber(),
+                restauranteListadoPaginado.getSize(),
+                restauranteListadoPaginado.getTotalElements(),
+                restauranteListadoPaginado.getTotalPages()
+        );
     }
 }

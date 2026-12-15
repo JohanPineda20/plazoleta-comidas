@@ -2,7 +2,9 @@ package co.com.plazoleta.model.restaurante.gateways;
 
 import co.com.plazoleta.model.enums.MensajesEnum;
 import co.com.plazoleta.model.excepciones.NoEncontradoException;
+import co.com.plazoleta.model.paginacion.Pagina;
 import co.com.plazoleta.model.restaurante.Restaurante;
+import co.com.plazoleta.model.restaurante.RestauranteListado;
 
 import java.util.Optional;
 
@@ -14,6 +16,8 @@ public interface RestauranteRepository {
     boolean existeRestaurantePorPropietarioId(Long propietarioId);
 
     void crearEmpleadoEnRestaurante(Long restauranteId, Long empleadoId);
+
+    Pagina<RestauranteListado> obtenerRestauranteListadoPaginado(int pagina, int tamano);
 
     default Restaurante obtenerPorIdOError(Long restauranteId) {
         return obtenerRestaurantePorId(restauranteId)
