@@ -1,6 +1,7 @@
 package co.com.plazoleta.api.dto.response;
 
 import co.com.plazoleta.model.restaurante.RestauranteDetalle;
+import co.com.plazoleta.model.restaurante.RestauranteListado;
 import lombok.*;
 
 @Getter
@@ -25,6 +26,12 @@ public class RestauranteResponse {
         this.telefono = restaurante.getTelefono();
         this.urlLogo = restaurante.getUrlLogo();
         this.propietario = new PropietarioInfo(restaurante.getPropietario());
+    }
+
+    public RestauranteResponse (RestauranteListado restauranteListado) {
+        this.id = restauranteListado.getId();
+        this.nombre = restauranteListado.getNombre();
+        this.urlLogo = restauranteListado.getUrlLogo();
     }
 
     @Getter

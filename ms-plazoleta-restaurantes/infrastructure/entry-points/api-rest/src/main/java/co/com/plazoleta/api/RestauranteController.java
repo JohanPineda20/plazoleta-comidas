@@ -6,11 +6,14 @@ import co.com.plazoleta.api.dto.request.CrearRestauranteRequest;
 import co.com.plazoleta.api.dto.response.HttpResponse;
 import co.com.plazoleta.api.dto.response.PlatoResponse;
 import co.com.plazoleta.api.dto.response.RestauranteResponse;
+import co.com.plazoleta.model.paginacion.Pagina;
 import co.com.plazoleta.model.plato.PlatoDetalle;
 import co.com.plazoleta.model.restaurante.RestauranteDetalle;
+import co.com.plazoleta.model.restaurante.RestauranteListado;
 import co.com.plazoleta.usecase.plato.CrearPlatoUseCase;
 import co.com.plazoleta.usecase.restaurante.CrearEmpleadoUseCase;
 import co.com.plazoleta.usecase.restaurante.CrearRestauranteUseCase;
+import co.com.plazoleta.usecase.restaurante.ListarRestaurantesUseCase;
 import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -35,6 +38,46 @@ public class RestauranteController {
     private final CrearRestauranteUseCase crearRestauranteUseCase;
     private final CrearPlatoUseCase crearPlatoUseCase;
     private final CrearEmpleadoUseCase crearEmpleadoUseCase;
+    private final ListarRestaurantesUseCase listarRestaurantesUseCase;
+
+    @Operation(
+            summary = "Obtener una lista de restaurantes paginada",
+            description = "Obtiene una lista de restaurantes paginada. La lista puede estar vacía. Puede especificar el número de página y el tamaño de la página mediante los parámetros de consulta 'pagina' y 'tamano'.",
+            operationId = "listarRestaurantes"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Lista de restaurantes paginada obtenida exitosamente",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = RestauranteResponse.class)
+            )
+    )
+    @ApiResponse(
+            responseCode = "401",
+            description = "Necesita autenticación para acceder a este recurso",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
+    @ApiResponse(
+            responseCode = "403",
+            description = "Necesita permisos de cliente para listar restaurantes",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
+    @PreAuthorize("hasAuthority('Cliente')")
+    @GetMapping
+    public ResponseEntity<HttpResponse<Pagina<RestauranteResponse>>> listarRestaurantes(@RequestParam(name = "pagina", defaultValue = "0") int pagina,
+                                                                                        @RequestParam(name = "tamano", defaultValue = "20") int tamano) {
+        Pagina<RestauranteListado> paginaRestaurantes = listarRestaurantesUseCase.execute(pagina, tamano);
+        return ResponseEntity.ok().body(
+                HttpResponse.exitoso(paginaRestaurantes.mapear(RestauranteResponse::new))
+        );
+    }
 
     @Operation(
             summary = "Crear un nuevo Restaurante",

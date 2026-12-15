@@ -3,6 +3,7 @@ package co.com.plazoleta.jpa.restaurante;
 import co.com.plazoleta.model.enums.MensajesEnum;
 import co.com.plazoleta.model.excepciones.ConflictoException;
 import co.com.plazoleta.model.restaurante.Restaurante;
+import co.com.plazoleta.model.restaurante.RestauranteListado;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -11,7 +12,10 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.*;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -127,7 +131,6 @@ class RestauranteRepositoryAdapterTest {
     void crearEmpleadoEnRestaurante_debeLanzarConflicto_cuandoEmpleadoYaExiste() {
         Long restauranteId = 1L;
         Long empleadoId = 2L;
-
         when(restauranteJpaRepository.getReferenceById(restauranteId)).thenReturn(restauranteEntity);
         when(restauranteEmpleadoJpaRepository.save(any(RestauranteEmpleadoEntity.class)))
                 .thenThrow(DataIntegrityViolationException.class);
@@ -140,5 +143,59 @@ class RestauranteRepositoryAdapterTest {
         assertSame(MensajesEnum.EMPLEADO_YA_EXISTE, conflictoException.getMensajesEnum());
         verify(restauranteJpaRepository).getReferenceById(restauranteId);
         verify(restauranteEmpleadoJpaRepository).save(any(RestauranteEmpleadoEntity.class));
+    }
+
+    @Test
+    void obtenerRestauranteListadoPaginado_debeRetornarRestaurantesPaginados() {
+        int pagina = 0;
+        int tamano = 10;
+        RestauranteListadoProjection projection = mock(RestauranteListadoProjection.class);
+        var proyecciones = List.of(projection);
+        var page = new PageImpl<>(proyecciones, PageRequest.of(pagina, tamano), 1);
+
+        when(restauranteJpaRepository.findAllBy(any(Pageable.class))).thenReturn(page);
+        when(projection.convertirADominio())
+                .thenReturn(new RestauranteListado(1L, "Restaurante El Paisa", "https://logo.com/restaurante.png"));
+
+        var resultado = restauranteRepositoryAdapter.obtenerRestauranteListadoPaginado(pagina, tamano);
+
+        assertNotNull(resultado);
+        assertEquals(pagina, resultado.pagina());
+        assertEquals(tamano, resultado.tamano());
+        assertEquals(1, resultado.totalElementos());
+        assertEquals(1, resultado.totalPaginas());
+
+        verify(projection).convertirADominio();
+
+        ArgumentCaptor<Pageable> pageableCaptor = ArgumentCaptor.forClass(Pageable.class);
+
+        verify(restauranteJpaRepository).findAllBy(pageableCaptor.capture());
+
+        Pageable pageableCapturado = pageableCaptor.getValue();
+
+        assertEquals(pagina, pageableCapturado.getPageNumber());
+        assertEquals(tamano, pageableCapturado.getPageSize());
+        assertEquals("Restaurante El Paisa", resultado.contenido().getFirst().getNombre());
+        assertEquals(Sort.Direction.ASC,
+                pageableCapturado.getSort().getOrderFor("nombre").getDirection()
+        );
+    }
+
+    @Test
+    void obtenerRestauranteListadoPaginado_debeRetornarPaginaVacia_cuandoNoExistenRestaurantes() {
+        int pagina = 0;
+        int tamano = 10;
+        Page<RestauranteListadoProjection> pageVacia = new PageImpl<>(Collections.emptyList(), PageRequest.of(pagina, tamano), 0);
+        when(restauranteJpaRepository.findAllBy(any(Pageable.class))).thenReturn(pageVacia);
+
+        var resultado = restauranteRepositoryAdapter.obtenerRestauranteListadoPaginado(pagina, tamano);
+
+        assertNotNull(resultado);
+        assertTrue(resultado.contenido().isEmpty());
+        assertEquals(0, resultado.pagina());
+        assertEquals(tamano, resultado.tamano());
+        assertEquals(0, resultado.totalElementos());
+        assertEquals(0, resultado.totalPaginas());
+        verify(restauranteJpaRepository).findAllBy(any(Pageable.class));
     }
 }
