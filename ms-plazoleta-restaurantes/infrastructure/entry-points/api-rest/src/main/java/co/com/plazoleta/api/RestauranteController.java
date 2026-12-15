@@ -40,7 +40,36 @@ public class RestauranteController {
     private final CrearEmpleadoUseCase crearEmpleadoUseCase;
     private final ListarRestaurantesUseCase listarRestaurantesUseCase;
 
-
+    @Operation(
+            summary = "Obtener una lista de restaurantes paginada",
+            description = "Obtiene una lista de restaurantes paginada. La lista puede estar vacía. Puede especificar el número de página y el tamaño de la página mediante los parámetros de consulta 'pagina' y 'tamano'.",
+            operationId = "listarRestaurantes"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Lista de restaurantes paginada obtenida exitosamente",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = RestauranteResponse.class)
+            )
+    )
+    @ApiResponse(
+            responseCode = "401",
+            description = "Necesita autenticación para acceder a este recurso",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
+    @ApiResponse(
+            responseCode = "403",
+            description = "Necesita permisos de cliente para listar restaurantes",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = HttpResponse.class)
+            )
+    )
+    @PreAuthorize("hasAuthority('Cliente')")
     @GetMapping
     public ResponseEntity<HttpResponse<Pagina<RestauranteResponse>>> listarRestaurantes(@RequestParam(name = "pagina", defaultValue = "0") int pagina,
                                                                                         @RequestParam(name = "tamano", defaultValue = "20") int tamano) {
