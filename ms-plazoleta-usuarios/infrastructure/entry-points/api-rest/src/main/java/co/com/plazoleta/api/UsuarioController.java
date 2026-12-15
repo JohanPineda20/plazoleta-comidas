@@ -16,6 +16,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
@@ -58,6 +59,7 @@ public class UsuarioController {
                     schema = @Schema(implementation = HttpResponse.class)
             )
     )
+    @PreAuthorize("hasAuthority('Administrador')")
     @GetMapping("/{id}")
     public ResponseEntity<HttpResponse<UsuarioResponse>> obtenerUsuarioPorId(@PathVariable("id") Long id) {
         Usuario usuario = obtenerUsuarioPorIdUseCase.execute(id);
@@ -68,7 +70,7 @@ public class UsuarioController {
     @SecurityRequirements
     @Operation(
             summary = "Crear un nuevo usuario",
-            description = "Crea usuarios de tipo Propietario con su correo y clave validando que sean mayores de edad y que no existan previamente en el sistema.",
+            description = "Crea usuarios de tipo Propietario, Empleado y Cliente con su correo y clave validando el usuario autenticado, que sean mayores de edad y que no existan previamente en el sistema",
             operationId = "crearUsuario"
     )
     @ApiResponse(
@@ -81,7 +83,7 @@ public class UsuarioController {
     )
     @ApiResponse(
             responseCode = "403",
-            description = "Necesita permisos para crear un usuario propietario y empleado. ",
+            description = "Necesita permisos para crear un tipo de usuario específico",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
                     schema = @Schema(implementation = HttpResponse.class)

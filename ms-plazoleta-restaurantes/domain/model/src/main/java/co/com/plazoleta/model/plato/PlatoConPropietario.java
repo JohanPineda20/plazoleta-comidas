@@ -20,6 +20,7 @@ public class PlatoConPropietario {
     private String descripcion;
     private BigDecimal precio;
     private Long propietarioId;
+    private Boolean activo;
 
     public boolean actualizar(String descripcion, BigDecimal precio) {
 
@@ -47,5 +48,9 @@ public class PlatoConPropietario {
         if (!Objects.equals(usuarioAutenticado.getId(), propietarioId)) {
             throw new AutorizacionException(MensajesEnum.ACCESO_DENEGADO);
         }
+    }
+
+    public void cambiarEstado() {
+        activo = !activo;
     }
 }

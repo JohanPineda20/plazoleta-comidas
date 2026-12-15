@@ -23,7 +23,7 @@ public class PlatoEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 100)
+    @Column(nullable = false, length = 100)
     private String nombre;
 
     @Column(nullable = false, length = 100)
@@ -35,7 +35,7 @@ public class PlatoEntity {
     @Column(nullable = false)
     private BigDecimal precio;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "BOOLEAN DEFAULT TRUE")
     private Boolean activo;
 
     @Version

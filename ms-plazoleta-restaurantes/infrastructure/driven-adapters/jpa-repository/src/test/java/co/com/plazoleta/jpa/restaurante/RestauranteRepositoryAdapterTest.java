@@ -124,20 +124,20 @@ class RestauranteRepositoryAdapterTest {
     }
 
     @Test
-    void crearEmpleadoEnRestaurante_debeLanzarExcepcion_cuandoFallaLaPersistencia() {
+    void crearEmpleadoEnRestaurante_debeLanzarConflicto_cuandoEmpleadoYaExiste() {
         Long restauranteId = 1L;
         Long empleadoId = 2L;
-        var excepcion = new RuntimeException("Error al guardar");
 
         when(restauranteJpaRepository.getReferenceById(restauranteId)).thenReturn(restauranteEntity);
-        when(restauranteEmpleadoJpaRepository.save(any(RestauranteEmpleadoEntity.class))).thenThrow(excepcion);
+        when(restauranteEmpleadoJpaRepository.save(any(RestauranteEmpleadoEntity.class)))
+                .thenThrow(DataIntegrityViolationException.class);
 
-        var excepcionLanzada = assertThrows(
-                RuntimeException.class,
+        var conflictoException = assertThrows(
+                ConflictoException.class,
                 () -> restauranteRepositoryAdapter.crearEmpleadoEnRestaurante(restauranteId, empleadoId)
         );
 
-        assertSame(excepcion, excepcionLanzada);
+        assertSame(MensajesEnum.EMPLEADO_YA_EXISTE, conflictoException.getMensajesEnum());
         verify(restauranteJpaRepository).getReferenceById(restauranteId);
         verify(restauranteEmpleadoJpaRepository).save(any(RestauranteEmpleadoEntity.class));
     }

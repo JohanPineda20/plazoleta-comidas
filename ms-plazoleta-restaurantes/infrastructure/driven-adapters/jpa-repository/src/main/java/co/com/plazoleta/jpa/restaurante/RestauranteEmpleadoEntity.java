@@ -1,6 +1,5 @@
 package co.com.plazoleta.jpa.restaurante;
 
-import co.com.plazoleta.model.restaurante.Restaurante;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

@@ -12,7 +12,8 @@ public interface PlatoConPropietarioProjection {
                 platoEntity.getId(),
                 platoEntity.getDescripcion(),
                 platoEntity.getPrecio(),
-                getPropietarioId()
+                getPropietarioId(),
+                platoEntity.getActivo()
         );
     }
 }

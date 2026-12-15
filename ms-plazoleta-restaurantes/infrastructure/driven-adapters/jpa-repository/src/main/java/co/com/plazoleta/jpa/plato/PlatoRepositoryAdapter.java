@@ -52,10 +52,13 @@ public class PlatoRepositoryAdapter implements PlatoRepository {
 
             platoEntity.setDescripcion(plato.getDescripcion());
             platoEntity.setPrecio(plato.getPrecio());
+            platoEntity.setActivo(plato.getActivo());
 
             platoJpaRepository.saveAndFlush(platoEntity);
         } catch (ObjectOptimisticLockingFailureException _) {
             throw new ConflictoException(MensajesEnum.PLATO_YA_FUE_ACTUALIZADO);
+        } catch (DataIntegrityViolationException _) {
+            throw new ConflictoException(MensajesEnum.PLATO_YA_EXISTE);
         }
     }
 }
