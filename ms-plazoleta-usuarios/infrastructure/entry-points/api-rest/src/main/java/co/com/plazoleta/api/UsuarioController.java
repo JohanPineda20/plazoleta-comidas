@@ -48,7 +48,7 @@ public class UsuarioController {
             description = "Necesita autenticación para acceder a este recurso",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = HttpResponse.class)
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
     @ApiResponse(
@@ -56,7 +56,7 @@ public class UsuarioController {
             description = "Usuario no encontrado",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = HttpResponse.class)
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
     @PreAuthorize("hasAuthority('Administrador')")
@@ -86,7 +86,7 @@ public class UsuarioController {
             description = "Necesita permisos para crear un tipo de usuario específico",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = HttpResponse.class)
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
     @ApiResponse(
@@ -94,7 +94,7 @@ public class UsuarioController {
             description = "Usuario debe ser mayor de edad o ya existe en el sistema",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = HttpResponse.class)
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
     @ApiResponse(
@@ -102,7 +102,7 @@ public class UsuarioController {
             description = "Campos inválidos en la solicitud",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = HttpResponse.class)
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
     @PostMapping

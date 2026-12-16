@@ -3,6 +3,7 @@ package co.com.plazoleta.jpa.plato;
 import co.com.plazoleta.jpa.categoria.CategoriaEntity;
 import co.com.plazoleta.jpa.restaurante.RestauranteEntity;
 import co.com.plazoleta.model.plato.Plato;
+import co.com.plazoleta.model.plato.PlatoDetalle;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -61,5 +62,9 @@ public class PlatoEntity {
 
     public Plato convertirADominio() {
         return new Plato(id, nombre, descripcion, urlImagen, precio, activo);
+    }
+
+    public PlatoDetalle convertirAPlatoDetalle() {
+        return new PlatoDetalle(id, nombre, descripcion, urlImagen, precio, categoria.convertirADominio());
     }
 }

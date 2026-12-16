@@ -45,7 +45,7 @@ public class AuthController {
             description = "Credenciales inválidas",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = HttpResponse.class)
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
     @ApiResponse(
@@ -53,7 +53,7 @@ public class AuthController {
             description = "Campos inválidos en la solicitud",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = HttpResponse.class)
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
     @PostMapping("/iniciar-sesion")

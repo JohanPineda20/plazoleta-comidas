@@ -9,6 +9,8 @@ public enum RolEnum {
 
     ADMINISTRADOR(1L, "Administrador"),
     PROPIETARIO(2L, "Propietario"),
+    EMPLEADO(3L, "Empleado"),
+    CLIENTE(4L, "Cliente"),
     ;
 
     private final Long id;

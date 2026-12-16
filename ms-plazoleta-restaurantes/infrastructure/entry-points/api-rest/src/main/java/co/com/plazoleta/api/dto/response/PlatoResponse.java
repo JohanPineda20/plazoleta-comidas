@@ -23,8 +23,12 @@ public class PlatoResponse {
         this.descripcion = platoDetalle.getDescripcion();
         this.urlImagen = platoDetalle.getUrlImagen();
         this.categoria = new CategoriaInfo(platoDetalle.getCategoria());
-        this.restaurante = new RestauranteInfo(platoDetalle.getRestaurante());
-        this.restaurante.propietario = new PropietarioInfo(platoDetalle.getRestaurante().getPropietario());
+
+        PlatoDetalle.RestauranteInfo restauranteInfo = platoDetalle.getRestaurante();
+        if ( restauranteInfo != null) {
+            this.restaurante = new RestauranteInfo(restauranteInfo);
+            this.restaurante.propietario = new PropietarioInfo(platoDetalle.getRestaurante().getPropietario());
+        }
     }
 
     @Getter

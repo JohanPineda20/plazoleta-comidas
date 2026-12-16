@@ -6,10 +6,12 @@ import co.com.plazoleta.model.usuario.UsuarioAutenticado;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 
 @Getter
+@NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class PlatoDetalle {
@@ -29,6 +31,15 @@ public class PlatoDetalle {
         this.precio = plato.getPrecio();
         this.categoria = categoria;
         this.restaurante = new RestauranteInfo(restaurante, usuarioAutenticado);
+    }
+
+    public PlatoDetalle(Long id, String nombre, String descripcion, String urlImagen,  BigDecimal precio, Categoria categoria) {
+        this.id = id;
+        this.nombre = nombre;
+        this.precio = precio;
+        this.descripcion = descripcion;
+        this.urlImagen = urlImagen;
+        this.categoria = categoria;
     }
 
     @Getter
