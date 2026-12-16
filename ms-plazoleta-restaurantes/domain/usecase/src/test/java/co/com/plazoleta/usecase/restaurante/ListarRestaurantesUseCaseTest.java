@@ -32,8 +32,7 @@ class ListarRestaurantesUseCaseTest {
     void listarRestaurantes_debeRetornarRestaurantesPaginados_cuandoExistenRegistros() {
         List<RestauranteListado> restaurantes = Collections.singletonList(new RestauranteListado());
         var resultadoEsperado = new Pagina<>(restaurantes, paginacion.pagina(), paginacion.tamano(), restaurantes.size(), restaurantes.size());
-        when(restauranteRepository.obtenerRestauranteListadoPaginado(paginacion))
-                .thenReturn(resultadoEsperado);
+        when(restauranteRepository.obtenerRestauranteListadoPaginado(paginacion)).thenReturn(resultadoEsperado);
 
         var resultado = listarRestaurantesUseCase.execute(paginacion);
 
@@ -46,7 +45,6 @@ class ListarRestaurantesUseCaseTest {
     void listarRestaurantes_debeRetornarPaginaVacia_cuandoNoExistenRegistros() {
         List<RestauranteListado> restaurantes = Collections.emptyList();
         var paginaVacia = new Pagina<>(restaurantes, paginacion.pagina(), paginacion.tamano(), 0, 0);
-
         when(restauranteRepository.obtenerRestauranteListadoPaginado(paginacion)).thenReturn(paginaVacia);
 
         var resultado = listarRestaurantesUseCase.execute(paginacion);

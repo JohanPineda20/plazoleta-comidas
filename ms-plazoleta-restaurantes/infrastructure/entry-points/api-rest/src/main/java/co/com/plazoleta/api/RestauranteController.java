@@ -12,6 +12,7 @@ import co.com.plazoleta.model.plato.PlatoDetalle;
 import co.com.plazoleta.model.restaurante.RestauranteDetalle;
 import co.com.plazoleta.model.restaurante.RestauranteListado;
 import co.com.plazoleta.usecase.plato.CrearPlatoUseCase;
+import co.com.plazoleta.usecase.plato.ListarPlatosDeRestauranteUseCase;
 import co.com.plazoleta.usecase.restaurante.CrearEmpleadoUseCase;
 import co.com.plazoleta.usecase.restaurante.CrearRestauranteUseCase;
 import co.com.plazoleta.usecase.restaurante.ListarRestaurantesUseCase;
@@ -40,6 +41,7 @@ public class RestauranteController {
     private final CrearPlatoUseCase crearPlatoUseCase;
     private final CrearEmpleadoUseCase crearEmpleadoUseCase;
     private final ListarRestaurantesUseCase listarRestaurantesUseCase;
+    private final ListarPlatosDeRestauranteUseCase listarPlatosDeRestauranteUseCase;
 
     @Operation(
             summary = "Obtener una lista de restaurantes paginada",
@@ -73,6 +75,17 @@ public class RestauranteController {
         Pagina<RestauranteListado> paginaRestaurantes = listarRestaurantesUseCase.execute(new Paginacion(pagina, tamano));
         return ResponseEntity.ok().body(
                 HttpResponse.exitoso(paginaRestaurantes.mapear(RestauranteResponse::new))
+        );
+    }
+
+    @GetMapping("/{id}/platos")
+    public ResponseEntity<HttpResponse<Pagina<PlatoResponse>>> listarPlatosRestaurante(@PathVariable("id") Long id,
+                                                                                       @RequestParam(name = "pagina", defaultValue = "0") int pagina,
+                                                                                       @RequestParam(name = "tamano", defaultValue = "20") int tamano,
+                                                                                       @RequestParam(name = "categoriaId", required = false) Long categoriaId) {
+        Pagina<PlatoDetalle> paginaPlatos = listarPlatosDeRestauranteUseCase.execute(id, new Paginacion(pagina, tamano), categoriaId);
+        return ResponseEntity.ok().body(
+                HttpResponse.exitoso(paginaPlatos.mapear(PlatoResponse::new))
         );
     }
 

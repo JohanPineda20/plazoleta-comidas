@@ -20,6 +20,8 @@ public interface RestauranteRepository {
 
     Pagina<RestauranteListado> obtenerRestauranteListadoPaginado(Paginacion paginacion);
 
+    boolean existeRestaurantePorId(Long restauranteId);
+
     default Restaurante obtenerPorIdOError(Long restauranteId) {
         return obtenerRestaurantePorId(restauranteId)
                 .orElseThrow(() -> new NoEncontradoException(MensajesEnum.RESTAURANTE_NO_ENCONTRADO));
