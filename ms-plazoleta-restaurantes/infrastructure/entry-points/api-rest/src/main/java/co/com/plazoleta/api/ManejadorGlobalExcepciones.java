@@ -2,10 +2,7 @@ package co.com.plazoleta.api;
 
 import co.com.plazoleta.api.dto.response.HttpResponse;
 import co.com.plazoleta.model.enums.MensajesEnum;
-import co.com.plazoleta.model.excepciones.AutorizacionException;
-import co.com.plazoleta.model.excepciones.ConflictoException;
-import co.com.plazoleta.model.excepciones.NoEncontradoException;
-import co.com.plazoleta.model.excepciones.ServicioExternoException;
+import co.com.plazoleta.model.excepciones.*;
 import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -51,6 +48,12 @@ public class ManejadorGlobalExcepciones {
     @ResponseStatus(HttpStatus.FORBIDDEN)
     public HttpResponse<Void> manejarAccesoDenegado(RuntimeException e) {
         return HttpResponse.error(MensajesEnum.ACCESO_DENEGADO);
+    }
+
+    @ExceptionHandler(CamposInvalidosException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public HttpResponse<Void> manejarCamposInvalidos(CamposInvalidosException e) {
+        return HttpResponse.error(e.getMensajesEnum(), e.getCampos());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

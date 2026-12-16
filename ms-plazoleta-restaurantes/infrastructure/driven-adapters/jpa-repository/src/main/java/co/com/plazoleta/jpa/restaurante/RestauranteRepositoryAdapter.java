@@ -3,6 +3,7 @@ package co.com.plazoleta.jpa.restaurante;
 import co.com.plazoleta.model.enums.MensajesEnum;
 import co.com.plazoleta.model.excepciones.ConflictoException;
 import co.com.plazoleta.model.paginacion.Pagina;
+import co.com.plazoleta.model.paginacion.Paginacion;
 import co.com.plazoleta.model.restaurante.Restaurante;
 import co.com.plazoleta.model.restaurante.RestauranteListado;
 import co.com.plazoleta.model.restaurante.gateways.RestauranteRepository;
@@ -59,8 +60,8 @@ public class RestauranteRepositoryAdapter implements RestauranteRepository {
     }
 
     @Override
-    public Pagina<RestauranteListado> obtenerRestauranteListadoPaginado(int pagina, int tamano) {
-        Pageable pageable = PageRequest.of(pagina, tamano, Sort.Direction.ASC, "nombre");
+    public Pagina<RestauranteListado> obtenerRestauranteListadoPaginado(Paginacion paginacion) {
+        Pageable pageable = PageRequest.of(paginacion.pagina(), paginacion.tamano(), Sort.Direction.ASC, "nombre");
         Page<RestauranteListadoProjection> restauranteListadoPaginado = restauranteJpaRepository.findAllBy(pageable);
         List<RestauranteListado> restauranteListado = restauranteListadoPaginado.getContent()
                 .stream()

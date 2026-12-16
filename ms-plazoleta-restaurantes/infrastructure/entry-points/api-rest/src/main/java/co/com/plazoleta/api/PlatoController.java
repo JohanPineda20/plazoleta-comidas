@@ -39,7 +39,7 @@ public class PlatoController {
             description = "Necesita autenticación para acceder a este recurso",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = HttpResponse.class)
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
     @ApiResponse(
@@ -47,7 +47,7 @@ public class PlatoController {
             description = "Necesita ser propietario del restaurante para modificar un plato",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = HttpResponse.class)
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
     @ApiResponse(
@@ -55,7 +55,7 @@ public class PlatoController {
             description = "Plato no encontrado",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = HttpResponse.class)
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
     @ApiResponse(
@@ -63,7 +63,7 @@ public class PlatoController {
             description = "El plato ya ha sido modificado por otro usuario",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = HttpResponse.class)
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
     @ApiResponse(
@@ -71,7 +71,7 @@ public class PlatoController {
             description = "Campos inválidos en la solicitud",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = HttpResponse.class)
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
     @PreAuthorize("hasAuthority('Propietario')")
@@ -96,7 +96,7 @@ public class PlatoController {
             description = "Necesita autenticación para acceder a este recurso",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = HttpResponse.class)
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
     @ApiResponse(
@@ -104,7 +104,7 @@ public class PlatoController {
             description = "Necesita ser propietario del restaurante para modificar un plato",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = HttpResponse.class)
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
     @ApiResponse(
@@ -112,7 +112,7 @@ public class PlatoController {
             description = "Plato no encontrado",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = HttpResponse.class)
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
     @ApiResponse(
@@ -120,7 +120,7 @@ public class PlatoController {
             description = "El plato ya ha sido modificado por otro usuario o ya existe un plato activo con el mismo nombre y categoria en el restaurante",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = HttpResponse.class)
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
     @PreAuthorize("hasAuthority('Propietario')")

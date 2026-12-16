@@ -22,12 +22,4 @@ public class ServicioExternoException extends RuntimeException {
         this.descripcion = descripcion;
         this.campos = campos;
     }
-
-    public ServicioExternoException(int estado, MensajesEnum mensajesEnum) {
-        super(mensajesEnum.getMensaje());
-        this.estado = estado;
-        this.codigo = mensajesEnum.name();
-        this.descripcion = mensajesEnum.getMensaje();
-        this.campos = null;
-    }
 }

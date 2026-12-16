@@ -4,11 +4,17 @@ import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.media.ArraySchema;
+import io.swagger.v3.oas.models.media.ObjectSchema;
+import io.swagger.v3.oas.models.media.Schema;
+import io.swagger.v3.oas.models.media.StringSchema;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.servers.Server;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import java.util.List;
 
 @Configuration
 public class OpenApiConfig {
@@ -31,6 +37,18 @@ public class OpenApiConfig {
         local.url("http://localhost:8081/plazoleta-restaurantes");
         local.setDescription("Url del servidor en ambiente local");
 
+        Schema<?> respuestaErrorSchema = new ObjectSchema()
+                .name("RespuestaError")
+                .description("Estructura estándar de respuesta para errores")
+                .addProperty("codigo", new StringSchema()
+                        .example("CAMPOS_INVALIDOS"))
+                .addProperty("descripcion", new StringSchema()
+                        .example("Uno o más campos de la solicitud son inválidos"))
+                .addProperty("campos", new ArraySchema()
+                        .items(new StringSchema())
+                        .example(List.of("El precio debe ser mayor a 0"))
+                );
+
         return new OpenAPI()
                 .info(info)
                 .addServersItem(local)
@@ -40,7 +58,9 @@ public class OpenApiConfig {
                         .addSecuritySchemes("bearerAuth", new SecurityScheme()
                                 .type(SecurityScheme.Type.HTTP)
                                 .scheme("bearer")
-                                .bearerFormat("JWT")));
+                                .bearerFormat("JWT"))
+                        .addSchemas("RespuestaError", respuestaErrorSchema)
+                );
     }
 
     public static final String DESCRIPCION =
