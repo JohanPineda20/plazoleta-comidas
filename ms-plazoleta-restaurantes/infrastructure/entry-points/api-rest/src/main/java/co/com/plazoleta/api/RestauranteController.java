@@ -78,6 +78,32 @@ public class RestauranteController {
         );
     }
 
+    @Operation(
+            summary = "Obtener una lista de platos de un restaurante paginada",
+            description = "Obtiene una lista de platos de un restaurante paginada. La lista puede estar vacia. Puede especificar el número de página y el tamaño de la página mediante los parámetros de consulta 'pagina' y 'tamano' y filtrar por categoria mediante el parámetro de consulta 'categoriaId'",
+            operationId = "listarPlatosDeRestaurante"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Lista de platos de un restaurante paginada obtenida exitosamente"
+    )
+    @ApiResponse(
+            responseCode = "401",
+            description = "Necesita autenticación para acceder a este recurso",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "403",
+            description = "Necesita permisos de cliente para listar platos de un restaurante",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @PreAuthorize("hasAuthority('Cliente')")
     @GetMapping("/{id}/platos")
     public ResponseEntity<HttpResponse<Pagina<PlatoResponse>>> listarPlatosRestaurante(@PathVariable("id") Long id,
                                                                                        @RequestParam(name = "pagina", defaultValue = "0") int pagina,
