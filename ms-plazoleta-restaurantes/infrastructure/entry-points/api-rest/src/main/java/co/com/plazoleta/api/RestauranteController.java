@@ -127,11 +127,7 @@ public class RestauranteController {
     )
     @ApiResponse(
             responseCode = "201",
-            description = "Restaurante creado exitosamente",
-            content = @Content(
-                    mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = RestauranteResponse.class)
-            )
+            description = "Restaurante creado exitosamente"
     )
     @ApiResponse(
             responseCode = "401",
@@ -188,11 +184,7 @@ public class RestauranteController {
     )
     @ApiResponse(
             responseCode = "201",
-            description = "Plato creado exitosamente",
-            content = @Content(
-                    mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = PlatoResponse.class)
-            )
+            description = "Plato creado exitosamente"
     )
     @ApiResponse(
             responseCode = "401",
@@ -243,6 +235,56 @@ public class RestauranteController {
                 .body(HttpResponse.exitoso(new PlatoResponse(plato)));
     }
 
+    @Operation(
+            summary = "Crear un pedido",
+            description = "Crea un pedido asociado a un restaurante existente en el sistema validando que los platos existan, pertenezcan al restaurante y que el cliente no tenga un pedido en proceso",
+            operationId = "crearPedido"
+    )
+    @ApiResponse(
+            responseCode = "201",
+            description = "Pedido creado exitosamente"
+    )
+    @ApiResponse(
+            responseCode = "401",
+            description = "Necesita autenticación para acceder a este recurso",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "403",
+            description = "Necesita ser cliente para crear un pedido",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "404",
+            description = "Restaurante o plato no encontrado",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "409",
+            description = "El cliente ya tiene un pedido en proceso, el plato no pertenece al restaurante o hay platos duplicados en el pedido",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "422",
+            description = "Campos inválidos en la solicitud",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @PreAuthorize("hasAuthority('Cliente')")
     @PostMapping("/{id}/pedidos")
     public ResponseEntity<HttpResponse<PedidoResponse>> crearPedido(@PathVariable("id") Long id,
                                                                     @RequestBody @Valid CrearPedidoRequest crearPedidoRequest) {

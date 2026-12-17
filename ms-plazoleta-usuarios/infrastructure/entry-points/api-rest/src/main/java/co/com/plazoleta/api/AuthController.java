@@ -13,10 +13,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Autenticacion", description = "Operaciones relacionadas con la autenticación de usuarios")
 @RestController
@@ -34,11 +31,7 @@ public class AuthController {
     )
     @ApiResponse(
             responseCode = "200",
-            description = "Usuario autenticado exitosamente y JWT de acceso generado",
-            content = @Content(
-                    mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = AuthResponse.class)
-            )
+            description = "Usuario autenticado exitosamente y JWT de acceso generado"
     )
     @ApiResponse(
             responseCode = "401",
