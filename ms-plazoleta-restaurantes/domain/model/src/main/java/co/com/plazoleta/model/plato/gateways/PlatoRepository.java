@@ -6,7 +6,7 @@ import co.com.plazoleta.model.plato.Plato;
 import co.com.plazoleta.model.plato.PlatoConPropietario;
 import co.com.plazoleta.model.plato.PlatoDetalle;
 
-import java.util.Optional;
+import java.util.*;
 
 public interface PlatoRepository {
     Plato guardarPlato(Plato plato);
@@ -16,4 +16,6 @@ public interface PlatoRepository {
     void actualizarPlato(PlatoConPropietario plato);
 
     Pagina<PlatoDetalle> obtenerPlatosDeRestaurantePaginado(Long restauranteId, Paginacion paginacion, Long categoriaId);
+
+    List<Plato> obtenerPlatosPorIds(Set<Long> platoIds);
 }

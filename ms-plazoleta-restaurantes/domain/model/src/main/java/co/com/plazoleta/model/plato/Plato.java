@@ -32,13 +32,18 @@ public class Plato {
         this.activo = true;
     }
 
-    public Plato(Long id, String nombre, String descripcion,
-                 String urlImagen, BigDecimal precio, boolean activo) {
+    public Plato(Long id, String nombre, String descripcion, String urlImagen,
+                 BigDecimal precio, boolean activo, Long restauranteId) {
         this.id = id;
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.precio = precio;
         this.urlImagen = urlImagen;
         this.activo = activo;
+        this.restauranteId = restauranteId;
+    }
+
+    public boolean perteneceARestaurante(Long restauranteId) {
+        return this.restauranteId.equals(restauranteId);
     }
 }

@@ -37,11 +37,7 @@ public class UsuarioController {
     )
     @ApiResponse(
             responseCode = "200",
-            description = "Usuario encontrado exitosamente",
-            content = @Content(
-                    mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = UsuarioResponse.class)
-            )
+            description = "Usuario encontrado exitosamente"
     )
     @ApiResponse(
             responseCode = "401",
@@ -75,11 +71,7 @@ public class UsuarioController {
     )
     @ApiResponse(
             responseCode = "201",
-            description = "Usuario creado exitosamente",
-            content = @Content(
-                    mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = UsuarioResponse.class)
-            )
+            description = "Usuario creado exitosamente"
     )
     @ApiResponse(
             responseCode = "403",

@@ -2,6 +2,7 @@ package co.com.plazoleta.jpa.restaurante;
 
 import co.com.plazoleta.model.enums.MensajesEnum;
 import co.com.plazoleta.model.excepciones.ConflictoException;
+import co.com.plazoleta.model.paginacion.Paginacion;
 import co.com.plazoleta.model.restaurante.Restaurante;
 import co.com.plazoleta.model.restaurante.RestauranteListado;
 import org.junit.jupiter.api.BeforeEach;
@@ -37,6 +38,7 @@ class RestauranteRepositoryAdapterTest {
     private RestauranteEntity restauranteEntity;
     private Restaurante restaurante;
     private final Long propietarioId = 1L;
+    private final Paginacion paginacion = new Paginacion(0, 10);
 
     @BeforeEach
     void setUp() {
@@ -157,7 +159,7 @@ class RestauranteRepositoryAdapterTest {
         when(projection.convertirADominio())
                 .thenReturn(new RestauranteListado(1L, "Restaurante El Paisa", "https://logo.com/restaurante.png"));
 
-        var resultado = restauranteRepositoryAdapter.obtenerRestauranteListadoPaginado(pagina, tamano);
+        var resultado = restauranteRepositoryAdapter.obtenerRestauranteListadoPaginado(paginacion);
 
         assertNotNull(resultado);
         assertEquals(pagina, resultado.pagina());
@@ -188,7 +190,7 @@ class RestauranteRepositoryAdapterTest {
         Page<RestauranteListadoProjection> pageVacia = new PageImpl<>(Collections.emptyList(), PageRequest.of(pagina, tamano), 0);
         when(restauranteJpaRepository.findAllBy(any(Pageable.class))).thenReturn(pageVacia);
 
-        var resultado = restauranteRepositoryAdapter.obtenerRestauranteListadoPaginado(pagina, tamano);
+        var resultado = restauranteRepositoryAdapter.obtenerRestauranteListadoPaginado(paginacion);
 
         assertNotNull(resultado);
         assertTrue(resultado.contenido().isEmpty());

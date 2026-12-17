@@ -61,7 +61,7 @@ public class PlatoEntity {
     }
 
     public Plato convertirADominio() {
-        return new Plato(id, nombre, descripcion, urlImagen, precio, activo);
+        return new Plato(id, nombre, descripcion, urlImagen, precio, activo, restaurante.getId());
     }
 
     public PlatoDetalle convertirAPlatoDetalle() {

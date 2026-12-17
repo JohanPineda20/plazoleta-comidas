@@ -1,16 +1,20 @@
 package co.com.plazoleta.api;
 
 import co.com.plazoleta.api.dto.request.CrearEmpleadoRequest;
+import co.com.plazoleta.api.dto.request.CrearPedidoRequest;
 import co.com.plazoleta.api.dto.request.CrearPlatoRequest;
 import co.com.plazoleta.api.dto.request.CrearRestauranteRequest;
 import co.com.plazoleta.api.dto.response.HttpResponse;
+import co.com.plazoleta.api.dto.response.PedidoResponse;
 import co.com.plazoleta.api.dto.response.PlatoResponse;
 import co.com.plazoleta.api.dto.response.RestauranteResponse;
 import co.com.plazoleta.model.paginacion.Pagina;
 import co.com.plazoleta.model.paginacion.Paginacion;
+import co.com.plazoleta.model.pedido.Pedido;
 import co.com.plazoleta.model.plato.PlatoDetalle;
 import co.com.plazoleta.model.restaurante.RestauranteDetalle;
 import co.com.plazoleta.model.restaurante.RestauranteListado;
+import co.com.plazoleta.usecase.pedido.CrearPedidoUseCase;
 import co.com.plazoleta.usecase.plato.CrearPlatoUseCase;
 import co.com.plazoleta.usecase.plato.ListarPlatosDeRestauranteUseCase;
 import co.com.plazoleta.usecase.restaurante.CrearEmpleadoUseCase;
@@ -42,6 +46,7 @@ public class RestauranteController {
     private final CrearEmpleadoUseCase crearEmpleadoUseCase;
     private final ListarRestaurantesUseCase listarRestaurantesUseCase;
     private final ListarPlatosDeRestauranteUseCase listarPlatosDeRestauranteUseCase;
+    private final CrearPedidoUseCase crearPedidoUseCase;
 
     @Operation(
             summary = "Obtener una lista de restaurantes paginada",
@@ -122,11 +127,7 @@ public class RestauranteController {
     )
     @ApiResponse(
             responseCode = "201",
-            description = "Restaurante creado exitosamente",
-            content = @Content(
-                    mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = RestauranteResponse.class)
-            )
+            description = "Restaurante creado exitosamente"
     )
     @ApiResponse(
             responseCode = "401",
@@ -183,11 +184,7 @@ public class RestauranteController {
     )
     @ApiResponse(
             responseCode = "201",
-            description = "Plato creado exitosamente",
-            content = @Content(
-                    mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = PlatoResponse.class)
-            )
+            description = "Plato creado exitosamente"
     )
     @ApiResponse(
             responseCode = "401",
@@ -236,6 +233,64 @@ public class RestauranteController {
         PlatoDetalle plato = crearPlatoUseCase.execute(crearPlatoRequest.mapearADominio(id));
         return ResponseEntity.created(URI.create("/restaurantes/" + id + "/platos/" + plato.getId()))
                 .body(HttpResponse.exitoso(new PlatoResponse(plato)));
+    }
+
+    @Operation(
+            summary = "Crear un pedido",
+            description = "Crea un pedido asociado a un restaurante existente en el sistema validando que los platos existan, pertenezcan al restaurante y que el cliente no tenga un pedido en proceso",
+            operationId = "crearPedido"
+    )
+    @ApiResponse(
+            responseCode = "201",
+            description = "Pedido creado exitosamente"
+    )
+    @ApiResponse(
+            responseCode = "401",
+            description = "Necesita autenticación para acceder a este recurso",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "403",
+            description = "Necesita ser cliente para crear un pedido",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "404",
+            description = "Restaurante o plato no encontrado",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "409",
+            description = "El cliente ya tiene un pedido en proceso, el plato no pertenece al restaurante o hay platos duplicados en el pedido",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "422",
+            description = "Campos inválidos en la solicitud",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @PreAuthorize("hasAuthority('Cliente')")
+    @PostMapping("/{id}/pedidos")
+    public ResponseEntity<HttpResponse<PedidoResponse>> crearPedido(@PathVariable("id") Long id,
+                                                                    @RequestBody @Valid CrearPedidoRequest crearPedidoRequest) {
+        Pedido pedido = crearPedidoUseCase.execute(id, crearPedidoRequest.mapearADominio());
+        return ResponseEntity.created(URI.create("/restaurantes/" + id + "/pedidos/" + pedido.getId()))
+                .body(HttpResponse.exitoso(new PedidoResponse(pedido)));
     }
 
     @Hidden

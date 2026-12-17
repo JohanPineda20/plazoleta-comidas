@@ -25,7 +25,7 @@ public class PlatoResponse {
         this.categoria = new CategoriaInfo(platoDetalle.getCategoria());
 
         PlatoDetalle.RestauranteInfo restauranteInfo = platoDetalle.getRestaurante();
-        if ( restauranteInfo != null) {
+        if (restauranteInfo != null) {
             this.restaurante = new RestauranteInfo(restauranteInfo);
             this.restaurante.propietario = new PropietarioInfo(platoDetalle.getRestaurante().getPropietario());
         }

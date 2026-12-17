@@ -22,6 +22,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @Repository
 @RequiredArgsConstructor
@@ -87,5 +88,12 @@ public class PlatoRepositoryAdapter implements PlatoRepository {
                 paginaJpa.getTotalElements(),
                 paginaJpa.getTotalPages()
         );
+    }
+
+    @Override
+    public List<Plato> obtenerPlatosPorIds(Set<Long> platoIds) {
+        return platoJpaRepository.findAllById(platoIds).stream()
+                .map(PlatoEntity::convertirADominio)
+                .toList();
     }
 }
