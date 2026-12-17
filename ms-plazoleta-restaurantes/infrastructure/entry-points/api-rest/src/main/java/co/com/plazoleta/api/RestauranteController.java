@@ -1,16 +1,20 @@
 package co.com.plazoleta.api;
 
 import co.com.plazoleta.api.dto.request.CrearEmpleadoRequest;
+import co.com.plazoleta.api.dto.request.CrearPedidoRequest;
 import co.com.plazoleta.api.dto.request.CrearPlatoRequest;
 import co.com.plazoleta.api.dto.request.CrearRestauranteRequest;
 import co.com.plazoleta.api.dto.response.HttpResponse;
+import co.com.plazoleta.api.dto.response.PedidoResponse;
 import co.com.plazoleta.api.dto.response.PlatoResponse;
 import co.com.plazoleta.api.dto.response.RestauranteResponse;
 import co.com.plazoleta.model.paginacion.Pagina;
 import co.com.plazoleta.model.paginacion.Paginacion;
+import co.com.plazoleta.model.pedido.Pedido;
 import co.com.plazoleta.model.plato.PlatoDetalle;
 import co.com.plazoleta.model.restaurante.RestauranteDetalle;
 import co.com.plazoleta.model.restaurante.RestauranteListado;
+import co.com.plazoleta.usecase.pedido.CrearPedidoUseCase;
 import co.com.plazoleta.usecase.plato.CrearPlatoUseCase;
 import co.com.plazoleta.usecase.plato.ListarPlatosDeRestauranteUseCase;
 import co.com.plazoleta.usecase.restaurante.CrearEmpleadoUseCase;
@@ -42,6 +46,7 @@ public class RestauranteController {
     private final CrearEmpleadoUseCase crearEmpleadoUseCase;
     private final ListarRestaurantesUseCase listarRestaurantesUseCase;
     private final ListarPlatosDeRestauranteUseCase listarPlatosDeRestauranteUseCase;
+    private final CrearPedidoUseCase crearPedidoUseCase;
 
     @Operation(
             summary = "Obtener una lista de restaurantes paginada",
@@ -236,6 +241,14 @@ public class RestauranteController {
         PlatoDetalle plato = crearPlatoUseCase.execute(crearPlatoRequest.mapearADominio(id));
         return ResponseEntity.created(URI.create("/restaurantes/" + id + "/platos/" + plato.getId()))
                 .body(HttpResponse.exitoso(new PlatoResponse(plato)));
+    }
+
+    @PostMapping("/{id}/pedidos")
+    public ResponseEntity<HttpResponse<PedidoResponse>> crearPedido(@PathVariable("id") Long id,
+                                                                    @RequestBody @Valid CrearPedidoRequest crearPedidoRequest) {
+        Pedido pedido = crearPedidoUseCase.execute(id, crearPedidoRequest.mapearADominio());
+        return ResponseEntity.created(URI.create("/restaurantes/" + id + "/pedidos/" + pedido.getId()))
+                .body(HttpResponse.exitoso(new PedidoResponse(pedido)));
     }
 
     @Hidden

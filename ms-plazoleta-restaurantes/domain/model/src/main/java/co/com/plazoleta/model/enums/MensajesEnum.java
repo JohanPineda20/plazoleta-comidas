@@ -29,6 +29,12 @@ public enum MensajesEnum {
 
     //CATEGORIAS
     CATEGORIA_NO_ENCONTRADA("La categoría no se encuentra registrada"),
+
+    //PEDIDOS
+    PLATO_DUPLICADO_EN_PEDIDO("No se puede agregar el mismo plato más de una vez en un pedido"),
+    CLIENTE_YA_TIENE_PEDIDO_EN_PROCESO("El cliente ya tiene un pedido en proceso en este restaurante"),
+    PLATO_NO_PERTENECE_RESTAURANTE("El plato no pertenece al restaurante"),
+    PLATO_INACTIVO("El plato se encuentra inactivo y no puede ser pedido"),
     ;
 
     private final String mensaje;

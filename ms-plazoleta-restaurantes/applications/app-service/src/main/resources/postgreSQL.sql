@@ -8,3 +8,7 @@ ALTER SEQUENCE public.categorias_id_seq RESTART 5;
 CREATE UNIQUE INDEX uk_plato_nombre_categoria_restaurante_activo
 ON platos (LOWER(nombre), categoria_id, restaurante_id)
 WHERE activo = TRUE;
+
+CREATE UNIQUE INDEX uk_pedido_activo_cliente_restaurante
+    ON pedidos (cliente_id, restaurante_id)
+    WHERE estado IN ('PENDIENTE', 'EN_PREPARACION', 'LISTO');
