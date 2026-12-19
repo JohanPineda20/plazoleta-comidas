@@ -59,6 +59,10 @@ public class PedidoRepositoryAdapter implements PedidoRepository {
 
         Page<PedidoEntity> pedidos = pedidoJpaRepository.obtenerPedidosPaginado(estado, restauranteId, pageable);
 
+        if (pedidos.isEmpty()) {
+            return new Pagina<>(List.of(), pedidos.getNumber(), pedidos.getSize(), pedidos.getTotalElements(), pedidos.getTotalPages());
+        }
+
         Set<Long> pedidoIds = pedidos.stream()
                 .map(PedidoEntity::getId)
                 .collect(Collectors.toSet());
