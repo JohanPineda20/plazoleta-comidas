@@ -1,5 +1,7 @@
 package co.com.plazoleta.model.pedido.gateways;
 
+import co.com.plazoleta.model.paginacion.Pagina;
+import co.com.plazoleta.model.paginacion.Paginacion;
 import co.com.plazoleta.model.pedido.Pedido;
 import co.com.plazoleta.model.pedido.PedidoEstadoEnum;
 
@@ -9,4 +11,6 @@ public interface PedidoRepository {
     boolean existePedidoEnProceso(Long clienteId, Long restauranteId, Set<PedidoEstadoEnum> estados);
 
     Pedido guardarPedido(Pedido pedido);
+
+    Pagina<Pedido> obtenerPedidosPaginado(Paginacion paginacion, PedidoEstadoEnum estado, Long restauranteId);
 }

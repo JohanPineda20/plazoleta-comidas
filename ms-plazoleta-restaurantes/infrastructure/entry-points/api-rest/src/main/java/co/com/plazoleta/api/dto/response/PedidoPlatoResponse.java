@@ -4,15 +4,19 @@ import co.com.plazoleta.model.pedido.PedidoPlato;
 
 import lombok.Getter;
 
+import java.math.BigDecimal;
+
 @Getter
 public class PedidoPlatoResponse {
     private Long id;
-    private Long platoId;
     private Integer cantidad;
+    private BigDecimal precio;
+    private Long platoId;
 
     public PedidoPlatoResponse(PedidoPlato pedidoPlato) {
         this.id = pedidoPlato.getId();
-        this.platoId = pedidoPlato.getPlatoId();
         this.cantidad = pedidoPlato.getCantidad();
+        this.precio = pedidoPlato.getPrecio();
+        this.platoId = pedidoPlato.getPlatoId();
     }
 }

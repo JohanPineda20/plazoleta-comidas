@@ -4,15 +4,24 @@ import co.com.plazoleta.jpa.plato.PlatoJpaRepository;
 import co.com.plazoleta.jpa.restaurante.RestauranteJpaRepository;
 import co.com.plazoleta.model.enums.MensajesEnum;
 import co.com.plazoleta.model.excepciones.ConflictoException;
+import co.com.plazoleta.model.paginacion.Pagina;
+import co.com.plazoleta.model.paginacion.Paginacion;
 import co.com.plazoleta.model.pedido.Pedido;
 import co.com.plazoleta.model.pedido.PedidoEstadoEnum;
 import co.com.plazoleta.model.pedido.PedidoPlato;
 import co.com.plazoleta.model.pedido.gateways.PedidoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Repository
 @RequiredArgsConstructor
@@ -42,5 +51,35 @@ public class PedidoRepositoryAdapter implements PedidoRepository {
         } catch (DataIntegrityViolationException _) {
             throw new ConflictoException(MensajesEnum.CLIENTE_YA_TIENE_PEDIDO_EN_PROCESO);
         }
+    }
+
+    @Override
+    public Pagina<Pedido> obtenerPedidosPaginado(Paginacion paginacion, PedidoEstadoEnum estado, Long restauranteId) {
+        Pageable pageable = PageRequest.of(paginacion.pagina(), paginacion.tamano(), Sort.Direction.ASC, "fecha", "id");
+
+        Page<PedidoEntity> pedidos = pedidoJpaRepository.obtenerPedidosPaginado(estado, restauranteId, pageable);
+
+        Set<Long> pedidoIds = pedidos.stream()
+                .map(PedidoEntity::getId)
+                .collect(Collectors.toSet());
+        Map<Long, List<PedidoPlato>> pedidoPlatos = pedidoJpaRepository.findAllByPedidoIdIn(pedidoIds).stream()
+                .collect(Collectors.groupingBy(
+                        pp -> pp.getPedido().getId(),
+                        Collectors.mapping(
+                                PedidoPlatoEntity::convertirADominio,
+                                Collectors.toList()
+                        )
+                ));
+
+        List<Pedido> pedidosConPlatos = pedidos.stream()
+                .map(pedidoEntity -> pedidoEntity.convertirADominio(pedidoPlatos))
+                .toList();
+        return new Pagina<>(
+                pedidosConPlatos,
+                pedidos.getNumber(),
+                pedidos.getSize(),
+                pedidos.getTotalElements(),
+                pedidos.getTotalPages()
+        );
     }
 }

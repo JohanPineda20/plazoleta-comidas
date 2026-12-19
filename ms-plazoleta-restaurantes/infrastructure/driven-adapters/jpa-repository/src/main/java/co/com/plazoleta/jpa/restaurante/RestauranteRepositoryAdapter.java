@@ -65,11 +65,17 @@ public class RestauranteRepositoryAdapter implements RestauranteRepository {
     }
 
     @Override
+    public Optional<Long> obtenerRestauranteIdPorEmpleado(Long empleadoId) {
+        return restauranteEmpleadoJpaRepository.findByEmpleadoId(empleadoId)
+                .map(RestauranteEmpleadoEntity::getRestaurante)
+                .map(RestauranteEntity::getId);
+    }
+
+    @Override
     public Pagina<RestauranteListado> obtenerRestauranteListadoPaginado(Paginacion paginacion) {
         Pageable pageable = PageRequest.of(paginacion.pagina(), paginacion.tamano(), Sort.Direction.ASC, "nombre");
         Page<RestauranteListadoProjection> restauranteListadoPaginado = restauranteJpaRepository.findAllBy(pageable);
-        List<RestauranteListado> restauranteListado = restauranteListadoPaginado.getContent()
-                .stream()
+        List<RestauranteListado> restauranteListado = restauranteListadoPaginado.stream()
                 .map(RestauranteListadoProjection::convertirADominio)
                 .toList();
         return new Pagina<>(

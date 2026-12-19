@@ -6,9 +6,8 @@ import co.com.plazoleta.model.paginacion.Pagina;
 import co.com.plazoleta.model.paginacion.Paginacion;
 import co.com.plazoleta.model.plato.PlatoDetalle;
 import co.com.plazoleta.model.plato.gateways.PlatoRepository;
-import co.com.plazoleta.model.restaurante.RestauranteListado;
 import co.com.plazoleta.model.restaurante.gateways.RestauranteRepository;
-import co.com.plazoleta.usecase.plato.ListarPlatosDeRestauranteUseCase;
+import co.com.plazoleta.usecase.plato.ListarPlatosPorRestauranteUseCase;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -23,7 +22,7 @@ import static org.mockito.Mockito.*;
 
 
 @ExtendWith(MockitoExtension.class)
-class ListarPlatosDeRestauranteUseCaseTest {
+class ListarPlatosPorRestauranteUseCaseTest {
 
     @Mock
     private RestauranteRepository restauranteRepository;
@@ -32,7 +31,7 @@ class ListarPlatosDeRestauranteUseCaseTest {
     private PlatoRepository platoRepository;
 
     @InjectMocks
-    private ListarPlatosDeRestauranteUseCase listarPlatosDeRestaurantesUseCase;
+    private ListarPlatosPorRestauranteUseCase listarPlatosDeRestaurantesUseCase;
 
     private Long id = 1L;
     private final Paginacion paginacion = new Paginacion(0, 10);
@@ -42,13 +41,13 @@ class ListarPlatosDeRestauranteUseCaseTest {
         List<PlatoDetalle> platos = Collections.singletonList(new PlatoDetalle());
         var resultadoEsperado = new Pagina<>(platos, paginacion.pagina(), paginacion.tamano(), platos.size(), platos.size());
         when(restauranteRepository.existeRestaurantePorId(id)).thenReturn(true);
-        when(platoRepository.obtenerPlatosDeRestaurantePaginado(id, paginacion, id)).thenReturn(resultadoEsperado);
+        when(platoRepository.obtenerPlatosPorRestaurantePaginado(id, paginacion, id)).thenReturn(resultadoEsperado);
 
         var resultado = listarPlatosDeRestaurantesUseCase.execute(id, paginacion, id);
 
         assertSame(resultadoEsperado, resultado);
         assertEquals(1, resultado.contenido().size());
-        verify(platoRepository).obtenerPlatosDeRestaurantePaginado(id, paginacion, id);
+        verify(platoRepository).obtenerPlatosPorRestaurantePaginado(id, paginacion, id);
     }
 
     @Test
@@ -56,13 +55,13 @@ class ListarPlatosDeRestauranteUseCaseTest {
         List<PlatoDetalle> platos = Collections.emptyList();
         var paginaVacia = new Pagina<>(platos, paginacion.pagina(), paginacion.tamano(), 0, 0);
         when(restauranteRepository.existeRestaurantePorId(id)).thenReturn(true);
-        when(platoRepository.obtenerPlatosDeRestaurantePaginado(id, paginacion, id)).thenReturn(paginaVacia);
+        when(platoRepository.obtenerPlatosPorRestaurantePaginado(id, paginacion, id)).thenReturn(paginaVacia);
 
         var resultado = listarPlatosDeRestaurantesUseCase.execute(id, paginacion, id);
 
         assertSame(paginaVacia, resultado);
         assertTrue(resultado.contenido().isEmpty());
-        verify(platoRepository).obtenerPlatosDeRestaurantePaginado(id, paginacion, id);
+        verify(platoRepository).obtenerPlatosPorRestaurantePaginado(id, paginacion, id);
     }
 
     @Test

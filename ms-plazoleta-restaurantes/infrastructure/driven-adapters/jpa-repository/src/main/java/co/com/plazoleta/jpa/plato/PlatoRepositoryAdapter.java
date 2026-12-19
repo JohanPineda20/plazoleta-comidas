@@ -72,12 +72,12 @@ public class PlatoRepositoryAdapter implements PlatoRepository {
     }
 
     @Override
-    public Pagina<PlatoDetalle> obtenerPlatosDeRestaurantePaginado(Long restauranteId, Paginacion paginacion, Long categoriaId) {
+    public Pagina<PlatoDetalle> obtenerPlatosPorRestaurantePaginado(Long restauranteId, Paginacion paginacion, Long categoriaId) {
         Pageable pageable = PageRequest.of(paginacion.pagina(), paginacion.tamano(), Sort.by("id").ascending());
 
         Page<PlatoEntity> paginaJpa = platoJpaRepository.obtenerPlatosDeRestaurantePaginados(restauranteId, categoriaId, pageable);
 
-        List<PlatoDetalle> platos = paginaJpa.getContent().stream()
+        List<PlatoDetalle> platos = paginaJpa.stream()
                 .map(PlatoEntity::convertirAPlatoDetalle)
                 .toList();
 

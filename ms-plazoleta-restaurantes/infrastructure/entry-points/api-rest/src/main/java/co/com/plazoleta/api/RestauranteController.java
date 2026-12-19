@@ -16,7 +16,7 @@ import co.com.plazoleta.model.restaurante.RestauranteDetalle;
 import co.com.plazoleta.model.restaurante.RestauranteListado;
 import co.com.plazoleta.usecase.pedido.CrearPedidoUseCase;
 import co.com.plazoleta.usecase.plato.CrearPlatoUseCase;
-import co.com.plazoleta.usecase.plato.ListarPlatosDeRestauranteUseCase;
+import co.com.plazoleta.usecase.plato.ListarPlatosPorRestauranteUseCase;
 import co.com.plazoleta.usecase.restaurante.CrearEmpleadoUseCase;
 import co.com.plazoleta.usecase.restaurante.CrearRestauranteUseCase;
 import co.com.plazoleta.usecase.restaurante.ListarRestaurantesUseCase;
@@ -45,7 +45,7 @@ public class RestauranteController {
     private final CrearPlatoUseCase crearPlatoUseCase;
     private final CrearEmpleadoUseCase crearEmpleadoUseCase;
     private final ListarRestaurantesUseCase listarRestaurantesUseCase;
-    private final ListarPlatosDeRestauranteUseCase listarPlatosDeRestauranteUseCase;
+    private final ListarPlatosPorRestauranteUseCase listarPlatosPorRestauranteUseCase;
     private final CrearPedidoUseCase crearPedidoUseCase;
 
     @Operation(
@@ -114,7 +114,7 @@ public class RestauranteController {
                                                                                        @RequestParam(name = "pagina", defaultValue = "0") int pagina,
                                                                                        @RequestParam(name = "tamano", defaultValue = "20") int tamano,
                                                                                        @RequestParam(name = "categoriaId", required = false) Long categoriaId) {
-        Pagina<PlatoDetalle> paginaPlatos = listarPlatosDeRestauranteUseCase.execute(id, new Paginacion(pagina, tamano), categoriaId);
+        Pagina<PlatoDetalle> paginaPlatos = listarPlatosPorRestauranteUseCase.execute(id, new Paginacion(pagina, tamano), categoriaId);
         return ResponseEntity.ok().body(
                 HttpResponse.exitoso(paginaPlatos.mapear(PlatoResponse::new))
         );
