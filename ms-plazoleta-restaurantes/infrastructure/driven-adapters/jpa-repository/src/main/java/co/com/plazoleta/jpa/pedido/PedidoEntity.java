@@ -17,6 +17,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @Getter
 @Setter
@@ -66,6 +67,11 @@ public class PedidoEntity {
                 .map(PedidoPlatoEntity::convertirADominio)
                 .toList();
         return new Pedido(id, estado, fecha, pedidoPlatos,
+                restaurante.getId(), empleadoId, clienteId);
+    }
+
+    public Pedido convertirADominio(Map<Long, List<PedidoPlato>> pedidoPlatosMap) {
+        return new Pedido(id, estado, fecha, pedidoPlatosMap.getOrDefault(id, List.of()),
                 restaurante.getId(), empleadoId, clienteId);
     }
 }

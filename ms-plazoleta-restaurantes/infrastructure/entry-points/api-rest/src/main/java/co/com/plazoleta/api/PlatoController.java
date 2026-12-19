@@ -1,7 +1,6 @@
 package co.com.plazoleta.api;
 
 import co.com.plazoleta.api.dto.request.ActualizarPlatoRequest;
-import co.com.plazoleta.api.dto.response.HttpResponse;
 import co.com.plazoleta.usecase.plato.ActualizarPlatoUseCase;
 import co.com.plazoleta.usecase.plato.CambiarEstadoPlatoUseCase;
 import io.swagger.v3.oas.annotations.Operation;

@@ -15,7 +15,7 @@ public interface PlatoRepository {
 
     void actualizarPlato(PlatoConPropietario plato);
 
-    Pagina<PlatoDetalle> obtenerPlatosDeRestaurantePaginado(Long restauranteId, Paginacion paginacion, Long categoriaId);
+    Pagina<PlatoDetalle> obtenerPlatosPorRestaurantePaginado(Long restauranteId, Paginacion paginacion, Long categoriaId);
 
     List<Plato> obtenerPlatosPorIds(Set<Long> platoIds);
 }

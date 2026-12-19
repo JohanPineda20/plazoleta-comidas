@@ -6,12 +6,11 @@ import co.com.plazoleta.model.paginacion.Pagina;
 import co.com.plazoleta.model.paginacion.Paginacion;
 import co.com.plazoleta.model.plato.PlatoDetalle;
 import co.com.plazoleta.model.plato.gateways.PlatoRepository;
-import co.com.plazoleta.model.restaurante.RestauranteListado;
 import co.com.plazoleta.model.restaurante.gateways.RestauranteRepository;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
-public class ListarPlatosDeRestauranteUseCase {
+public class ListarPlatosPorRestauranteUseCase {
 
     private final RestauranteRepository restauranteRepository;
     private final PlatoRepository platoRepository;
@@ -20,6 +19,6 @@ public class ListarPlatosDeRestauranteUseCase {
         if (!restauranteRepository.existeRestaurantePorId(restauranteId)) {
             throw new NoEncontradoException(MensajesEnum.RESTAURANTE_NO_ENCONTRADO);
         }
-        return platoRepository.obtenerPlatosDeRestaurantePaginado(restauranteId, paginacion, categoriaId);
+        return platoRepository.obtenerPlatosPorRestaurantePaginado(restauranteId, paginacion, categoriaId);
     }
 }
