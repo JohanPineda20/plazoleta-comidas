@@ -7,10 +7,17 @@ import co.com.plazoleta.model.paginacion.Paginacion;
 import co.com.plazoleta.model.pedido.Pedido;
 import co.com.plazoleta.model.pedido.PedidoEstadoEnum;
 import co.com.plazoleta.usecase.pedido.ListarPedidoPorUsuarioAutenticadoUseCase;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+@Tag(name = "Pedidos", description = "Operaciones relacionadas con la gestión de pedidos")
 @RestController
 @RequestMapping(value = "/v1/pedidos", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
@@ -18,6 +25,32 @@ public class PedidoController {
 
     private final ListarPedidoPorUsuarioAutenticadoUseCase listarPedidoPorUsuarioAutenticadoUseCase;
 
+    @Operation(
+            summary = "Obtener una lista de pedidos paginada para el usuario autenticado",
+            description = "Obtiene una lista de pedidos paginada para el usuario autenticado. La lista puede estar vacía. Puede especificar el número de página y el tamaño de la página mediante los parámetros de consulta 'pagina' y 'tamano' y filtrar por estado",
+            operationId = "listarPedidosPorUsuarioAutenticado"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Lista de pedidos obtenida exitosamente"
+    )
+    @ApiResponse(
+            responseCode = "401",
+            description = "Necesita autenticación para acceder a este recurso",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "403",
+            description = "Necesita permisos de empleado para listar pedidos",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @PreAuthorize("hasAuthority('Empleado')")
     @GetMapping
     public HttpResponse<Pagina<PedidoResponse>> listarPedidosPorUsuarioAutenticado(@RequestParam(name = "pagina", defaultValue = "0") int pagina,
                                                                                    @RequestParam(name = "tamano", defaultValue = "10") int tamano,
