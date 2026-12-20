@@ -7,7 +7,6 @@ import co.com.plazoleta.model.paginacion.Paginacion;
 import co.com.plazoleta.model.pedido.Pedido;
 import co.com.plazoleta.model.pedido.PedidoEstadoEnum;
 import co.com.plazoleta.model.pedido.gateways.PedidoRepository;
-import co.com.plazoleta.model.plato.PlatoDetalle;
 import co.com.plazoleta.model.restaurante.gateways.RestauranteRepository;
 import co.com.plazoleta.model.usuario.UsuarioAutenticado;
 import co.com.plazoleta.model.usuario.gateways.AutenticadorGateway;

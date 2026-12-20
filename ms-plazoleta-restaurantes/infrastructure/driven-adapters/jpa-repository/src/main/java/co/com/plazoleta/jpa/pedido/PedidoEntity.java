@@ -37,11 +37,13 @@ public class PedidoEntity {
     @Column(nullable = false, length = 20)
     private PedidoEstadoEnum estado;
 
-    @Column(updatable = false)
-    private Long empleadoId;
-
     @Column(nullable = false, updatable = false)
     private Long clienteId;
+
+    private Long empleadoId;
+
+    @Version
+    private Long version;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(nullable = false, updatable = false)
@@ -72,6 +74,11 @@ public class PedidoEntity {
 
     public Pedido convertirADominio(Map<Long, List<PedidoPlato>> pedidoPlatosMap) {
         return new Pedido(id, estado, fecha, pedidoPlatosMap.getOrDefault(id, List.of()),
+                restaurante.getId(), empleadoId, clienteId);
+    }
+
+    public Pedido convertirADominioSinPlatos() {
+        return new Pedido(id, estado, fecha, List.of(),
                 restaurante.getId(), empleadoId, clienteId);
     }
 }
