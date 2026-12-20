@@ -5,6 +5,7 @@ import co.com.plazoleta.model.paginacion.Paginacion;
 import co.com.plazoleta.model.pedido.Pedido;
 import co.com.plazoleta.model.pedido.PedidoEstadoEnum;
 
+import java.util.Optional;
 import java.util.Set;
 
 public interface PedidoRepository {
@@ -13,4 +14,8 @@ public interface PedidoRepository {
     Pedido guardarPedido(Pedido pedido);
 
     Pagina<Pedido> obtenerPedidosPaginado(Paginacion paginacion, PedidoEstadoEnum estado, Long restauranteId);
+
+    Optional<Pedido> obtenerPedidoPorId(Long pedidoId);
+
+    void actualizarPedido(Pedido pedido);
 }

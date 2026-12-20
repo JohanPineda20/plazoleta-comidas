@@ -36,6 +36,9 @@ public enum MensajesEnum {
     CLIENTE_YA_TIENE_PEDIDO_EN_PROCESO("El cliente ya tiene un pedido en proceso en este restaurante"),
     PLATO_NO_PERTENECE_RESTAURANTE("El plato no pertenece al restaurante"),
     PLATO_INACTIVO("El plato se encuentra inactivo y no puede ser pedido"),
+    PEDIDO_NO_ENCONTRADO("El pedido no se encuentra registrado"),
+    PEDIDO_NO_PENDIENTE("El pedido no se encuentra en estado pendiente"),
+    PEDIDO_YA_FUE_ACTUALIZADO("El pedido ya fue actualizado por otro usuario, intente nuevamente")
     ;
 
     private final String mensaje;

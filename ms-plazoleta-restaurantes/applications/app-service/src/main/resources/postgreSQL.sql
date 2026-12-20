@@ -12,3 +12,11 @@ WHERE activo = TRUE;
 CREATE UNIQUE INDEX uk_pedido_activo_cliente_restaurante
     ON pedidos (cliente_id, restaurante_id)
     WHERE estado IN ('PENDIENTE', 'EN_PREPARACION', 'LISTO');
+
+ALTER TABLE pedidos
+ADD CONSTRAINT pedidos_estado_empleado_check
+CHECK (
+    (estado IN ('PENDIENTE', 'CANCELADO') AND empleado_id IS NULL)
+    OR
+    (estado IN ('EN_PREPARACION', 'LISTO', 'ENTREGADO') AND empleado_id IS NOT NULL)
+);

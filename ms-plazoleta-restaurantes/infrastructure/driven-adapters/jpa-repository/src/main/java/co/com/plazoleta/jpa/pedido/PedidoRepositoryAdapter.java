@@ -16,10 +16,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -62,6 +64,7 @@ public class PedidoRepositoryAdapter implements PedidoRepository {
         Set<Long> pedidoIds = pedidos.stream()
                 .map(PedidoEntity::getId)
                 .collect(Collectors.toSet());
+
         Map<Long, List<PedidoPlato>> pedidoPlatos = pedidoJpaRepository.findAllByPedidoIdIn(pedidoIds).stream()
                 .collect(Collectors.groupingBy(
                         pp -> pp.getPedido().getId(),
@@ -74,6 +77,7 @@ public class PedidoRepositoryAdapter implements PedidoRepository {
         List<Pedido> pedidosConPlatos = pedidos.stream()
                 .map(pedidoEntity -> pedidoEntity.convertirADominio(pedidoPlatos))
                 .toList();
+
         return new Pagina<>(
                 pedidosConPlatos,
                 pedidos.getNumber(),
@@ -81,5 +85,26 @@ public class PedidoRepositoryAdapter implements PedidoRepository {
                 pedidos.getTotalElements(),
                 pedidos.getTotalPages()
         );
+    }
+
+    @Override
+    public Optional<Pedido> obtenerPedidoPorId(Long pedidoId) {
+        return pedidoJpaRepository.findById(pedidoId)
+                .map(PedidoEntity::convertirADominioSinPlatos);
+    }
+
+    @Override
+    public void actualizarPedido(Pedido pedido) {
+        PedidoEntity pedidoEntity = pedidoJpaRepository.findById(pedido.getId())
+                .orElseThrow(() -> new ConflictoException(MensajesEnum.PEDIDO_NO_ENCONTRADO));
+
+        pedidoEntity.setEmpleadoId(pedido.getEmpleadoId());
+        pedidoEntity.setEstado(pedido.getEstado());
+
+        try {
+            pedidoJpaRepository.saveAndFlush(pedidoEntity);
+        } catch (ObjectOptimisticLockingFailureException _) {
+            throw new ConflictoException(MensajesEnum.PEDIDO_YA_FUE_ACTUALIZADO);
+        }
     }
 }
