@@ -63,6 +63,47 @@ public class PedidoController {
 
     }
 
+    @Operation(
+            summary = "Asignar un pedido a un empleado",
+            description = "Asigna un pedido a un empleado autenticado validando que el pedido exista, pertenezca al restaurante del empleado y que esté en estado pendiente",
+            operationId = "asignarPedido"
+    )
+    @ApiResponse(
+            responseCode = "204",
+            description = "Pedido asignado exitosamente sin contenido en la respuesta"
+    )
+    @ApiResponse(
+            responseCode = "401",
+            description = "Necesita autenticación para acceder a este recurso",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "403",
+            description = "Necesita ser empleado del restaurante del pedido para asignarlo",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "404",
+            description = "Pedido no encontrado",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "409",
+            description = "El pedido no puede ser asignado porque no está en estado pendiente o ya fue asignado a otro empleado",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
     @PreAuthorize("hasAuthority('Empleado')")
     @PatchMapping("/{id}")
     public ResponseEntity<Void> asignarPedido(@PathVariable("id") Long id) {
