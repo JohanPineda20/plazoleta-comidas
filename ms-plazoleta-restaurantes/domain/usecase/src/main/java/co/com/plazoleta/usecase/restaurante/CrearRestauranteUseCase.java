@@ -16,8 +16,7 @@ public class CrearRestauranteUseCase {
     private final PersistirRestauranteUseCase persistirRestauranteUseCase;
 
     public RestauranteDetalle execute(Restaurante restaurante) {
-        var propietario = usuarioGateway.obtenerUsuarioPorId(restaurante.getPropietarioId())
-                .orElseThrow(() -> new NoEncontradoException(MensajesEnum.USUARIO_NO_ENCONTRADO));
+        var propietario = usuarioGateway.obtenerUsuarioPorIdOError(restaurante.getPropietarioId());
 
         if (!propietario.tieneRol(RolEnum.PROPIETARIO)) {
             throw new ConflictoException(MensajesEnum.USUARIO_NO_ES_PROPIETARIO);

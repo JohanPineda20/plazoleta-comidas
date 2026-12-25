@@ -37,6 +37,9 @@ public class PedidoEntity {
     @Column(nullable = false, length = 20)
     private PedidoEstadoEnum estado;
 
+    @Column(length = 6)
+    private String pin;
+
     @Column(nullable = false, updatable = false)
     private Long clienteId;
 
@@ -78,7 +81,7 @@ public class PedidoEntity {
     }
 
     public Pedido convertirADominioSinPlatos() {
-        return new Pedido(id, estado, fecha, List.of(),
+        return new Pedido(id, estado, fecha, pin,
                 restaurante.getId(), empleadoId, clienteId);
     }
 }

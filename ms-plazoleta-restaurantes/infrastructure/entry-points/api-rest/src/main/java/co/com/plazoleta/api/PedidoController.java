@@ -8,17 +8,20 @@ import co.com.plazoleta.model.pedido.Pedido;
 import co.com.plazoleta.model.pedido.PedidoEstadoEnum;
 import co.com.plazoleta.usecase.pedido.AsignarPedidoUseCase;
 import co.com.plazoleta.usecase.pedido.ListarPedidoPorUsuarioAutenticadoUseCase;
+import co.com.plazoleta.usecase.pedido.PedidoListoUseCase;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+@Slf4j
 @Tag(name = "Pedidos", description = "Operaciones relacionadas con la gestión de pedidos")
 @RestController
 @RequestMapping(value = "/v1/pedidos", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -27,6 +30,7 @@ public class PedidoController {
 
     private final ListarPedidoPorUsuarioAutenticadoUseCase listarPedidoPorUsuarioAutenticadoUseCase;
     private final AsignarPedidoUseCase asignarPedidoUseCase;
+    private final PedidoListoUseCase pedidoListoUseCase;
 
     @Operation(
             summary = "Obtener una lista de pedidos paginada para el usuario autenticado",
@@ -111,4 +115,10 @@ public class PedidoController {
         return ResponseEntity.noContent().build();
     }
 
+    @PreAuthorize("hasAuthority('Empleado')")
+    @PatchMapping("/{id}/listo")
+    public ResponseEntity<Void> marcarPedidoComoListo(@PathVariable("id") Long id) {
+        pedidoListoUseCase.execute(id);
+        return ResponseEntity.noContent().build();
+    }
 }
