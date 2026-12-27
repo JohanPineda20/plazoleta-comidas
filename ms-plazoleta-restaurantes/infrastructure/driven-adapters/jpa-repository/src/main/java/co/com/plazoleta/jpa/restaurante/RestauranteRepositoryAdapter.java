@@ -72,6 +72,11 @@ public class RestauranteRepositoryAdapter implements RestauranteRepository {
     }
 
     @Override
+    public boolean existeEmpleadoEnRestaurante(Long restauranteId, Long empleadoId) {
+        return restauranteEmpleadoJpaRepository.existsByRestauranteIdAndEmpleadoId(restauranteId, empleadoId);
+    }
+
+    @Override
     public Pagina<RestauranteListado> obtenerRestauranteListadoPaginado(Paginacion paginacion) {
         Pageable pageable = PageRequest.of(paginacion.pagina(), paginacion.tamano(), Sort.Direction.ASC, "nombre");
         Page<RestauranteListadoProjection> restauranteListadoPaginado = restauranteJpaRepository.findAllBy(pageable);

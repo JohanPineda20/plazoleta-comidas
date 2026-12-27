@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Getter
@@ -25,6 +26,7 @@ public class Pedido {
     private Long restauranteId;
     private Long empleadoId;
     private Long clienteId;
+    private Instant fechaEntrega;
 
     public Pedido(Long clienteId, Long restauranteId, List<PedidoPlato> platos) {
         this.clienteId = clienteId;
@@ -80,5 +82,16 @@ public class Pedido {
 
         this.pin = pin;
         this.estado = PedidoEstadoEnum.LISTO;
+    }
+
+    public void entregar(String pin) {
+        if (this.estado != PedidoEstadoEnum.LISTO) {
+            throw new ConflictoException(MensajesEnum.PEDIDO_NO_ESTA_LISTO);
+        }
+        if (this.pin == null || !this.pin.equals(pin)) {
+            throw new ConflictoException(MensajesEnum.PIN_SEGURIDAD_INVALIDO);
+        }
+        this.estado = PedidoEstadoEnum.ENTREGADO;
+        this.fechaEntrega = Instant.now();
     }
 }

@@ -45,6 +45,8 @@ public class PedidoEntity {
 
     private Long empleadoId;
 
+    private Instant fechaEntrega;
+
     @Version
     private Long version;
 

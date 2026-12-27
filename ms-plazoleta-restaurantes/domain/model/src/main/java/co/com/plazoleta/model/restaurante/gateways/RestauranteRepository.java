@@ -24,6 +24,8 @@ public interface RestauranteRepository {
 
     Optional<Long> obtenerRestauranteIdPorEmpleado(Long empleadoId);
 
+    boolean existeEmpleadoEnRestaurante(Long restauranteId, Long empleadoId);
+
     default Restaurante obtenerPorIdOError(Long restauranteId) {
         return obtenerRestaurantePorId(restauranteId)
                 .orElseThrow(() -> new NoEncontradoException(MensajesEnum.RESTAURANTE_NO_ENCONTRADO));
