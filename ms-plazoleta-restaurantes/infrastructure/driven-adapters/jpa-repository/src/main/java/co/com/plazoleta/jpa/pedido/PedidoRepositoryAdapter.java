@@ -105,6 +105,7 @@ public class PedidoRepositoryAdapter implements PedidoRepository {
         pedidoEntity.setEmpleadoId(pedido.getEmpleadoId());
         pedidoEntity.setEstado(pedido.getEstado());
         pedidoEntity.setPin(pedido.getPin());
+        pedidoEntity.setFechaEntrega(pedido.getFechaEntrega());
 
         try {
             pedidoJpaRepository.saveAndFlush(pedidoEntity);

@@ -6,4 +6,6 @@ import java.util.Optional;
 
 public interface RestauranteEmpleadoJpaRepository extends JpaRepository<RestauranteEmpleadoEntity, Long> {
     Optional<RestauranteEmpleadoEntity> findByEmpleadoId(Long empleadoId);
+
+    boolean existsByRestauranteIdAndEmpleadoId(Long restauranteId, Long empleadoId);
 }

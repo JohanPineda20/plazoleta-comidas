@@ -41,6 +41,8 @@ public enum MensajesEnum {
     PEDIDO_YA_FUE_ACTUALIZADO("El pedido ya fue actualizado por otro usuario, intente nuevamente"),
     PEDIDO_NO_EN_PREPARACION("El pedido no se encuentra en estado en preparación"),
     PEDIDO_NO_ASIGNADO_EMPLEADO("El pedido no está asignado al empleado"),
+    PEDIDO_NO_ESTA_LISTO("El pedido no está en estado listo"),
+    PIN_SEGURIDAD_INVALIDO("El pin de seguridad es inválido"),
 
     //NOTIFICACIONES
     PEDIDO_LISTO("El pedido está listo su pin de seguridad es: %s"),

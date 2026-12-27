@@ -1,5 +1,6 @@
 package co.com.plazoleta.api;
 
+import co.com.plazoleta.api.dto.request.EntregarPedidoRequest;
 import co.com.plazoleta.api.dto.response.HttpResponse;
 import co.com.plazoleta.api.dto.response.PedidoResponse;
 import co.com.plazoleta.model.paginacion.Pagina;
@@ -7,6 +8,7 @@ import co.com.plazoleta.model.paginacion.Paginacion;
 import co.com.plazoleta.model.pedido.Pedido;
 import co.com.plazoleta.model.pedido.PedidoEstadoEnum;
 import co.com.plazoleta.usecase.pedido.AsignarPedidoUseCase;
+import co.com.plazoleta.usecase.pedido.EntregarPedidoUseCase;
 import co.com.plazoleta.usecase.pedido.ListarPedidoPorUsuarioAutenticadoUseCase;
 import co.com.plazoleta.usecase.pedido.PedidoListoUseCase;
 import io.swagger.v3.oas.annotations.Operation;
@@ -15,13 +17,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-@Slf4j
 @Tag(name = "Pedidos", description = "Operaciones relacionadas con la gestión de pedidos")
 @RestController
 @RequestMapping(value = "/v1/pedidos", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -31,6 +31,7 @@ public class PedidoController {
     private final ListarPedidoPorUsuarioAutenticadoUseCase listarPedidoPorUsuarioAutenticadoUseCase;
     private final AsignarPedidoUseCase asignarPedidoUseCase;
     private final PedidoListoUseCase pedidoListoUseCase;
+    private final EntregarPedidoUseCase entregarPedidoUseCase;
 
     @Operation(
             summary = "Obtener una lista de pedidos paginada para el usuario autenticado",
@@ -115,10 +116,100 @@ public class PedidoController {
         return ResponseEntity.noContent().build();
     }
 
+    @Operation(
+            summary = "Marcar un pedido como listo",
+            description = "Marca un pedido como listo validando que el pedido exista, pertenezca al empleado autenticado y que esté en estado en preparacion",
+            operationId = "marcarPedidoComoListo"
+    )
+    @ApiResponse(
+            responseCode = "204",
+            description = "Pedido marcado como listo exitosamente sin contenido en la respuesta"
+    )
+    @ApiResponse(
+            responseCode = "401",
+            description = "Necesita autenticación para acceder a este recurso",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "403",
+            description = "Necesita ser empleado del pedido para marcarlo como listo",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "404",
+            description = "Pedido no encontrado",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "409",
+            description = "El pedido no puede ser marcado como listo porque no está en estado en preparacion o ya fue marcado como listo",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
     @PreAuthorize("hasAuthority('Empleado')")
     @PatchMapping("/{id}/listo")
     public ResponseEntity<Void> marcarPedidoComoListo(@PathVariable("id") Long id) {
         pedidoListoUseCase.execute(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @Operation(
+            summary = "Entregar un pedido al cliente",
+            description = "Entrega un pedido al cliente validando que el pedido exista, pertenezca al restaurante del empleado autenticado, esté en estado listo y que el pin proporcionado sea correcto",
+            operationId = "entregarPedido"
+    )
+    @ApiResponse(
+            responseCode = "204",
+            description = "Pedido entregado exitosamente sin contenido en la respuesta"
+    )
+    @ApiResponse(
+            responseCode = "401",
+            description = "Necesita autenticación para acceder a este recurso",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "403",
+            description = "Necesita ser empleado del restaurante del pedido para entregarlo",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "404",
+            description = "Pedido no encontrado",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "409",
+            description = "El pedido no puede ser entregado porque no está en estado listo, el pin es incorrecto o ya fue entregado",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @PreAuthorize("hasAuthority('Empleado')")
+    @PatchMapping("/{id}/entregar")
+    public ResponseEntity<Void> entregarPedido(@PathVariable("id") Long id,
+                                               @RequestBody EntregarPedidoRequest request) {
+        entregarPedidoUseCase.execute(id, request.pin());
         return ResponseEntity.noContent().build();
     }
 }
