@@ -7,10 +7,7 @@ import co.com.plazoleta.model.paginacion.Pagina;
 import co.com.plazoleta.model.paginacion.Paginacion;
 import co.com.plazoleta.model.pedido.Pedido;
 import co.com.plazoleta.model.pedido.PedidoEstadoEnum;
-import co.com.plazoleta.usecase.pedido.AsignarPedidoUseCase;
-import co.com.plazoleta.usecase.pedido.EntregarPedidoUseCase;
-import co.com.plazoleta.usecase.pedido.ListarPedidoPorUsuarioAutenticadoUseCase;
-import co.com.plazoleta.usecase.pedido.PedidoListoUseCase;
+import co.com.plazoleta.usecase.pedido.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -32,6 +29,7 @@ public class PedidoController {
     private final AsignarPedidoUseCase asignarPedidoUseCase;
     private final PedidoListoUseCase pedidoListoUseCase;
     private final EntregarPedidoUseCase entregarPedidoUseCase;
+    private final CancelarPedidoUseCase cancelarPedidoUseCase;
 
     @Operation(
             summary = "Obtener una lista de pedidos paginada para el usuario autenticado",
@@ -210,6 +208,54 @@ public class PedidoController {
     public ResponseEntity<Void> entregarPedido(@PathVariable("id") Long id,
                                                @RequestBody EntregarPedidoRequest request) {
         entregarPedidoUseCase.execute(id, request.pin());
+        return ResponseEntity.noContent().build();
+    }
+
+    @Operation(
+            summary = "Cancelar un pedido",
+            description = "Cancela un pedido validando que el pedido exista, esté en estado pendiente y el cliente autenticado sea el dueño del pedido",
+            operationId = "cancelarPedido"
+    )
+    @ApiResponse(
+            responseCode = "204",
+            description = "Pedido cancelado exitosamente sin contenido en la respuesta"
+    )
+    @ApiResponse(
+            responseCode = "401",
+            description = "Necesita autenticación para acceder a este recurso",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "403",
+            description = "Necesita ser cliente del pedido para cancelarlo",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "404",
+            description = "Pedido no encontrado",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @ApiResponse(
+            responseCode = "409",
+            description = "El pedido no puede ser cancelado porque no está en estado pendiente o ya fue cancelado",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(ref = "#/components/schemas/RespuestaError")
+            )
+    )
+    @PreAuthorize("hasAuthority('Cliente')")
+    @PatchMapping("/{id}/cancelar")
+    public ResponseEntity<Void> cancelarPedido(@PathVariable("id") Long id) {
+        cancelarPedidoUseCase.execute(id);
         return ResponseEntity.noContent().build();
     }
 }

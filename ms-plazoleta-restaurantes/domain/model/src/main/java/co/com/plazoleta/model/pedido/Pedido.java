@@ -94,4 +94,14 @@ public class Pedido {
         this.estado = PedidoEstadoEnum.ENTREGADO;
         this.fechaEntrega = Instant.now();
     }
+
+    public void cancelar(Long clienteId) {
+        if (!this.clienteId.equals(clienteId)) {
+            throw new NoEncontradoException(MensajesEnum.PEDIDO_NO_ENCONTRADO);
+        }
+        if (this.estado != PedidoEstadoEnum.PENDIENTE) {
+            throw new ConflictoException(MensajesEnum.PEDIDO_NO_PENDIENTE);
+        }
+        this.estado = PedidoEstadoEnum.CANCELADO;
+    }
 }
