@@ -1,8 +1,6 @@
 package co.com.plazoleta.domainevents.suscriptor;
 
-import co.com.plazoleta.model.enums.MensajesEnum;
 import co.com.plazoleta.model.eventos.NotificacionEvento;
-import co.com.plazoleta.model.excepciones.NoEncontradoException;
 import co.com.plazoleta.model.notificacion.gateways.NotificacionGateway;
 import co.com.plazoleta.model.usuario.Usuario;
 import co.com.plazoleta.model.usuario.gateways.UsuarioGateway;

@@ -54,7 +54,7 @@ class CrearRestauranteUseCaseTest {
                 .id(propietarioId)
                 .rolId(RolEnum.PROPIETARIO.getId())
                 .build();
-        when(usuarioGateway.obtenerUsuarioPorId(propietarioId)).thenReturn(Optional.of(usuario));
+        when(usuarioGateway.obtenerUsuarioPorIdOError(propietarioId)).thenReturn(usuario);
         when(persistirRestauranteUseCase.execute(any(Restaurante.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
@@ -62,14 +62,14 @@ class CrearRestauranteUseCaseTest {
 
         assertNotNull(restauranteCreado);
         assertEquals(propietarioId, restauranteCreado.getPropietario().getId());
-        verify(usuarioGateway).obtenerUsuarioPorId(propietarioId);
+        verify(usuarioGateway).obtenerUsuarioPorIdOError(propietarioId);
         verify(persistirRestauranteUseCase).execute(any(Restaurante.class));
     }
 
     @Test
     void crearRestaurante_debeLanzarNoEncontradoException_cuandoUsuarioNoExiste() {
-        when(usuarioGateway.obtenerUsuarioPorId(propietarioId))
-                .thenReturn(Optional.empty());
+        when(usuarioGateway.obtenerUsuarioPorIdOError(propietarioId))
+                .thenThrow(new NoEncontradoException(MensajesEnum.USUARIO_NO_ENCONTRADO));
 
         NoEncontradoException exception = assertThrows(
                 NoEncontradoException.class,
@@ -77,7 +77,7 @@ class CrearRestauranteUseCaseTest {
         );
 
         assertEquals(MensajesEnum.USUARIO_NO_ENCONTRADO, exception.getMensajesEnum());
-        verify(usuarioGateway).obtenerUsuarioPorId(propietarioId);
+        verify(usuarioGateway).obtenerUsuarioPorIdOError(propietarioId);
         verifyNoInteractions(persistirRestauranteUseCase);
     }
 
@@ -86,7 +86,7 @@ class CrearRestauranteUseCaseTest {
         Usuario usuario = Usuario.builder()
                 .id(propietarioId)
                 .build();
-        when(usuarioGateway.obtenerUsuarioPorId(propietarioId)).thenReturn(Optional.of(usuario));
+        when(usuarioGateway.obtenerUsuarioPorIdOError(propietarioId)).thenReturn(usuario);
 
         ConflictoException exception = assertThrows(
                 ConflictoException.class,
@@ -94,7 +94,7 @@ class CrearRestauranteUseCaseTest {
         );
 
         assertEquals(MensajesEnum.USUARIO_NO_ES_PROPIETARIO, exception.getMensajesEnum());
-        verify(usuarioGateway).obtenerUsuarioPorId(propietarioId);
+        verify(usuarioGateway).obtenerUsuarioPorIdOError(propietarioId);
         verifyNoInteractions(persistirRestauranteUseCase);
     }
 }
