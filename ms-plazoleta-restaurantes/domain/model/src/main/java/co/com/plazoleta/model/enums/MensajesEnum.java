@@ -46,6 +46,7 @@ public enum MensajesEnum {
 
     //NOTIFICACIONES
     PEDIDO_LISTO("El pedido está listo su pin de seguridad es: %s"),
+    PEDIDO_NO_CANCELADO("Lo sentimos, tu pedido no se encuentra en estado pendiente y no puede ser cancelado"),
     ;
 
     private final String mensaje;
