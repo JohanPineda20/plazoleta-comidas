@@ -38,7 +38,12 @@ public enum MensajesEnum {
     PLATO_INACTIVO("El plato se encuentra inactivo y no puede ser pedido"),
     PEDIDO_NO_ENCONTRADO("El pedido no se encuentra registrado"),
     PEDIDO_NO_PENDIENTE("El pedido no se encuentra en estado pendiente"),
-    PEDIDO_YA_FUE_ACTUALIZADO("El pedido ya fue actualizado por otro usuario, intente nuevamente")
+    PEDIDO_YA_FUE_ACTUALIZADO("El pedido ya fue actualizado por otro usuario, intente nuevamente"),
+    PEDIDO_NO_EN_PREPARACION("El pedido no se encuentra en estado en preparación"),
+    PEDIDO_NO_ASIGNADO_EMPLEADO("El pedido no está asignado al empleado"),
+
+    //NOTIFICACIONES
+    PEDIDO_LISTO("El pedido está listo su pin de seguridad es: %s"),
     ;
 
     private final String mensaje;

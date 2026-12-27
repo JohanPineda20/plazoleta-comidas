@@ -1,6 +1,5 @@
-package co.com.plazoleta.consumer;
+package co.com.plazoleta.consumer.dto.response;
 
-import co.com.plazoleta.model.enums.MensajesEnum;
 import lombok.Builder;
 
 import java.util.List;

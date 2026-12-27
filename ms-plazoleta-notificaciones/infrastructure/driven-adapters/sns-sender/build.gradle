@@ -1,0 +1,3 @@
+dependencies {
+    implementation 'software.amazon.awssdk:sns:2.29.51'
+}

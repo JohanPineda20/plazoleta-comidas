@@ -1,102 +1,143 @@
 package co.com.plazoleta.usecase.plato;
 
+import co.com.plazoleta.model.categoria.Categoria;
+import co.com.plazoleta.model.categoria.gateways.CategoriaRepository;
 import co.com.plazoleta.model.enums.MensajesEnum;
-import co.com.plazoleta.model.enums.RolEnum;
-import co.com.plazoleta.model.excepciones.ConflictoException;
+import co.com.plazoleta.model.excepciones.AutorizacionException;
 import co.com.plazoleta.model.excepciones.NoEncontradoException;
+import co.com.plazoleta.model.plato.Plato;
+import co.com.plazoleta.model.plato.PlatoDetalle;
+import co.com.plazoleta.model.plato.gateways.PlatoRepository;
 import co.com.plazoleta.model.restaurante.Restaurante;
-import co.com.plazoleta.model.restaurante.RestauranteDetalle;
-import co.com.plazoleta.model.usuario.Usuario;
-import co.com.plazoleta.model.usuario.gateways.UsuarioGateway;
-import co.com.plazoleta.usecase.restaurante.CrearRestauranteUseCase;
-import co.com.plazoleta.usecase.restaurante.PersistirRestauranteUseCase;
-import org.junit.jupiter.api.BeforeEach;
+import co.com.plazoleta.model.restaurante.gateways.RestauranteRepository;
+import co.com.plazoleta.model.usuario.UsuarioAutenticado;
+import co.com.plazoleta.model.usuario.gateways.AutenticadorGateway;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.Optional;
-
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class CrearPlatoUseCaseTest {
 
     @Mock
-    private UsuarioGateway usuarioGateway;
+    private CategoriaRepository categoriaRepository;
 
     @Mock
-    private PersistirRestauranteUseCase persistirRestauranteUseCase;
+    private RestauranteRepository restauranteRepository;
+
+    @Mock
+    private PlatoRepository platoRepository;
+
+    @Mock
+    private AutenticadorGateway autenticadorGateway;
 
     @InjectMocks
-    private CrearRestauranteUseCase crearRestauranteUseCase;
+    private CrearPlatoUseCase crearPlatoUseCase;
 
-    private Restaurante restaurante;
-    private final Long propietarioId = 1L;
-
-    @BeforeEach
-    void setUp() {
-        restaurante = Restaurante.builder()
-                .nombre("Restaurante Prueba")
-                .nit("900123456")
-                .direccion("Calle 10 # 20-30")
-                .telefono("3001234567")
-                .urlLogo("https://logo.com/restaurante.png")
-                .propietarioId(propietarioId)
-                .build();
-    }
+    private final Long id = 1L;
 
     @Test
-    void crearRestaurante_usuarioCreadoConExito_cuandoUsuarioEsPropietario() {
-        Usuario usuario = Usuario.builder()
-                .id(propietarioId)
-                .rolId(RolEnum.PROPIETARIO.getId())
-                .build();
-        when(usuarioGateway.obtenerUsuarioPorId(propietarioId)).thenReturn(Optional.of(usuario));
-        when(persistirRestauranteUseCase.execute(any(Restaurante.class)))
+    void execute_shouldCreatePlatoSuccessfully() {
+        Plato plato = crearPlato();
+        Categoria categoria = crearCategoria();
+        Restaurante restaurante = crearRestaurante();
+        UsuarioAutenticado usuarioAutenticado = crearUsuarioAutenticado();
+        when(restauranteRepository.obtenerPorIdOError(plato.getRestauranteId()))
+                .thenReturn(restaurante);
+        when(categoriaRepository.obtenerPorIdOError(plato.getCategoriaId()))
+                .thenReturn(categoria);
+        when(autenticadorGateway.obtenerUsuarioAutenticado())
+                .thenReturn(usuarioAutenticado);
+        when(platoRepository.guardarPlato(plato))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        RestauranteDetalle restauranteCreado = crearRestauranteUseCase.execute(restaurante);
+        PlatoDetalle resultado = crearPlatoUseCase.execute(plato);
 
-        assertNotNull(restauranteCreado);
-        assertEquals(propietarioId, restauranteCreado.getPropietario().getId());
-        verify(usuarioGateway).obtenerUsuarioPorId(propietarioId);
-        verify(persistirRestauranteUseCase).execute(any(Restaurante.class));
+        assertThat(resultado).isNotNull();
+        assertEquals(plato.getCategoriaId(), resultado.getCategoria().getId());
+        verify(restauranteRepository).obtenerPorIdOError(plato.getRestauranteId());
+        verify(categoriaRepository).obtenerPorIdOError(plato.getCategoriaId());
+        verify(autenticadorGateway).obtenerUsuarioAutenticado();
+        verify(platoRepository).guardarPlato(plato);
     }
 
     @Test
-    void crearRestaurante_debeLanzarNoEncontradoException_cuandoUsuarioNoExiste() {
-        when(usuarioGateway.obtenerUsuarioPorId(propietarioId))
-                .thenReturn(Optional.empty());
+    void execute_shouldPropagateExceptionWhenRestaurantDoesNotExist() {
+        Plato plato = crearPlato();
+        when(restauranteRepository.obtenerPorIdOError(plato.getRestauranteId()))
+                .thenThrow(new NoEncontradoException(MensajesEnum.RESTAURANTE_NO_ENCONTRADO));
 
-        NoEncontradoException exception = assertThrows(
-                NoEncontradoException.class,
-                () -> crearRestauranteUseCase.execute(restaurante)
-        );
+        assertThatThrownBy(() -> crearPlatoUseCase.execute(plato))
+                .isInstanceOf(NoEncontradoException.class)
+                .hasMessage(MensajesEnum.RESTAURANTE_NO_ENCONTRADO.getMensaje());
 
-        assertEquals(MensajesEnum.USUARIO_NO_ENCONTRADO, exception.getMensajesEnum());
-        verify(usuarioGateway).obtenerUsuarioPorId(propietarioId);
-        verifyNoInteractions(persistirRestauranteUseCase);
+        verifyNoInteractions(categoriaRepository);
+        verifyNoInteractions(autenticadorGateway);
+        verifyNoInteractions(platoRepository);
     }
 
     @Test
-    void crearRestaurante_debeLanzarConflictoException_cuandoUsuarioNoEsPropietario() {
-        Usuario usuario = Usuario.builder()
-                .id(propietarioId)
+    void execute_shouldPropagateExceptionWhenCategoryDoesNotExist() {
+        Plato plato = crearPlato();
+        Restaurante restaurante = crearRestaurante();
+
+        when(restauranteRepository.obtenerPorIdOError(plato.getRestauranteId()))
+                .thenReturn(restaurante);
+        when(categoriaRepository.obtenerPorIdOError(plato.getCategoriaId()))
+                .thenThrow(new NoEncontradoException(MensajesEnum.CATEGORIA_NO_ENCONTRADA));
+
+        assertThatThrownBy(() -> crearPlatoUseCase.execute(plato))
+                .isInstanceOf(NoEncontradoException.class)
+                .hasMessage(MensajesEnum.CATEGORIA_NO_ENCONTRADA.getMensaje());
+
+        verifyNoInteractions(autenticadorGateway);
+        verifyNoInteractions(platoRepository);
+    }
+
+    @Test
+    void execute_shouldNotSavePlatoWhenUserIsNotRestaurantOwner() {
+        Plato plato = crearPlato();
+        Restaurante restaurante = crearRestaurante();
+        Categoria categoria = crearCategoria();
+        UsuarioAutenticado usuarioAutenticado = new UsuarioAutenticado(2L, null, null, null);
+        when(restauranteRepository.obtenerPorIdOError(plato.getRestauranteId()))
+                .thenReturn(restaurante);
+        when(categoriaRepository.obtenerPorIdOError(plato.getCategoriaId()))
+                .thenReturn(categoria);
+        when(autenticadorGateway.obtenerUsuarioAutenticado())
+                .thenReturn(usuarioAutenticado);
+
+        assertThatThrownBy(() -> crearPlatoUseCase.execute(plato))
+                .isInstanceOf(AutorizacionException.class)
+                .hasMessage(MensajesEnum.ACCESO_DENEGADO.getMensaje());
+
+        verifyNoInteractions(platoRepository);
+    }
+
+    private Restaurante crearRestaurante() {
+        return Restaurante.builder()
+                .id(1L)
+                .nombre("Restaurante de Prueba")
+                .propietarioId(1L)
                 .build();
-        when(usuarioGateway.obtenerUsuarioPorId(propietarioId)).thenReturn(Optional.of(usuario));
+    }
 
-        ConflictoException exception = assertThrows(
-                ConflictoException.class,
-                () -> crearRestauranteUseCase.execute(restaurante)
-        );
+    private UsuarioAutenticado crearUsuarioAutenticado() {
+        return new UsuarioAutenticado(id, null, null, null);
+    }
 
-        assertEquals(MensajesEnum.USUARIO_NO_ES_PROPIETARIO, exception.getMensajesEnum());
-        verify(usuarioGateway).obtenerUsuarioPorId(propietarioId);
-        verifyNoInteractions(persistirRestauranteUseCase);
+    private Categoria crearCategoria() {
+        return new Categoria(id, null, null);
+    }
+
+    private Plato crearPlato() {
+        return new Plato(null,null, null, null, id, id);
     }
 }

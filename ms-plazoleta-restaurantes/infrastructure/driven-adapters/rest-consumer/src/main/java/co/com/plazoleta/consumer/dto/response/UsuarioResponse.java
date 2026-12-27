@@ -1,4 +1,4 @@
-package co.com.plazoleta.consumer;
+package co.com.plazoleta.consumer.dto.response;
 
 import co.com.plazoleta.model.usuario.Usuario;
 import lombok.Builder;

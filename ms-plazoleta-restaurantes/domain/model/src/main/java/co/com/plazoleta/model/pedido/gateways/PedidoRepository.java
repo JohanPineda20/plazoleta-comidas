@@ -1,5 +1,7 @@
 package co.com.plazoleta.model.pedido.gateways;
 
+import co.com.plazoleta.model.enums.MensajesEnum;
+import co.com.plazoleta.model.excepciones.NoEncontradoException;
 import co.com.plazoleta.model.paginacion.Pagina;
 import co.com.plazoleta.model.paginacion.Paginacion;
 import co.com.plazoleta.model.pedido.Pedido;
@@ -18,4 +20,9 @@ public interface PedidoRepository {
     Optional<Pedido> obtenerPedidoPorId(Long pedidoId);
 
     void actualizarPedido(Pedido pedido);
+
+    default Pedido obtenerPedidoPorIdOError(Long pedidoId) {
+        return obtenerPedidoPorId(pedidoId)
+                .orElseThrow(() -> new NoEncontradoException(MensajesEnum.PEDIDO_NO_ENCONTRADO));
+    }
 }

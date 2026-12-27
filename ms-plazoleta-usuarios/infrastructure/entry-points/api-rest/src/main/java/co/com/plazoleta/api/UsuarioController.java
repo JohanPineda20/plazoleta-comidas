@@ -55,7 +55,6 @@ public class UsuarioController {
                     schema = @Schema(ref = "#/components/schemas/RespuestaError")
             )
     )
-    @PreAuthorize("hasAuthority('Administrador')")
     @GetMapping("/{id}")
     public ResponseEntity<HttpResponse<UsuarioResponse>> obtenerUsuarioPorId(@PathVariable("id") Long id) {
         Usuario usuario = obtenerUsuarioPorIdUseCase.execute(id);

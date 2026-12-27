@@ -16,8 +16,7 @@ public class AsignarPedidoUseCase {
     private final AutenticadorGateway autenticadorGateway;
 
     public void execute(Long pedidoId) {
-        Pedido pedido = pedidoRepository.obtenerPedidoPorId(pedidoId)
-                .orElseThrow(() -> new NoEncontradoException(MensajesEnum.PEDIDO_NO_ENCONTRADO));
+        Pedido pedido = pedidoRepository.obtenerPedidoPorIdOError(pedidoId);
 
         Long empleadoId = autenticadorGateway.obtenerUsuarioAutenticado().getId();
 

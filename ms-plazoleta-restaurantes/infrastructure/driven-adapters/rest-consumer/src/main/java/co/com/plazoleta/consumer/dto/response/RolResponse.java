@@ -1,4 +1,4 @@
-package co.com.plazoleta.consumer;
+package co.com.plazoleta.consumer.dto.response;
 
 import lombok.Getter;
 

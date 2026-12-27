@@ -9,6 +9,8 @@ spring:
     add-properties: false
   jackson:
     default-property-inclusion: non_null
+    mapper:
+      sort-properties-alphabetically: false
   datasource:
     url: ${DATASOURCE_URL}
     username: ${DATASOURCE_USERNAME}

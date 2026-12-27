@@ -9,6 +9,8 @@ spring:
     add-properties: false
   jackson:
     default-property-inclusion: non_null
+    mapper:
+      sort-properties-alphabetically: false
   datasource:
     url: ${DATASOURCE_URL}
     username: ${DATASOURCE_USERNAME}
@@ -19,6 +21,9 @@ spring:
       ddl-auto: update
     show-sql: true
     open-in-view: false
+  threads:
+    virtual:
+      enabled: true
 jwt:
   secret-key: ${JWT_SECRET_KEY}
 management:
@@ -43,11 +48,13 @@ springdoc:
 api:
   plazoleta-usuarios:
     url: http://localhost:8080/plazoleta-usuarios
+  plazoleta-notificaciones:
+    url: http://localhost:8082/plazoleta-notificaciones
 resilience4j:
   circuitbreaker:
-    circuitBreakerAspectOrder: 1
-    instances:
-      obtenerUsuarioPorId:
+    circuit-breaker-aspect-order: 2
+    configs:
+      default:
         register-health-indicator: true
         minimum-number-of-calls: 10
         sliding-window-size: 10
@@ -59,15 +66,34 @@ resilience4j:
         permitted-number-of-calls-in-half-open-state: 3
         record-exceptions:
           - co.com.plazoleta.model.excepciones.ServicioExternoReintentableException
-  retry:
-    retryAspectOrder: 2
     instances:
-      obtenerUsuarioPorId:
+      ms-plazoleta-usuarios:
+        base-config: default
+      ms-plazoleta-notificaciones:
+        base-config: default
+  retry:
+    retry-aspect-order: 1
+    configs:
+      lectura:
         max-attempts: 3
-        wait-duration: 300ms
+        wait-duration: 500ms
         enable-exponential-backoff: true
         exponential-backoff-multiplier: 2.0
         enable-randomized-wait: true
         randomized-wait-factor: 0.5
         retry-exceptions:
           - co.com.plazoleta.model.excepciones.ServicioExternoReintentableException
+      escritura:
+        max-attempts: 2
+        wait-duration: 1s
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2.0
+        enable-randomized-wait: true
+        randomized-wait-factor: 0.5
+        retry-exceptions:
+          - co.com.plazoleta.model.excepciones.ServicioExternoReintentableException
+    instances:
+      obtenerUsuarioPorId:
+        base-config: lectura
+      enviarNotificacion:
+        base-config: escritura
