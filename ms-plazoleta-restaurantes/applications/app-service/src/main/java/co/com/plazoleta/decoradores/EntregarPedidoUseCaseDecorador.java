@@ -1,5 +1,6 @@
 package co.com.plazoleta.decoradores;
 
+import co.com.plazoleta.model.eventos.gateway.PublicadorEventosGateway;
 import co.com.plazoleta.model.pedido.gateways.GeneradorPinGateway;
 import co.com.plazoleta.model.pedido.gateways.PedidoRepository;
 import co.com.plazoleta.model.restaurante.gateways.RestauranteRepository;
@@ -16,8 +17,9 @@ public class EntregarPedidoUseCaseDecorador extends EntregarPedidoUseCase {
     public EntregarPedidoUseCaseDecorador(PedidoRepository pedidoRepository,
                                           AutenticadorGateway autenticadorGateway,
                                           RestauranteRepository restauranteRepository,
-                                          GeneradorPinGateway generadorPinGateway) {
-        super(pedidoRepository, autenticadorGateway, restauranteRepository, generadorPinGateway);
+                                          GeneradorPinGateway generadorPinGateway,
+                                          PublicadorEventosGateway publicadorEventosGateway) {
+        super(pedidoRepository, autenticadorGateway, restauranteRepository, generadorPinGateway, publicadorEventosGateway);
     }
 
     @Transactional

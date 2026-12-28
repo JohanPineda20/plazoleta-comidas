@@ -1,7 +1,6 @@
 package co.com.plazoleta.usecase.pedido;
 
-import co.com.plazoleta.model.enums.MensajesEnum;
-import co.com.plazoleta.model.eventos.NotificacionEvento;
+import co.com.plazoleta.model.eventos.CambiarEstadoEvento;
 import co.com.plazoleta.model.eventos.gateway.PublicadorEventosGateway;
 import co.com.plazoleta.model.pedido.Pedido;
 import co.com.plazoleta.model.pedido.gateways.GeneradorPinGateway;
@@ -25,11 +24,11 @@ public class PedidoListoUseCase {
 
         String pin = generadorPinGateway.generar();
 
-        pedido.marcarComoListo(empleado.getId(), pin);
+        CambiarEstadoEvento evento = pedido.marcarComoListo(empleado, pin);
 
         pedidoRepository.actualizarPedido(pedido);
 
-        publicadorEventosGateway.publicar(new NotificacionEvento(pedido.getId(), MensajesEnum.PEDIDO_LISTO.getMensaje().formatted(pin)));
+        publicadorEventosGateway.publicar(evento);
     }
 
 }

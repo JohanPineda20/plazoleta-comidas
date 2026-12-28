@@ -1,15 +1,12 @@
 package co.com.plazoleta.usecase.pedido;
 
 import co.com.plazoleta.model.enums.MensajesEnum;
+import co.com.plazoleta.model.eventos.CambiarEstadoEvento;
 import co.com.plazoleta.model.eventos.CancelarPedidoRechazadoEvento;
-import co.com.plazoleta.model.eventos.NotificacionEvento;
 import co.com.plazoleta.model.eventos.gateway.PublicadorEventosGateway;
 import co.com.plazoleta.model.excepciones.ConflictoException;
-import co.com.plazoleta.model.excepciones.NoEncontradoException;
 import co.com.plazoleta.model.pedido.Pedido;
-import co.com.plazoleta.model.pedido.gateways.GeneradorPinGateway;
 import co.com.plazoleta.model.pedido.gateways.PedidoRepository;
-import co.com.plazoleta.model.restaurante.gateways.RestauranteRepository;
 import co.com.plazoleta.model.usuario.UsuarioAutenticado;
 import co.com.plazoleta.model.usuario.gateways.AutenticadorGateway;
 import lombok.RequiredArgsConstructor;
@@ -27,8 +24,9 @@ public class CancelarPedidoUseCase {
         UsuarioAutenticado usuarioAutenticado = autenticadorGateway.obtenerUsuarioAutenticado();
 
         try {
-            pedido.cancelar(usuarioAutenticado.getId());
+            CambiarEstadoEvento evento = pedido.cancelar(usuarioAutenticado);
             pedidoRepository.actualizarPedido(pedido);
+            publicadorEventosGateway.publicar(evento);
         } catch (ConflictoException ex) {
             MensajesEnum mensaje = ex.getMensajesEnum();
             if (MensajesEnum.PEDIDO_YA_FUE_ACTUALIZADO.equals(mensaje) || MensajesEnum.PEDIDO_NO_PENDIENTE.equals(mensaje)) {

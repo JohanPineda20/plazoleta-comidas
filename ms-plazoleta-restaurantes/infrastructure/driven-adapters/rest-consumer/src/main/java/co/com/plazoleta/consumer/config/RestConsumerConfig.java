@@ -14,13 +14,16 @@ public class RestConsumerConfig {
 
     private final String usuarioUrl;
     private final String notificacionUrl;
+    private final String trazabilidadUrl;
     private final AutenticadorGateway autenticadorGateway;
 
     public RestConsumerConfig(@Value("${api.plazoleta-usuarios.url}") String usuarioUrl,
                               @Value("${api.plazoleta-notificaciones.url}") String notificacionUrl,
+                              @Value("${api.plazoleta-trazabilidad.url}") String trazabilidadUrl,
                               AutenticadorGateway autenticadorGateway) {
         this.usuarioUrl = usuarioUrl;
         this.notificacionUrl = notificacionUrl;
+        this.trazabilidadUrl = trazabilidadUrl;
         this.autenticadorGateway = autenticadorGateway;
     }
 
@@ -41,6 +44,18 @@ public class RestConsumerConfig {
     public RestClient notificacionRestClient(RestClient.Builder builder) {
         return builder
                 .baseUrl(notificacionUrl)
+                .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+                .requestInterceptor(((request, body, execution) -> {
+                    request.getHeaders().setBearerAuth(autenticadorGateway.obtenerUsuarioAutenticado().getToken());
+                    return execution.execute(request, body);
+                }))
+                .build();
+    }
+
+    @Bean
+    public RestClient trazabilidadRestClient(RestClient.Builder builder) {
+        return builder
+                .baseUrl(trazabilidadUrl)
                 .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
                 .requestInterceptor(((request, body, execution) -> {
                     request.getHeaders().setBearerAuth(autenticadorGateway.obtenerUsuarioAutenticado().getToken());

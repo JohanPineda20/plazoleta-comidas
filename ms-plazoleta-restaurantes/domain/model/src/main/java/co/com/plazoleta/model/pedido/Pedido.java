@@ -1,9 +1,11 @@
 package co.com.plazoleta.model.pedido;
 
 import co.com.plazoleta.model.enums.MensajesEnum;
+import co.com.plazoleta.model.eventos.CambiarEstadoEvento;
 import co.com.plazoleta.model.excepciones.AutorizacionException;
 import co.com.plazoleta.model.excepciones.ConflictoException;
 import co.com.plazoleta.model.excepciones.NoEncontradoException;
+import co.com.plazoleta.model.usuario.UsuarioAutenticado;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -58,7 +60,7 @@ public class Pedido {
         this.clienteId = clienteId;
     }
 
-    public void asignarEmpleado(Long empleadoId, Long restauranteId) {
+    public CambiarEstadoEvento asignarEmpleado(UsuarioAutenticado usuarioAutenticado, Long restauranteId) {
         if (!this.restauranteId.equals(restauranteId)) {
             throw new NoEncontradoException(MensajesEnum.PEDIDO_NO_ENCONTRADO);
         }
@@ -67,12 +69,13 @@ public class Pedido {
             throw new ConflictoException(MensajesEnum.PEDIDO_NO_PENDIENTE);
         }
 
-        this.empleadoId = empleadoId;
-        this.estado = PedidoEstadoEnum.EN_PREPARACION;
+        this.empleadoId = usuarioAutenticado.getId();
+
+        return generarCambioEstadoEvento(usuarioAutenticado, true, PedidoEstadoEnum.EN_PREPARACION, null);
     }
 
-    public void marcarComoListo(Long empleadoId, String pin) {
-        if (!empleadoId.equals(this.empleadoId)) {
+    public CambiarEstadoEvento marcarComoListo(UsuarioAutenticado usuarioAutenticado, String pin) {
+        if (!usuarioAutenticado.getId().equals(this.empleadoId)) {
             throw new AutorizacionException(MensajesEnum.PEDIDO_NO_ASIGNADO_EMPLEADO);
         }
 
@@ -81,27 +84,50 @@ public class Pedido {
         }
 
         this.pin = pin;
-        this.estado = PedidoEstadoEnum.LISTO;
+
+        return generarCambioEstadoEvento(usuarioAutenticado, true, PedidoEstadoEnum.LISTO, MensajesEnum.PEDIDO_LISTO.getMensaje().formatted(pin));
     }
 
-    public void entregar(String pin) {
+    public CambiarEstadoEvento entregar(UsuarioAutenticado usuarioAutenticado, String pin) {
         if (this.estado != PedidoEstadoEnum.LISTO) {
             throw new ConflictoException(MensajesEnum.PEDIDO_NO_ESTA_LISTO);
         }
+
         if (this.pin == null || !this.pin.equals(pin)) {
             throw new ConflictoException(MensajesEnum.PIN_SEGURIDAD_INVALIDO);
         }
-        this.estado = PedidoEstadoEnum.ENTREGADO;
+
         this.fechaEntrega = Instant.now();
+
+        return generarCambioEstadoEvento(usuarioAutenticado, true, PedidoEstadoEnum.ENTREGADO, null);
     }
 
-    public void cancelar(Long clienteId) {
-        if (!this.clienteId.equals(clienteId)) {
+    public CambiarEstadoEvento cancelar(UsuarioAutenticado usuarioAutenticado) {
+        if (!usuarioAutenticado.getId().equals(this.clienteId)) {
             throw new NoEncontradoException(MensajesEnum.PEDIDO_NO_ENCONTRADO);
         }
+
         if (this.estado != PedidoEstadoEnum.PENDIENTE) {
             throw new ConflictoException(MensajesEnum.PEDIDO_NO_PENDIENTE);
         }
-        this.estado = PedidoEstadoEnum.CANCELADO;
+
+        return generarCambioEstadoEvento(usuarioAutenticado, false, PedidoEstadoEnum.CANCELADO, null);
+    }
+
+    private CambiarEstadoEvento generarCambioEstadoEvento(UsuarioAutenticado usuarioAutenticado, boolean esEmpleado, PedidoEstadoEnum nuevoEstado, String mensaje) {
+        PedidoEstadoEnum estadoAnterior = this.estado;
+        this.estado = nuevoEstado;
+
+        return new CambiarEstadoEvento(
+                this.id,
+                this.clienteId,
+                esEmpleado ? null : usuarioAutenticado.getCorreo(),
+                this.fechaEntrega != null ? fechaEntrega : Instant.now(),
+                estadoAnterior,
+                this.estado,
+                this.empleadoId,
+                esEmpleado ? usuarioAutenticado.getCorreo() : null,
+                mensaje
+        );
     }
 }
