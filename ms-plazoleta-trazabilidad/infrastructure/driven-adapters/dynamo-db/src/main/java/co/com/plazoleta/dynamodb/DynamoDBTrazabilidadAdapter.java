@@ -6,10 +6,11 @@ import co.com.plazoleta.model.trazabilidad.Trazabilidad;
 import co.com.plazoleta.model.trazabilidad.gateways.TrazabilidadGateway;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
-import software.amazon.awssdk.enhanced.dynamodb.DynamoDbEnhancedClient;
-import software.amazon.awssdk.enhanced.dynamodb.DynamoDbTable;
-import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
+import software.amazon.awssdk.enhanced.dynamodb.*;
+import software.amazon.awssdk.enhanced.dynamodb.model.QueryConditional;
 import software.amazon.awssdk.services.dynamodb.model.DynamoDbException;
+
+import java.util.List;
 
 @Slf4j
 @Repository
@@ -34,5 +35,20 @@ public class DynamoDBTrazabilidadAdapter implements TrazabilidadGateway {
                     .descripcion(MensajesEnum.ERROR_SERVICIO_EXTERNO.getMensaje())
                     .build();
         }
+    }
+
+    @Override
+    public List<Trazabilidad> obtenerTrazabilidadesPorCliente(Long clienteId) {
+        DynamoDbIndex<TrazabilidadEntity> indiceCliente = tabla.index("clienteId-fecha-idx");
+
+        QueryConditional condicion = QueryConditional.keyEqualTo(
+                Key.builder().partitionValue(clienteId).build()
+        );
+
+        return indiceCliente.query(condicion)
+                .stream()
+                .flatMap(page -> page.items().stream())
+                .map(TrazabilidadEntity::convertirADominio)
+                .toList();
     }
 }

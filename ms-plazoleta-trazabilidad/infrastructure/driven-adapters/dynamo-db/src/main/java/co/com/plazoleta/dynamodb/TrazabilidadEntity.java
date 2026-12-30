@@ -1,5 +1,6 @@
 package co.com.plazoleta.dynamodb;
 
+import co.com.plazoleta.model.enums.PedidoEstadoEnum;
 import co.com.plazoleta.model.trazabilidad.Trazabilidad;
 import lombok.Data;
 import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.*;
@@ -33,6 +34,19 @@ public class TrazabilidadEntity {
         this.estadoNuevo = trazabilidad.getEstadoNuevo().name();
         this.empleadoId = trazabilidad.getEmpleadoId();
         this.empleadoCorreo = trazabilidad.getEmpleadoCorreo();
+    }
+
+    public Trazabilidad convertirADominio() {
+        return new Trazabilidad(
+                pedidoId,
+                clienteId,
+                clienteCorreo,
+                fecha,
+                estadoAnterior != null ? PedidoEstadoEnum.valueOf(estadoAnterior) : null,
+                PedidoEstadoEnum.valueOf(estadoNuevo),
+                empleadoId,
+                empleadoCorreo
+        );
     }
 
     @DynamoDbPartitionKey

@@ -29,7 +29,7 @@ public class EventosListener {
     }
 
     @Async
-    @TransactionalEventListener(condition = "#root.event.mensaje() != null")
+    @TransactionalEventListener(condition = "#a0.mensaje() != null")
     public void manejarCambiarEstadoEvento(CambiarEstadoEvento evento) {
         log.info("Manejando notificación de evento: {}", evento);
         consultarYEnviarSms(evento.clienteId(), evento.mensaje());
