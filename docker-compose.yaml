@@ -1,0 +1,11 @@
+services:
+  localstack:
+    image: localstack/localstack:4.0
+    container_name: localstack-plazoleta
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=sns,dynamodb
+      - AWS_DEFAULT_REGION=us-east-1
+    volumes:
+      - "./localstack:/etc/localstack/init/ready.d"

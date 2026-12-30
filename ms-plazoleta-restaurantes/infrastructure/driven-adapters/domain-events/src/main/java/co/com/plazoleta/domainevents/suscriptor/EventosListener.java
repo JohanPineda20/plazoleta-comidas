@@ -15,7 +15,7 @@ import org.springframework.transaction.event.TransactionalEventListener;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class NotificacionListener {
+public class EventosListener {
 
     private final UsuarioGateway usuarioGateway;
     private final NotificacionGateway notificationGateway;
@@ -29,7 +29,7 @@ public class NotificacionListener {
     }
 
     @Async
-    @TransactionalEventListener(condition = "#evento.mensaje() != null")
+    @TransactionalEventListener(condition = "#root.event.mensaje() != null")
     public void manejarCambiarEstadoEvento(CambiarEstadoEvento evento) {
         log.info("Manejando notificación de evento: {}", evento);
         consultarYEnviarSms(evento.clienteId(), evento.mensaje());

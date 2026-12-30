@@ -7,17 +7,27 @@ import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.sns.SnsClient;
 
+import java.net.URI;
+
 @Configuration
 public class SnsConfig {
 
-    @Value("${aws.sns.region}")
+    @Value("${aws.region}")
     private String region;
+
+    @Value("${aws.endpoint:}")
+    private String endpoint;
+
 
     @Bean
     public SnsClient snsClient() {
-        return SnsClient.builder()
+        var builder = SnsClient.builder()
                 .region(Region.of(region))
-                .credentialsProvider(DefaultCredentialsProvider.create())
-                .build();
+                .credentialsProvider(DefaultCredentialsProvider.builder().build());
+        if (endpoint != null && !endpoint.isBlank()) {
+            builder.endpointOverride(URI.create(endpoint));
+        }
+
+        return builder.build();
     }
 }
