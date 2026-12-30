@@ -20,8 +20,10 @@ public class ListarPedidoPorUsuarioAutenticadoUseCase {
 
     public Pagina<Pedido> execute(Paginacion paginacion, PedidoEstadoEnum estado) {
         Long empleadoId = autenticadorGateway.obtenerUsuarioAutenticado().getId();
+
         Long restauranteId = restauranteRepository.obtenerRestauranteIdPorEmpleado(empleadoId)
                 .orElseThrow(() -> new NoEncontradoException(MensajesEnum.EMPLEADO_SIN_RESTAURANTE));
+
         return pedidoRepository.obtenerPedidosPaginado(paginacion, estado, restauranteId);
     }
 }
