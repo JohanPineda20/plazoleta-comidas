@@ -2,6 +2,8 @@ package co.com.plazoleta.jpa.restaurante;
 
 import co.com.plazoleta.model.enums.MensajesEnum;
 import co.com.plazoleta.model.excepciones.ConflictoException;
+import co.com.plazoleta.model.metricas.RankingEmpleados;
+import co.com.plazoleta.model.metricas.TiempoPedidosEntregado;
 import co.com.plazoleta.model.paginacion.Pagina;
 import co.com.plazoleta.model.paginacion.Paginacion;
 import co.com.plazoleta.model.restaurante.Restaurante;
@@ -17,6 +19,8 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.IntStream;
 
 @Repository
 @RequiredArgsConstructor
@@ -74,6 +78,33 @@ public class RestauranteRepositoryAdapter implements RestauranteRepository {
     @Override
     public boolean existeEmpleadoEnRestaurante(Long restauranteId, Long empleadoId) {
         return restauranteEmpleadoJpaRepository.existsByRestauranteIdAndEmpleadoId(restauranteId, empleadoId);
+    }
+
+    @Override
+    public Optional<Long> obtenerRestauranteIdPorPropietario(Long propietarioId) {
+        return restauranteJpaRepository.findByPropietarioId(propietarioId);
+    }
+
+    @Override
+    public Pagina<TiempoPedidosEntregado> obtenerTiempoPedidosEntregado(Long restauranteId, Paginacion paginacion) {
+        Pageable pageable = PageRequest.of(paginacion.pagina(), paginacion.tamano(), Sort.Direction.DESC, "fecha");
+        Page<TiempoPedidosEntregado> tiemposPaginados = restauranteJpaRepository.obtenerTiempoPedidosEntregados(restauranteId, pageable)
+                .map(TiempoPedidosEntregadosProjection::convertirADominio);
+        return new Pagina<>(
+                tiemposPaginados.getContent(),
+                tiemposPaginados.getNumber(),
+                tiemposPaginados.getSize(),
+                tiemposPaginados.getTotalElements(),
+                tiemposPaginados.getTotalPages()
+        );
+    }
+
+    @Override
+    public List<RankingEmpleados> obtenerRankingEmpleados(Long restauranteId) {
+        var ranking = restauranteJpaRepository.obtenerRankingEmpleados(restauranteId);
+        return IntStream.range(0, ranking.size())
+                .mapToObj(i -> ranking.get(i).convertirADominio(i + 1))
+                .toList();
     }
 
     @Override

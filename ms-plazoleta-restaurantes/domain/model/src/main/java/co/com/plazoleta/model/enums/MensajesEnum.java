@@ -22,6 +22,7 @@ public enum MensajesEnum {
     RESTAURANTE_NO_ENCONTRADO("El restaurante no se encuentra registrado"),
     EMPLEADO_YA_EXISTE("El empleado ya se encuentra registrado en un restaurante"),
     EMPLEADO_SIN_RESTAURANTE("El empleado no se encuentra registrado en ningún restaurante"),
+    PROPIETARION_SIN_RESTAURANTE("El propietario no se encuentra registrado en ningún restaurante"),
 
     //PLATOS
     PLATO_YA_EXISTE("El plato ya se encuentra registrado"),

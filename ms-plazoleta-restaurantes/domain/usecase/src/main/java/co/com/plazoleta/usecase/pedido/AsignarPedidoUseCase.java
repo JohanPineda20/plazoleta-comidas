@@ -25,7 +25,7 @@ public class AsignarPedidoUseCase {
         UsuarioAutenticado usuarioAutenticado = autenticadorGateway.obtenerUsuarioAutenticado();
 
         Long restauranteId = restauranteRepository.obtenerRestauranteIdPorEmpleado(usuarioAutenticado.getId())
-                .orElseThrow(() -> new NoEncontradoException(MensajesEnum.EMPLEADO_SIN_RESTAURANTE));;
+                .orElseThrow(() -> new NoEncontradoException(MensajesEnum.EMPLEADO_SIN_RESTAURANTE));
 
         CambiarEstadoEvento evento = pedido.asignarEmpleado(usuarioAutenticado, restauranteId);
 
