@@ -1,6 +1,8 @@
 package co.com.plazoleta.usecase.pedido;
 
 import co.com.plazoleta.model.enums.MensajesEnum;
+import co.com.plazoleta.model.eventos.CambiarEstadoEvento;
+import co.com.plazoleta.model.eventos.gateway.PublicadorEventosGateway;
 import co.com.plazoleta.model.excepciones.ConflictoException;
 import co.com.plazoleta.model.excepciones.NoEncontradoException;
 import co.com.plazoleta.model.pedido.Pedido;
@@ -27,6 +29,7 @@ public class CrearPedidoUseCase {
     private final PlatoRepository platoRepository;
     private final RestauranteRepository restauranteRepository;
     private final AutenticadorGateway autenticadorGateway;
+    private final PublicadorEventosGateway publicadorEventosGateway;
 
     public Pedido execute(Long restauranteId, List<PedidoPlato> pedidoPlatos) {
         Set<Long> platoIds = pedidoPlatos.stream()
@@ -71,6 +74,22 @@ public class CrearPedidoUseCase {
             pedidoPlato.setPrecio(plato.getPrecio());
         }
 
-        return pedidoRepository.guardarPedido(new Pedido(clienteId, restauranteId, pedidoPlatos));
+        Pedido pedido = pedidoRepository.guardarPedido(new Pedido(clienteId, restauranteId, pedidoPlatos));
+
+        publicadorEventosGateway.publicar(
+                new CambiarEstadoEvento(
+                pedido.getId(),
+                clienteId,
+                cliente.getCorreo(),
+                pedido.getFecha(),
+                null,
+                PedidoEstadoEnum.PENDIENTE,
+                null,
+                null,
+                        null
+                )
+        );
+
+        return pedido;
     }
 }

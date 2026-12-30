@@ -50,6 +50,8 @@ api:
     url: http://localhost:8080/plazoleta-usuarios
   plazoleta-notificaciones:
     url: http://localhost:8082/plazoleta-notificaciones
+  plazoleta-trazabilidad:
+    url: http://localhost:8083/plazoleta-trazabilidad
 resilience4j:
   circuitbreaker:
     circuit-breaker-aspect-order: 2
@@ -70,6 +72,8 @@ resilience4j:
       ms-plazoleta-usuarios:
         base-config: default
       ms-plazoleta-notificaciones:
+        base-config: default
+      ms-plazoleta-trazabilidad:
         base-config: default
   retry:
     retry-aspect-order: 1
@@ -96,4 +100,6 @@ resilience4j:
       obtenerUsuarioPorId:
         base-config: lectura
       enviarNotificacion:
+        base-config: escritura
+      registrarTrazabilidad:
         base-config: escritura

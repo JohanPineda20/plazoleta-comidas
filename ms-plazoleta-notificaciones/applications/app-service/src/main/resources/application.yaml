@@ -26,5 +26,5 @@ springdoc:
 jwt:
   secret-key: ${JWT_SECRET_KEY}
 aws:
-  sns:
-    region: us-east-1
+  region: us-east-1
+  endpoint: http://localhost:4566
